@@ -1,0 +1,501 @@
+\subsection*{3.2 \: A lógica do problema do conjunto independente}
+
+A definição do problema para um {\em conjunto independente} do grafo $G$ é um subconjunto de vértices $I$ em que não há nenhum par de vértices conectados por uma aresta. Daí, o problema é definido assim:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em
+\item[\sf CInd:]\
+Será que existe um subconjunto de vértices $I$ do grafo $G$ de tamanho $k$ tal que nenhum par de vértices em $I$ está conectado\,?
+\squishend \squishend \squishend 
+
+\squishlist
+\item[\bf Teorema:] {\sf CInd} é NP-Completo.
+\squishend
+
+A seguir é apresentada a abordagem em termos de {\em gadgets} lógicos. 
+
+\begin{comment}
+É bem fácil ver que CInd é NP-completo. Porque CInd é o complemento de CobV.
+
+Quer dizer que se $C$ é uma cobertura de vértices do grafo $G = (V,E)$, então $V-C$ é um conjunto independente.
+
+Por que?
+
+Bom, porque toda aresta de $G$ tem ao menos um de seus vértices em $C$. Logo, não existe nenhuma aresta com seus dois vértices em $V-C$, o que indica que $V-C$ é um conjunto independente de $G$.
+
+Em CobV se tivermos um par de vértices conectados por uma aresta então é preciso que uma delas esteja na cobertura - (e é proibido que as duas fiquem de fora da cobertura).
+
+\vspace{5pt}
+\begin{center} \begin{tikzpicture}
+
+   \node (u) at (0,0) {\small $\bullet$};
+   \node at (-.1,-.35) {\sf u};
+
+   \node (v) at (3,0) {\small $\bullet$};
+   \node at (3.1,-.35) {\sf v};
+
+   \draw[thick] (u) to (v);
+
+\end{tikzpicture} \end{center}
+\vspace{-5pt}
+
+Além disso, se definirmos o valor local de $k$ como $1$ então é preciso que uma delas esteja fora da cobertura - (e é proibido que as duas fiquem dentro da cobertura)
+
+\vspace{-5pt}
+\begin{center} \begin{tikzpicture}
+
+   \node (u) at (0,0) {\small $\bullet$};
+   \node at (-.1,-.35) {\sf u};
+
+   \node (v) at (3,0) {\small $\bullet$};
+   \node at (3.1,-.35) {\sf v};
+
+   \draw[thick] (u) to (v);
+   \node at (1.5,0.8) {\sf k = 1};
+
+\end{tikzpicture} \end{center}
+
+\vspace{-5pt}
+
+Essas duas construções juntas definem a dicotomia da variável que é chamada de ({\sf \small NEG}).
+\end{comment}
+O primeiro passo é definir aquilo que {\sf \small É} ou {\sf \small Não É}.
+
+Semelhante ao que foi feito para a {\em cobertura de vértices}, no problema dos {\em conjuntos independentes} podemos definir a operação de {\sf \small NEG} com a seguinte esperteza:
+
+\vspace{-5pt}
+\begin{center} \begin{tikzpicture}
+
+   \node (u) at (0,0) {\small $\bullet$};
+   \node at (-.1,-.35) {\sf u};
+
+   \node (v) at (3,0) {\small $\bullet$};
+   \node at (3.1,-.35) {\sf v};
+
+   \draw[thick] (u) to (v);
+   \node at (1.5,0.8) {\sf k = 1};
+
+\end{tikzpicture} \end{center}
+\vspace{-5pt}
+
+Quer dizer,
+
+\squishlist \item[] \squishlist
+\item[\bf -] Em CobV a condição $k=1$ significa: {\em No máximo um vértice pode ser selecionado}.
+\item[\bf -] Em CInd teremos: {\em Ao menos um vértice deve ser selecionado}                                                                     
+\squishend \squishend    
+
+\begin{comment}
+    E isso faz sentido, porque CobV é um problema de minimização.
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]\ Será que existe um subconjunto (pequeno) de vértices com tamanho máximo $k$ que cubra todas as arestas do grafo\,?
+\squishend \squishend
+
+Enquanto que CInd é um problema de maximização
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]\ Será que existe um subconjunto (grande) de vértices com tamanho ao menos $k$ que não possua vértices conectados por arestas\,?
+\squishend \squishend
+
+Essa diferença acaba não ficando evidente na versão de decisão do problema.
+\end{comment}
+
+Então o {\em gadget} da variável ({\sf \small NEG}) da lógica de CInd fica assim:
+
+\begin{center} \begin{tikzpicture}
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node[right] at (1,0) {\small \sf É};
+
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+   \node[right] at (1,-1.2) {\small \sf Não é};
+
+   \draw[thick] (x) to (nx);
+   \node[left] at (-1,-.6) {\small \sf k = 1};
+
+    \coordinate (A) at (0,-1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0,0.5);
+    \coordinate (E) at (-0.5,0);
+    \coordinate (F) at (-0.5,-1.2);
+
+    \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle; 
+
+\end{tikzpicture} \end{center}
+
+Quer dizer que exatamente um dos vértices do par precisa ser selecionado para ser parte do conjunto independente.
+
+Agora o próximo passo é obtermos {\em gadget} do {\sf \small OU}
+
+\begin{comment}
+    Para isso faremos a seguinte esperteza
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (x) to (nx);
+   \node[left] at (-1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+    
+   \node at (0,-2.0) {$x$};
+
+ \begin{scope}[xshift=8cm]
+
+   \node (y) at (0,0) {\small $\bullet$};
+   \node (ny) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (y) to (ny);
+   \node[right] at (1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   
+   \node at (0,-2.0) {$y$};
+
+ \end{scope}
+
+ \begin{scope}[xshift=3.5cm,rotate = 90 ]
+
+   \node (o1) at (0,0) {\small $\bullet$};
+   \node (o2) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (o1) to (o2);
+   \node at (.9,-.6) {\small \sf k = 1};
+   \node at (-.9,-.6) {\small \sf OU};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+
+   \draw[thick] (x) to (o1);
+   \draw[thick] (y) to (o2);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Só que esse mecanismo do {\sf \small OU} não funciona, porque não é possível satisfazer o $k=3$ (soma dos $k's$ de cada componente) quando $x$ e $y$ estiverem ambos no estado de {\sf \small É}.
+
+E além disso, é possível satisfazer essa condição quando $x$ e $y$ estão no estado de {\sf \small Não É}.
+
+A situação pode ser resolvida da seguinte forma:
+\end{comment}
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (x) to (nx);
+   \node[left] at (-1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+    
+   \node at (0,-2.0) {$x$};
+
+ \begin{scope}[xshift=8cm]
+
+   \node (y) at (0,0) {\small $\bullet$};
+   \node (ny) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (y) to (ny);
+   \node[right] at (1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   
+   \node at (0,-2.0) {$y$};
+
+ \end{scope}
+
+ \begin{scope}[xshift=3.5cm,rotate = 90 ]
+
+   \node (o1) at (-1.2,0) {\small $\bullet$};
+   \node (o2) at (-1.2,-1.2) {\small $\bullet$};
+
+   \draw[thick] (o1) to (o2);
+   \node at (0,-.6) {\small \sf k = 1};
+   \node at (-2,-.6) {\small \sf OU};
+
+   \coordinate (A) at (-1.2,-1.7);
+   \coordinate (B) at (-1.7,-1.2);
+   \coordinate (C) at (-1.7,0);
+   \coordinate (D) at (-1.2,0.5);
+   \coordinate (E) at (-0.7,0);
+   \coordinate (F) at (-0.7,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+
+   \draw[thick] (nx) to (o1);
+   \draw[thick] (ny) to (o2);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+- (Aqui é possível perceber que o problema de Cind é o contrário do problema CobV)
+
+\begin{comment}
+    Essa situação não é a ideal pois a relação entre os estados {\sf \small É} de $x$ e $y$ é feita por meio dos vértices associados ao estadpo {\sf \small Não É}.
+
+Só que não parece haver alternativa evidente já que em uma estrutura onde a conexão é feitar por meio dos vértices do {\sf \small É}, os vértices {\sf \small Não é} sempre podem ser selecionados para o conjunto independente ao invés dos vértices {\sf \small É}.
+\end{comment}
+
+Agora o que falta é apenas a construção do {\em gadget} do {\sf \small TROU}.
+
+A intuição é que o {\sf \small OU} entre as variáveis $x$ e $y$ possa ser desligado, o que permite que ambas as variáveis sejam {\sf \small Não É}.
+
+A solução natural é a seguinte:
+
+\begin{center} \begin{tikzpicture}[scale=.9,xscale=1.1,yscale=.9]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (x) to (nx);
+   \node[left] at (-1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   
+   \node at (0,-2.0) {$x$};
+
+ \begin{scope}[xshift=8cm]
+
+   \node (y) at (0,0) {\small $\bullet$};
+   \node (ny) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (y) to (ny);
+   \node[right] at (1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   
+   \node at (0,-2.0) {$y$};
+
+ \end{scope}
+
+ \begin{scope}[xshift=8cm,yshift=-3.5cm]
+
+   \node (z) at (0,0) {\small $\bullet$};
+   \node (nz) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (z) to (nz);
+   \node[right] at (1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   
+   \node at (0,-2.0) {$z$};
+
+ \end{scope}
+
+ \begin{scope}[xshift=3.3cm,rotate = 90 ]
+
+   \node (t1) at (-1.2,0) {\small $\bullet$};
+   \node (t2) at (-1.2,-1.6) {\small $\bullet$};
+   \node (t3) at (-2.4,-0.8) {\small $\bullet$};
+   \coordinate (A) at (-1.2,-2.1);
+   \coordinate (B) at (-2.8,-1.2);
+   \coordinate (C) at (-2.8,-0.4);
+   \coordinate (D) at (-1.2,0.5);
+   \coordinate (E) at (-0.7,0);
+   \coordinate (F) at (-0.7,-1.6);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   \draw[thick] (t1) to (t2) to (t3) to (t1); 
+   
+   \node at (0,-.8) {\small \sf k = 1};
+   \node at (-1.9,.8) {\small \sf TROU};
+   \node at (-2.5,-1.8) {\small \sf a};
+
+
+   \draw[thick] (nx) to (t1);
+   \draw[thick] (ny) to (t2);
+   \draw[thick,rounded corners=10pt] (nz) to ($ (t3) - (2.25,0) $) to (t3);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+\vspace{-4pt}
+
+{\bf Análise:}
+\squishlist \item[] \squishlist
+\item[\bf -] Quando o vértice $a$ é selecionado, a condição $k=1$ já é satisfeita, o que impede que os outros dois vértices do {\em gadget} sejam selecionados e com isso $x$ e $y$ ficam livres para assumirem qualquer valor.
+\item[\bf -] Quando o vértice $a$ não é selecionado, é preciso escolher um dos outros dois vértices do {\em gadget} para satisfazer a condição $k=1$ o que força uma das variáveis ($x$ ou $y$) assumirem o valor {\sf \small É} deixando a outra livre
+\squishend \squishend
+
+\begin{comment}
+    Quer dizer que dependendo do valor da variável $z$ teremos a opção de selecionar ou não selecionar o vértice $a$ levando ao funcionamento do mesmo como um {\em botão} de liga e desliga do {\sf \small OU} entre $x$ e $y$
+\end{comment}
+
+Ainda é possível reorganizar essa construção para uma forma semelhante ao {\sf \small TROU} do CobV
+
+\begin{center} \begin{tikzpicture}[scale=.9,xscale=1.1,yscale=.9]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (x) to (nx);
+   \node[left] at (-1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   \node at (0,-2.0) {$x$};
+
+ \begin{scope}[xshift=8cm]
+
+   \node (y) at (0,0) {\small $\bullet$};
+   \node (ny) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (y) to (ny);
+   \node[right] at (1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   
+   \node at (0,-2.0) {$y$};
+
+ \end{scope}
+
+ \begin{scope}[xshift=12cm,yshift=-4.0cm]
+
+   \node (z) at (0,0) {\small $\bullet$};
+   \node (nz) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (z) to (nz);
+   \node[right] at (1,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (0,-1.7);
+   \coordinate (B) at (0.5,-1.2);
+   \coordinate (C) at (0.5,0);
+   \coordinate (D) at (0,0.5);
+   \coordinate (E) at (-0.5,0);
+   \coordinate (F) at (-0.5,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   
+   \node at (0,-2.0) {$z$};
+
+ \end{scope}
+
+ \begin{scope}[xshift=3.3cm,rotate = 90 ]
+
+   \node (t1) at (-1.2,0) {\small $\bullet$};
+   \node (t2) at (-1.2,-1.6) {\small $\bullet$};
+   \node (t3) at (-2.4,-0.8) {\small $\bullet$};
+   
+   \coordinate (A) at (-1.2,-2.1);
+   \coordinate (B) at (-2.8,-1.2);
+   \coordinate (C) at (-2.8,-0.4);
+   \coordinate (D) at (-1.2,0.5);
+   \coordinate (E) at (-0.7,0);
+   \coordinate (F) at (-0.7,-1.6);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+   \draw[thick] (t1) to (t2) to (t3) to (t1); 
+   
+   \node at (0,-.8) {\small \sf k = 1};
+   \node at (-1.9,.8) {\small \sf TROU};
+   \node at (-2.5,-1.8) {\small \sf a};
+
+
+   \draw[thick] (nx) to (t1);
+   \draw[thick] (ny) to (t2);
+
+ \end{scope}
+
+ \begin{scope}[xshift=7.5cm,yshift=-4.0cm,rotate = 90 ]
+
+   \node (o1) at (-1.2,0) {\small $\bullet$};
+   \node (o2) at (-1.2,-1.2) {\small $\bullet$};
+
+   \draw[thick] (o1) to (o2);
+   \node at (0,-.6) {\small \sf k = 1};
+   \node at (-2,-.6) {\small \sf OU};
+
+   \coordinate (A) at (-1.2,-1.7);
+   \coordinate (B) at (-1.7,-1.2);
+   \coordinate (C) at (-1.7,0);
+   \coordinate (D) at (-1.2,0.5);
+   \coordinate (E) at (-0.7,0);
+   \coordinate (F) at (-0.7,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+
+   \draw[thick] (nz) to (o2);
+   \draw[thick,rounded corners=10pt] (o1) to ($ (t3) - (2.75,0) $) to (t3);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Agora com todos os componentes da lógica de CInd seria bem fácil de realizar a redução de 3SAT caso fossemos apresentá-la aqui, mas vamos continuar apresentando como os outros problemas são representados usando a lógica dos gadgets.
+
+\input{cap3/clique}

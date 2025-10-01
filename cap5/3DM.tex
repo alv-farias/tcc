@@ -1,0 +1,96 @@
+\subsection*{5.2 \, Lógica do problema do Emparelhamento-3D (3DM)}
+
+Para melhor entendimento do problema é possível ilustrar a seguinte situação: Imagine um grupo formado por $G$ {\em meninas}, $B$ {\em meninos} e $C$ {\em cachorros} e além disso imagine a situação em que há um coleção de triplas formadas por {\em meninas, meninos e cachorros}:
+\begin{center}
+    ($g_{1}, b_{3}, c_{2}$),
+    ($g_{2}, b_{1}, c_{1}$),
+    ($g_{1}, b_{1}, c_{3}$),
+     ...
+\end{center}
+
+Essa coleção de tuplas corresponde a um vínculo de família entre os membros.
+
+Daí, o problema pode ser definido da seguinte forma:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em
+\item[\sf 3DM:]\
+Será que é possível escolher um subconjunto de triplas $S$ de modo que cada menina, menino e cachorro aparece em exatamente uma tripla?
+\squishend \squishend \squishend
+
+No exemplo apresentado anteriormente se a primeira tripla é escolhida a terceira não poderá, pois as mesmas compartilham um membro comum ($g_1$).
+
+Caso a terceira tripla seja selecionada, não será possível selecionar nem a primeira e nem a segunda pois, a terceira tripla compartilha membros com as duas outras.
+
+Com isso nós temos mais um problema computacional a ser analisado.
+
+\squishlist
+\item[\bf Teorema:] {\sf 3DM} é NP-Completo.
+\squishend
+
+Para entendermos a lógica do {emparelhamento-3D} ou {\sf \small 3DM} deve-se definir aquilo que {\sf \small É} ou {\sf \small Não é} para construirmos o {\em gadget} lógico {\sf \small NEG}.
+
+Analisando o problema apresentado, é possível definir aquilo que {\sf \small É} ou {\sf \small Não é} da seguinte forma:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em
+\item[\sf -]\
+A tripla $T = (g_i, b_j, c_k)$ é escolhida ou não é escolhida.
+\squishend \squishend \squishend
+
+Com isso é possível verificar também a relação de incompatibilidade que vai descrita a seguir:
+
+\begin{enumerate}
+    \item[-] Imagine que $b_i$ faz parte de $T_1$ e $T_2$: Se $T_1$ é escolhido então $T_2$ não é escolhido.
+\end{enumerate}
+
+Mas também há a seguinte situação:
+
+\begin{enumerate}
+    \item[-] Imagine que $b_i$ só aparece em $T_1$ e $T_2$: Se $T_1$ não é escolhido então $T_2$ deve ser escolhido.
+\end{enumerate}
+
+Essas relações acabam sendo muito abrangentes, por exemplo: Imagine que $T_1, T_2, T_3, ... , T_n$ são todas as triplas que contém a menina $b_i$. Então é possível fazer a seguinte afirmação:
+
+\begin{enumerate}
+    \item[-] Ao menos uma das triplas é escolhida.
+\end{enumerate}
+
+Mas também é possível afirmar o seguinte:
+
+\begin{enumerate}
+    \item[-] No máximo uma das triplas é escolhida.
+\end{enumerate}
+
+Logo, é possível perceber que a relação entre as triplas é a operação lógica {\sf \small OU-exclusivo}:
+
+\begin{center}
+    ($T_1 \quad \oplus \quad T_2 \quad \oplus \quad ...\quad \oplus \quad T_k$)
+\end{center}
+
+O {\sf \small OU-exclusivo} é muito restritivo e para conseguir definir a lógica do problema {\sf \small 3DM} são necessárias algumas adaptações para representar as cláusulas do problema e definir a relação entre as variáveis.
+
+Utilizando quatro triplas é possível representar uma variável da seguinte forma:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap5//imagens/var-3dm.png}
+    \caption{variável em 3DM}
+    \label{fig:var-3dm}
+\end{figure}
+
+Ao invés de expressar uma cláusula por meio de cada tripla $T_x, T_y, T_z$, para cada tripla $T$ que pode ser selecionada, tem-se representantes de uma variável, que assume os valores {\sf \small V ou F} e está conectado com as triplas por meio de um cachorro $c$ e conectado com um par (menino, menina) para relacionar os representantes na cláusula.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap5//imagens/representantes.png}
+    \caption{cláusula com representantes}
+    \label{fig:repres}
+\end{figure}
+
+E para finalizar a cláusula completa seria a junção entre a construção do {\em gadget} de representante com o {\em gadget} da variável:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap5//imagens/clausula.png}
+    \caption{cláusula}
+    \label{fig:cláusula}
+\end{figure}

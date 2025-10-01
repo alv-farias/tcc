@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper, margin=0.85in]{geometry}
+\usepackage[small,compact]{titlesec}
+
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+
+\usepackage{amssymb,amsmath}
+\usepackage{microtype}
+\usepackage{enumerate}
+\usepackage{setspace}
+\usepackage{comment}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+           \node[shape=circle,draw,minimum width=16pt,inner sep=2pt] (char) {#1};}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+
+\newcommand{\squishlist}{
+ \begin{list}{$\bullet$}
+  { \setlength{\itemsep}{0pt}
+     \setlength{\parsep}{3pt}
+     \setlength{\topsep}{3pt}
+     \setlength{\partopsep}{0pt}
+     \setlength{\leftmargin}{1.5em}
+     \setlength{\labelwidth}{1em}
+     \setlength{\labelsep}{0.5em} } }
+
+\newcommand{\squishend}{
+  \end{list}  }
+
+\newcommand{\fig}[2] {
+\begin{figure}[h!]
+ \begin{center}
+ \includegraphics[scale=#1]{#2}
+ \end{center}
+\end{figure}
+}
+
+\begin{document}
+
+\onehalfspacing
+
+\section*{A lógica dos Problemas Computacionais}
+\subsection*{Redução do problema 3-COL - PtT}
+\section{Introdução}
+
+\squishlist \item[] \squishlist \item[] \squishlist \em
+\item[\sf 3-COL:]\
+Será que os vértices do grafo $G$ podem ser coloridos com 3 cores, de modo que dois vértices vizinhos não possuam a mesma cor\,?
+\squishend \squishend \squishend 
+\vspace{5pt}
+E abaixo nós temos um exemplo
+\begin{center} \begin{tikzpicture}
+    \filldraw[red] (-0.7,-1) circle (3pt);
+    \filldraw[blue] (0,0) circle (3pt);
+    \filldraw[green] (0.7,-1) circle (3pt);
+    \filldraw[blue] (2.2, -1) circle (3pt);
+    \filldraw[red]  (1.4, -2) circle (3pt);
+    \filldraw[red]  (1.4, 0) circle (3pt);
+    \draw[gray] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+    \draw[gray] (0.7, -1) -- (1.4, -2) -- (2.2, -1) -- cycle;
+    \draw[gray] (0.7, -1) -- (1.4, 0) -- (2.2, -1) -- cycle;
+\end{tikzpicture}\end{center}
+
+\section{Relembrando a linguagem dos triângulos}
+
+Dentro de uma linguagem podemos definir aquilo que {\sf ``\:\!{\tt É}\:\!''} ou {\sf ``\:\!{\tt Não é}\:\!''}. No problema PtT temos que esse conceito é estabelecido nos triângulos que podem ser selecionados ou não. Com isso, temos o relacionamento natural dos triângulos de um grafo $G$ sendo a incompatibilidade que ocorre quando dois ou mais triângulos compartilham de um mesmo vértice ou aresta.
+
+\begin{center}\begin{tikzpicture}
+    \begin{scope}[scale =.8]
+    \filldraw[black] (-0.7,-1) circle (3pt);
+    \filldraw[black] (0,0) circle (3pt);
+    \filldraw[black] (0.7,-1) circle (3pt);
+    \filldraw[black] (2.2,-1) circle (3pt);
+    \filldraw[black] (1.4, 0) circle (3pt);
+    \draw[black] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+    \draw[black] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+    \end{scope}
+
+    \begin{scope}[scale =.8, xshift = 9cm]
+    \filldraw[black] (-0.7,-1) circle (3pt);
+    \filldraw[black] (0.5,0) circle (3pt);
+    \filldraw[black] (0.5,-2) circle (3pt);
+    \filldraw[black] (1.8,-1) circle (3pt);
+    \draw[black] (-0.7,-1) -- (0.5, 0) -- (0.5, -2) -- cycle;
+    \draw[black] (0.5, 0) -- (0.5, -2) -- (1.8, -1) -- cycle;
+    \end{scope}
+    \node at (4,-2.2) {\em Se um deles É, então o outro Não é};
+\end{tikzpicture}\end{center}
+
+Como falado anteriormente a relação de incompatibilidade pode envolver mais de dois triângulos, como por exemplo em uma exclusão tripla (que por sinal é extremamente importante para a nossa redução).
+
+\begin{center}\begin{tikzpicture}
+    \begin{scope}[scale=.8]
+        \filldraw[black] (-0.7,-1) circle (3pt);
+        \filldraw[black] (0,0) circle (3pt);
+        \filldraw[black] (0.7,-1) circle (3pt);
+        \filldraw[black] (2.2,-1) circle (3pt);
+        \filldraw[black] (1.4, 0) circle (3pt);
+        \filldraw[black] (1.4, -2) circle (3pt);
+        \filldraw[black] (0, -2) circle (3pt);
+        \draw[black] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+        \draw[black] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+        \draw[black] (0,-2) -- (1.4, -2) -- (0.7, -1) -- cycle;
+    \end{scope}
+    \node at (0, -3) {\em Se um dos três forem selecionados os dois restantes não podem ser selecionados};
+\end{tikzpicture}\end{center}
+
+\section{Gadget para a redução 3-COL - PtT (Não sei se posso chamar assim)}
+Como vimos anteriormente temos que o problema 3-COL é definido pelo questionamento da possibilidade de colorir o grafo $G$ com 3 cores diferentes sem que os vértices vizinhos tenham a mesma cor. Como queremos realizar a redução de 3-COL para PtT, partimos do seguinte raciocínio: Dado um grafo $G$ (que pode ser 3 colorido? Dúvida se posso escrever assim ou não), podemos definir um grafo $H$ que pode ser particionado em triângulos de forma que se essa ação é possível logo o grafo $G$ é "3-Colorível".
+
+\begin{center}\begin{tikzpicture}
+    \begin{scope}[scale =.8]
+    \filldraw[black] (0, 0) circle (3pt);
+    \filldraw[black] (1.5, -0.2) circle (3pt);
+    \filldraw[black] (0, -1) circle (3pt);
+    \filldraw[black] (1, -2) circle (3pt);
+    \filldraw[black] (3, -1) circle (3pt);
+    \filldraw[black] (3, 0.5) circle (3pt);
+    \filldraw[black] (4.3, -0.2) circle (3pt);
+    \draw[black] (0,0) -- (1.5, -0.2) -- (0, -1) -- cycle;
+    \draw[black] (0, -1) -- (3, -1) --(1, -2) -- cycle;
+    \draw[black] (3, -1) -- (3, 0.5) -- (4.3, -0.2) -- cycle;
+    \draw[black] (3, 0.5) -- (1.5, -0.2);
+    \end{scope}
+    \begin{scope}[scale =.8, xshift=9cm]
+    \filldraw[green] (0, 0) circle (5pt);
+    \filldraw[red] (1.5, -0.2) circle (5pt);
+    \filldraw[blue] (0, -1) circle (5pt);
+    \filldraw[green] (1, -2) circle (5pt);
+    \filldraw[red] (3, -1) circle (5pt);
+    \filldraw[blue] (3, 0.5) circle (5pt);
+    \filldraw[green] (4.3, -0.2) circle (5pt);
+    \draw[black] (0,0) -- (1.5, -0.2) -- (0, -1) -- cycle;
+    \draw[black] (0, -1) -- (3, -1) --(1, -2) -- cycle;
+    \draw[black] (3, -1) -- (3, 0.5) -- (4.3, -0.2) -- cycle;
+    \draw[black] (3, 0.5) -- (1.5, -0.2);
+    \end{scope}
+    \node at (5, -2.2) {\em O grafo $G$ e uma possível coloração};
+\end{tikzpicture}\end{center}
+
+Partindo do grafo $G$ podemos agora construir um grafo $H$ que possa ser particionado em triângulos cobrindo todos os vértices. Neste caso, a ideia é utilizar um grafo triangular de incompatibilidade ou exclusão tripla para representar cada um dos vértices do grafo $G$ e que dependendo de qual triângulo desse grafo for selecionado temos uma coloração para o vértice correspondente em $G$.
+
+\begin{center}\begin{tikzpicture}
+    \begin{scope}
+        \filldraw[black] (-0.7,-1) circle (3pt);
+        \filldraw[black] (0,0) circle (3pt);
+        \filldraw[black] (0.7,-1) circle (3pt);
+        \filldraw[black] (2.2,-1) circle (3pt);
+        \filldraw[black] (1.4, 0) circle (3pt);
+        \filldraw[black] (1.4, -2) circle (3pt);
+        \filldraw[black] (0, -2) circle (3pt);
+        \draw[black] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+        \draw[black] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+        \draw[black] (0,-2) -- (1.4, -2) -- (0.7, -1) -- cycle;
+    \end{scope}
+    \node at (-3,-0.75) {$\sf a_1 \quad= $};
+    \node at (0,-0.57) {$\sf Vd $};
+    \node at (1.4,-0.57) {$\sf Az $};
+    \node at (0.7,-1.6) {$\sf Vm $};
+    \node at (0, -3.2) {\em Representação de um vértice $a_1$ do grafo $G$};
+\end{tikzpicture}\end{center}
+Dando prosseguimento na redução podemos construir o grafo $H$ com base no grafo $G$ substituindo cada vértice por esse subgrafo apresentado acima
+\begin{center}\begin{tikzpicture}
+    \begin{scope}[scale=.8]
+        \filldraw[black] (-0.7,-1) circle (3pt);
+        \filldraw[black] (0,0) circle (3pt);
+        \filldraw[black] (0.7,-1) circle (3pt);
+        \filldraw[black] (2.2,-1) circle (3pt);
+        \filldraw[black] (1.4, 0) circle (3pt);
+        \filldraw[black] (1.4, -2) circle (3pt);
+        \filldraw[black] (0, -2) circle (3pt);
+        \draw[green] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+        \draw[black] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+        \draw[black] (0,-2) -- (1.4, -2) -- (0.7, -1) -- cycle;
+    \end{scope}
+    \begin{scope}[scale=.8, xshift=4cm, yshift=-2cm]
+        \filldraw[black] (-0.7,-1) circle (3pt);
+        \filldraw[black] (0,0) circle (3pt);
+        \filldraw[black] (0.7,-1) circle (3pt);
+        \filldraw[black] (2.2,-1) circle (3pt);
+        \filldraw[black] (1.4, 0) circle (3pt);
+        \filldraw[black] (1.4, -2) circle (3pt);
+        \filldraw[black] (0, -2) circle (3pt);
+        \draw[black] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+        \draw[black] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+        \draw[red] (0,-2) -- (1.4, -2) -- (0.7, -1) -- cycle;
+    \end{scope}
+    \begin{scope}[scale=.8, xshift=8cm]
+        \filldraw[black] (-0.7,-1) circle (3pt);
+        \filldraw[black] (0,0) circle (3pt);
+        \filldraw[black] (0.7,-1) circle (3pt);
+        \filldraw[black] (2.2,-1) circle (3pt);
+        \filldraw[black] (1.4, 0) circle (3pt);
+        \filldraw[black] (1.4, -2) circle (3pt);
+        \filldraw[black] (0, -2) circle (3pt);
+        \draw[black] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+        \draw[blue] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+        \draw[black] (0,-2) -- (1.4, -2) -- (0.7, -1) -- cycle;
+    \end{scope}
+    \begin{scope}[scale=.8, xshift=12cm, yshift=-2cm]
+        \filldraw[black] (-0.7,-1) circle (3pt);
+        \filldraw[black] (0,0) circle (3pt);
+        \filldraw[black] (0.7,-1) circle (3pt);
+        \filldraw[black] (2.2,-1) circle (3pt);
+        \filldraw[black] (1.4, 0) circle (3pt);
+        \filldraw[black] (1.4, -2) circle (3pt);
+        \filldraw[black] (0, -2) circle (3pt);
+        \draw[green] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+        \draw[black] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+        \draw[black] (0,-2) -- (1.4, -2) -- (0.7, -1) -- cycle;
+    \end{scope}
+    \begin{scope}[scale=.8, yshift=-3cm]
+        \filldraw[black] (-0.7,-1) circle (3pt);
+        \filldraw[black] (0,0) circle (3pt);
+        \filldraw[black] (0.7,-1) circle (3pt);
+        \filldraw[black] (2.2,-1) circle (3pt);
+        \filldraw[black] (1.4, 0) circle (3pt);
+        \filldraw[black] (1.4, -2) circle (3pt);
+        \filldraw[black] (0, -2) circle (3pt);
+        \draw[black] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+        \draw[blue] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+        \draw[black] (0,-2) -- (1.4, -2) -- (0.7, -1) -- cycle;
+    \end{scope}
+    \begin{scope}[scale=.8, xshift=2cm, yshift=-6cm]
+        \filldraw[black] (-0.7,-1) circle (3pt);
+        \filldraw[black] (0,0) circle (3pt);
+        \filldraw[black] (0.7,-1) circle (3pt);
+        \filldraw[black] (2.2,-1) circle (3pt);
+        \filldraw[black] (1.4, 0) circle (3pt);
+        \filldraw[black] (1.4, -2) circle (3pt);
+        \filldraw[black] (0, -2) circle (3pt);
+        \draw[green] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+        \draw[black] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+        \draw[black] (0,-2) -- (1.4, -2) -- (0.7, -1) -- cycle;
+    \end{scope}
+    \begin{scope}[scale=.8, xshift=9cm, yshift=-4cm]
+        \filldraw[black] (-0.7,-1) circle (3pt);
+        \filldraw[black] (0,0) circle (3pt);
+        \filldraw[black] (0.7,-1) circle (3pt);
+        \filldraw[black] (2.2,-1) circle (3pt);
+        \filldraw[black] (1.4, 0) circle (3pt);
+        \filldraw[black] (1.4, -2) circle (3pt);
+        \filldraw[black] (0, -2) circle (3pt);
+        \draw[black] (0,0) -- (-0.7, -1) -- (0.7, -1) -- cycle;
+        \draw[black] (0.7, -1) -- (2.2, -1) -- (1.4, 0) -- cycle;
+        \draw[red] (0,-2) -- (1.4, -2) -- (0.7, -1) -- cycle;
+    \end{scope}
+    \draw[black] (0,0) .. controls (3,1) .. (3.75, -2.32);
+    \draw[black] (0.62,-0.8) .. controls (2,-1.5) .. (1.15, -2.32);
+    \draw[black] (1.15, -2.32) .. controls(2.5,-3).. (3.75, -2.38);
+    \draw[black] (3.77, -2.32) .. controls(4,1).. (7.6, 0);
+    \draw[black] (7.6, 0) .. controls(9,1).. (9.61, -1.54);
+    \draw[black] (1.7, -3.2) -- (1.6, -4.8);
+    \draw[black] (1.6, -4.8) .. controls(4,-4.5) .. (7.2, -4.8);
+    \draw[black] (1.7, -3.2) -- (7.2, -4.8);
+    \draw[black] (7.75, -4) -- (8.2, -0.8);
+    \draw[black] (7.75, -4) .. controls(8.5,-2) .. (9, -2.4);
+    \node at (-1,0) {\sf $a$};
+    \node at (-1,-3) {\sf $b$};
+    \node at (2.5,-2) {\sf $c$};
+    \node at (0.7,-5) {\sf $d$};
+    \node at (6.4,-3.5) {\sf $e$};
+    \node at (5.5,0) {\sf $f$};
+    \node at (12,-2) {\sf $h$};
+    \node at (6,-7) {\em Grafo $H$ com uma configuração de partições de triângulos com a cor representada};
+\end{tikzpicture}\end{center}
+Observando esse grafo $H$, podemos pensar que resolvemos o problema, certo? Errado! Nem tudo ai está perfeito, pois dentro do problema da partição de triângulos devemos cobrir todos os vértices do grafo e como podemos ver: Cada subgrafo que representa um vértice ficou com 4 vértices descobertos.
+\newpage
+Para solucionarmos esse problema devemos de alguma forma organizar essa solução e limpar essa bagunça!
+
+\subsection{Garbage Collection na redução 3-COL - PtT}
+Dentro do que foi estudado há duas formas de realizar essa "limpeza" da solução, podendo ser Garbage Collection local ou global. De forma mais direta a ideia é utilizar o Garbage Collection global que consiste basicamente em criar mais duas cópias do nosso grafo $H$ possibilitando assim formar triângulos com todos os vértices que não foram cobertos na solução apresentada
+
+\begin{center}\begin{tikzpicture}
+    \draw (0,0) ellipse (1cm and .85cm);
+   \node (x) at (0,0) {\scriptsize \sf $\bullet$};
+
+   \draw (6,0) ellipse (1cm and .85cm);
+   \node (x1) at (6,0) {\scriptsize \sf $\bullet$};
+
+   \draw (3,-2.5) ellipse (1cm and .85cm);
+   \node (x2) at (3,-2.5) {\scriptsize \sf $\bullet$};
+
+   \node at (-1.2,.8) {$\sf H$};
+   \node at (7.2,.8) {$\sf H_1$};
+   \node at (1.8,-3.2) {$\sf H_2$};
+
+   \draw (x) to (x1)  (x1) to (x2)  (x2) to (x);
+\end{tikzpicture}  \end{center}
+Com isso é possível perceber que não é difícil particionar o restante dos vértices (não selecionados) do nosso grafo $H$ em triângulos.
+(Nessa parte seria a mesma conclusão apresentada no que foi trabalhado no encontro 12)
+\end{document}

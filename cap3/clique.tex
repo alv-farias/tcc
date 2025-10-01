@@ -1,0 +1,315 @@
+\subsection*{3.3 \: A lógica do problema do Clique}
+
+Um {\em clique} em um grafo $G$ é um subconjunto de vértices onde cada par de vértices deve estar conectado por uma aresta. Basicamente um {\em clique} é um subgrafo completo de $G$.
+
+Daí, o problema é definido assim:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em
+\item[\sf Clique:]\
+Será que existe um subconjunto de vértices $C$ do grafo $G$ de tamanho $k$ tal que todo par de vértices em $C$ está conectado por uma aresta\,?
+\squishend \squishend \squishend 
+
+\squishlist
+\item[\bf Teorema:] {\small \sf Cliq} é NP-Completo.
+\squishend
+
+Bom, esse problema é e não é o contrário do que o problema do {\em Conjunto Independente}. Quer dizer, ele é o contrário pois um {\em conjunto independente} no grafo $G$ corresponde a um {\em clique} no grafo complementar $\Bar{G}$ \:---\: (e isso já é o suficiente para concluir que {\small \sf Cliq} é NP-Completo).
+
+Por outro lado da mesma maneira que {\small \sf CInd}, {\small \sf Cliq} é um problema de maximização, vejamos:
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]\ Será que existe um subconjunto (grande) de vértices $C$ com tamanho ao menos $k$ tal que todo par de vértices em $C$ está conectado por uma aresta\,?
+\squishend \squishend
+
+Com isso, é esperado que a lógica de {\small \sf Cliq} seja semelhante à lógica de {\small \sf CInd}.
+
+Na lógica de {\small \sf Cliq} é evidente que aquilo que {\sf \small É} ou {\sf \small Não É} são os vértices do grafo que podem fazer parte da {\small \sf Cliq} ou não.
+
+Como apresentado anteriormente em outras seções o {\em gadget} da variável ou {\sf \small NEG} da lógica de {\small \sf Cliq} será definida por um par de vértices mas dessa vez, o par de vértice não está conectado por uma aresta.
+
+\begin{center} \begin{tikzpicture}[scale=.8]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node[right] at (1,0) {\small \sf É};
+
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+   \node[right] at (1,-1.2) {\small \sf Não é};
+
+   \node[left] at (-1,-.6) {\small \sf k = 1};
+
+    \coordinate (A) at (-0.2,-1.7);
+    \coordinate (G) at (0.2, -1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0.2,0.5);
+    \coordinate (H) at (-0.2, 0.5);
+    \coordinate (E) at (-0.5,0);
+    \coordinate (F) at (-0.5,-1.2);
+
+    \draw[gray!80] (A) -- (G) -- (B) -- (C) -- (D) -- (H) -- (E) -- (F) -- cycle; 
+
+\end{tikzpicture} \end{center}
+
+A intuição é que para satisfazer a condição $k=1$ obrigatoriamente ao menos um dos vértices deve ser selecionado e como os vértices do {\em gadget} são desconexos os dois não podem estar juntos dentro do {\small \sf Cliq}
+
+Com isso é possível obter a dicotomia da variável
+
+Naturalmente, para a construção do {\sf \small OU} podemos partir do complemento da construção apresentada na lógica do {\small \sf CInd}
+
+% \fig{.5}{./imagens-clique-CDom/ou-clique.png}
+
+\vspace{-10pt}
+\begin{center} \begin{tikzpicture}[scale=.8]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+   \node[left] at (-1,-.6) {\small \sf k = 1};
+   \node at (0,-2.3) {$x$};
+
+    \coordinate (A) at (-0.2,-1.7);
+    \coordinate (G) at (0.2, -1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0.2,0.5);
+    \coordinate (H) at (-0.2, 0.5);
+    \coordinate (E) at (-0.5,0);
+    \coordinate (F) at (-0.5,-1.2);
+
+    \draw[gray!80] (A) -- (G) -- (B) -- (C) -- (D) -- (H) -- (E) -- (F) -- cycle; 
+
+ \begin{scope}[xshift=10cm]
+
+   \node (y) at (0,0) {\small $\bullet$};
+   \node (ny) at (0,-1.2) {\small $\bullet$};
+   \node[right] at (1,-.6) {\small \sf k = 1};
+   \node at (0,-2.3) {$y$};
+
+    \coordinate (A) at (-0.2,-1.7);
+    \coordinate (G) at (0.2, -1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0.2,0.5);
+    \coordinate (H) at (-0.2, 0.5);
+    \coordinate (E) at (-0.5,0);
+    \coordinate (F) at (-0.5,-1.2);
+
+    \draw[gray!80] (A) -- (G) -- (B) -- (C) -- (D) -- (H) -- (E) -- (F) -- cycle; 
+
+ \end{scope}
+
+ \begin{scope}[xshift=4.5cm,yshift=-.5cm,rotate=90]
+
+   \node (o1) at (0,0) {\small $\bullet$};
+   \node (o2) at (0,-1.2) {\small $\bullet$};
+   \node at (1.05,-.6) {\small \sf k = 1};
+   \node at (-1.1,-.6) {\small \sf OU};
+
+    \coordinate (A) at (-0.2,-1.7);
+    \coordinate (G) at (0.2, -1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0.2,0.5);
+    \coordinate (H) at (-0.2, 0.5);
+    \coordinate (E) at (-0.5,0);
+    \coordinate (F) at (-0.5,-1.2);
+
+    \draw[gray!80] (A) -- (G) -- (B) -- (C) -- (D) -- (H) -- (E) -- (F) -- cycle; 
+
+ \end{scope}
+
+  \draw[gray!80,bend left]  (x) to (o1);
+  \draw[gray!80,bend left]  (x) to (o2);
+  \draw[gray!80,bend right] (nx) to (o2);
+
+  \draw[gray!80,bend right] (y) to (o1);
+  \draw[gray!80,bend right] (y) to (o2);
+  \draw[gray!80,bend left] (ny) to (o1);
+
+  \draw[gray!80,bend left] (x) to (y);
+  \draw[gray!80,bend left] (x) to (ny);
+  \draw[gray!80,bend right] (y) to (nx);
+  \draw[gray!80,bend right] (nx) to (ny);
+
+
+\end{tikzpicture} \end{center}
+
+Neste caso, para satisfazer a condição global $k=3$ é necessário selecionar três vértices e a única maneira de fazer isso é selecionar um vértice de cada componente. A construção da representação segue a seguinte lógica: 
+
+\squishlist \item[] \squishlist
+\item[\bf -] Se $x$ assume o estado {\sf \small É}, então $y$ pode estar em {\sf \small Não é} e assim escolhemos o vértice da esquerda no componente {\sf \small OU} para formar o {\small \sf Cliq} satisfazendo a condição global;
+\vspace{4pt}
+\item[\bf -] A situação é análoga para o caso do $y$ {\sf \small É}  e $x$ {\sf \small Não é};
+\vspace{4pt}
+\item[\bf -] Caso as variáveis $x$ e $y$ assumam ambas o estado {\sf \small É} isso permite que qualquer vértice do {\sf \small OU} seja selecionado;
+\vspace{4pt}
+\item[\bf -] E por último, caso as variáveis $x$ e $y$ assumam ambas o estado {\sf \small Não É} o {\em gadget} não funciona, pois os dois vértices {\sf \small Não é} estão conectados com vértices diferentes de {\sf \small OU} .
+\squishend \squishend
+
+Nas observações citadas é possível perceber o papel do comportamento do {\sf \small OU}, quer dizer, os vértices de $x$ e $y$ estão todos conectados e a validação de algumas seleções e proibição de outras é feita pelo componente {\sf \small OU}.
+
+Com isso, é possível construir o {\sf \small TROU} com a mesma intuição da construção do {\sf \small OU} - (isto é, contruir o complemento do componente {\sf \small TROU} da lógica de {\small \sf CInd}).
+
+% \fig{.5}{./imagens-clique-CDom/trou-clique.png}
+
+\begin{center} \begin{tikzpicture}[scale=.8]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+   \node[left] at (-1,-.6) {\small \sf k = 1};
+   \node at (0,-2.3) {$x$};
+
+    \coordinate (A) at (-0.2,-1.7);
+    \coordinate (G) at (0.2, -1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0.2,0.5);
+    \coordinate (H) at (-0.2, 0.5);
+    \coordinate (E) at (-0.5,0);
+    \coordinate (F) at (-0.5,-1.2);
+
+    \draw[gray!80] (A) -- (G) -- (B) -- (C) -- (D) -- (H) -- (E) -- (F) -- cycle; 
+
+
+ \begin{scope}[xshift=10cm]  % variável y
+
+   \node (y) at (0,0) {\small $\bullet$};
+   \node (ny) at (0,-1.2) {\small $\bullet$};
+   \node[right] at (1,-.6) {\small \sf k = 1};
+   \node at (0,-2.3) {$y$};
+
+    \coordinate (A) at (-0.2,-1.7);
+    \coordinate (G) at (0.2, -1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0.2,0.5);
+    \coordinate (H) at (-0.2, 0.5);
+    \coordinate (E) at (-0.5,0);
+    \coordinate (F) at (-0.5,-1.2);
+
+    \draw[gray!80] (A) -- (G) -- (B) -- (C) -- (D) -- (H) -- (E) -- (F) -- cycle; 
+
+ \end{scope}
+
+
+ \begin{scope}[xshift=13.0cm,yshift=-4cm]  % variável z
+
+   \node (z) at (0,0) {\small $\bullet$};
+   \node (nz) at (0,-1.2) {\small $\bullet$};
+   \node[right] at (1,-.6) {\small \sf k = 1};
+   \node at (0,-2.3) {$z$};
+
+    \coordinate (A) at (-0.2,-1.7);
+    \coordinate (G) at (0.2, -1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0.2,0.5);
+    \coordinate (H) at (-0.2, 0.5);
+    \coordinate (E) at (-0.5,0);
+    \coordinate (F) at (-0.5,-1.2);
+
+    \draw[gray!80] (A) -- (G) -- (B) -- (C) -- (D) -- (H) -- (E) -- (F) -- cycle; 
+
+ \end{scope}
+
+
+ \begin{scope}[xshift=4.5cm,yshift=-1.5cm,xscale=1.2,rotate=90] % o componente OU-m
+
+   \node (o1) at (0,0) {\small $\bullet$};
+   \node (o2) at (0,-1.2) {\small $\bullet$};
+   \node (o3) at (-1.0,-0.6) {\small $\bullet$};
+   \node at (1.05,-.6) {\small \sf k = 1};
+  %\node at (-1.1,-.6) {\small \sf OU};
+
+    \coordinate (A) at (-0.2,-1.7);
+    \coordinate (G) at (0.2, -1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0.2,0.5);
+    \coordinate (H) at (-0.2, 0.5);
+    \coordinate (E) at (-1.4,-.3);
+    \coordinate (F) at (-1.4,-.9);
+
+    \draw[gray!80] (A) -- (G) -- (B) -- (C) -- (D) -- (H) -- (E) -- (F) -- cycle; 
+
+ \end{scope}
+
+
+ \begin{scope}[xshift=8.0cm,yshift=-4.5cm,rotate=90]  % o segundo ou
+
+   \node (s1) at (0,0) {\small $\bullet$};
+   \node (s2) at (0,-1.2) {\small $\bullet$};
+   \node at (1.05,-.6) {\small \sf k = 1};
+   \node at (-1.1,-.6) {\small \sf OU};
+
+    \coordinate (A) at (-0.2,-1.7);
+    \coordinate (G) at (0.2, -1.7);
+    \coordinate (B) at (0.5,-1.2);
+    \coordinate (C) at (0.5,0);
+    \coordinate (D) at (0.2,0.5);
+    \coordinate (H) at (-0.2, 0.5);
+    \coordinate (E) at (-0.5,0);
+    \coordinate (F) at (-0.5,-1.2);
+
+    \draw[gray!80] (A) -- (G) -- (B) -- (C) -- (D) -- (H) -- (E) -- (F) -- cycle; 
+
+ \end{scope}
+
+
+  \draw[gray!80,bend left]  (x) to (o1);
+  \draw[gray!80,bend left]  (x) to (o2);
+  \draw[gray!80,bend right=20] (x) to (o3);
+  \draw[gray!80,bend right] (nx) to (o2);
+  \draw[gray!80,bend right=40] (nx) to (s1);
+  \draw[gray!80,bend right=50] (nx) to (s2);
+  \draw[gray!80,bend right]  (x) to (s1);
+  \draw[gray!80,bend right=20]  (x) to (s2);
+
+  \draw[gray!80,bend right] (y) to (o1);
+  \draw[gray!80,bend right] (y) to (o2);
+  \draw[gray!80,bend left=20] (y) to (o3);
+  \draw[gray!80,bend left] (ny) to (o1);
+  \draw[gray!80,bend right]  (y) to (s1);
+  \draw[gray!80,bend right=20]  (y) to (s2);
+  \draw[gray!80,bend right=20] (ny) to (s1);
+  \draw[gray!80,bend right=20] (ny) to (s2);
+
+  \draw[gray!80,bend right=30] (z) to (o1);
+  \draw[gray!80,bend right=20] (z) to (o2);
+  \draw[gray!80,bend right=20] (z) to (o3);
+  \draw[gray!80,bend right] (z) to (s1);
+  \draw[gray!80,bend right] (z) to (s2);
+  \draw[gray!80,bend left] (nz) to (s1);
+
+  \draw[gray!80,bend left] (x) to (y);
+  \draw[gray!80,bend left] (x) to (ny);
+  \draw[gray!80,bend right] (y) to (nx);
+  \draw[gray!80,bend right] (nx) to (ny);
+
+  \draw[gray!80,bend left=20] (x) to (z);
+  \draw[gray!80,bend left=20] (x) to (nz);
+  \draw[gray!80,bend right=60] (nx) to (z);
+  \draw[gray!80,bend right=60] (nx) to (nz);
+
+  \draw[gray!80,bend left=60] (y) to (z);
+  \draw[gray!80,bend left=80] (y) to (nz);
+  \draw[gray!80,bend left=20] (ny) to (z);
+  \draw[gray!80,bend left=20] (ny) to (nz);
+
+  \draw[gray!80,bend right=20] (s1) to (o1);
+  \draw[gray!80,bend right=20] (s1) to (o2);
+  \draw[gray!80,bend right=20] (s2) to (o1);
+  \draw[gray!80,bend right=20] (s2) to (o2);
+  \draw[gray!80,bend right=20] (s2) to (o3);
+
+\end{tikzpicture} \end{center}
+
+\vspace{-30pt}
+A intuição dessa vez é semelhante a anterior, onde para satisfazer a condição global de $k=5$ é necessário selecionar um vértice de cada componente. Podemos descrever o comportamento do mesmo da seguinte forma:
+
+\squishlist \item[] \squishlist
+\item[\bf -] Se $z$ {\sf \small Não É}, então é necessário selecionar o vértice da esquerda do componente {\sf \small OU} ao lado de $z$ o que proíbe de selecionar o vértice inferior do {\sf \small OU-modificado} forçando a relação de {\sf \small OU} entre as variáveis $x$ e $y$;
+\vspace{4pt}
+\item[\bf -] Se $z$ {\sf \small É}, abre a possibilidade de selecionar o vértice da direita do componente {\sf \small OU} ao lado de $z$ o que permite selecionar o vértice inferior do {\sf \small OU-modificado} permitindo as variáveis $x$ e $y$ assumirem qualquer estado.
+\squishend \squishend
+
+\input{cap3/cdom}

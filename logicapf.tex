@@ -1,0 +1,170 @@
+\chapter{Lógicas de Ponto Fixo} \label{logicapf}
+
+Neste capítulo, apresentaremos as definições e os conceitos das lógicas de ponto fixo  \cite{Gradel2007, Immerman99, Libkin12, Ebbinghaus1999, kreutzer2002pure}. 
+
+A lógica de primeira ordem não é capaz de expressar recursão. Isso levou alguns pesquisadores a buscarem mecanismos que, adicionados a FO, permitissem expressar definições recursivas. Um desses mecanismos são os operadores de pontos fixos, com o objetivo de aumentar a expressividade da lógica de primeira ordem.
+Outro exemplo de mecanismo que permite aumentar o poder expressivo da lógica são os quantificadores de segunda ordem. 
+Fato este que foi apresentado no Teorema de Fagin (Teorema \ref{teo_fagin}) que mostrou o exato ganho do poder expressivo que é alcançado quando um único quantificador existencial de segunda ordem é usado na forma de prefixo. 
+
+As lógicas de ponto fixo foram criadas para estender a linguagem de FO com construções sintáticas que denotam pontos fixos de operadores definidos na linguagem. 
+A possibilidade de definir novas relações através do recurso de indução \cite{Immerman99} foi um dos resultados alcançados. 
+Essas relações definidas de maneira indutiva não são exprimíveis em lógica de primeira ordem. 
+Um exemplo de uma relação que não pode ser expressa em lógica de primeira ordem é o {\bf{fecho transitivo}}. 
+O fecho transitivo de um grafo é o conjunto dos pares de vértices entre os quais existe um caminho.
+
+\section{Teoria do Ponto Fixo}
+
+Nesta seção, definiremos alguns dos conceitos da Teoria de Ponto Fixo. 
+Considere $A$ um conjunto finito e não-vazio e $\mathcal{P}(A)$ o conjunto potência de $A$.
+
+\begin{definicao}[Função monótona, ponto fixo e menor ponto fixo] \label{func_mono} Se\-ja $A$ um conjunto e $F: \mathcal{P}(A) \rightarrow \mathcal{P}(A)$ uma função. $F$ é chamada {\bf{monótona}} se para todo $X \subseteq Y \subseteq A$, $F(X) \subseteq F(Y)$. Um {\bf{ponto fixo de $F$}} é qualquer conjunto $P \subseteq A$ tal que $F(P)=P$. Um {\bf{menor ponto fixo de $F$}} é um ponto fixo que está contido em qualquer outro ponto fixo, isto é, um ponto fixo $X$ de $F$ tal que $X \subseteq Y$ para todo ponto fixo $Y$ de $F$. Denotaremos por {\bf{lfp}}$(F)$ o menor ponto fixo de $F$ \cite{kreutzer2002pure,Libkin12,Gradel2007}. $\hfill \ensuremath{\Box}$ 
+\end{definicao} 
+
+\begin{definicao}[Fórmula Positiva] \label{form_posi} Dizemos que $\phi(X)$ é {\bf{positiva em $X$}} se toda ocorrência de $X$ em $\phi(X)$ possui um número par de negações, onde $X$ é símbolo relacional e $\phi$ é uma fórmula do vocabulário $S\cup \{X\}$ \cite{Libkin12, Gradel2007, Ebbinghaus1999}. 
+$\hfill \ensuremath{\Box}$ 
+\end{definicao}
+
+
+Seja $ \phi(X, \overline{x}) $ uma fórmula de alguma linguagem onde $ X $ é um símbolo relacional de aridade $ k $ e $ \overline{x} = x_1, \ldots, x_k $. 
+A fórmula $ \phi $ define um operador sobre o domínio de uma interpretação $ \mathfrak{I} $ como
+
+\begin{equation}
+\phi^\mathfrak{I} (\mathbf{X}) \:= \: \big\{\overline{a} \in A^k \: \mid \: \mathfrak{I} \frac{\mathbf{X}, \overline{a}} {X, \overline{x}} \:\models \:\phi (X, \overline{x}) \big\}.
+\end{equation}
+
+Como na Definição \ref{relacao_def}, o operador, nesse caso, também está definindo uma nova relação. 
+
+
+\begin{lema}[Operador Monótono] \label{lem_op_mono} Se $\phi(X,\overline{x})$ é positiva em $X$, então $\phi^\mathfrak{I}$ é {\bf{monotóno}} \cite{Libkin12}.
+\end{lema}
+
+A prova do Lema \ref{lem_op_mono} é por indução na estrutura da fórmula. 
+
+\begin{definicao}[Operador Indutivo]\label{op_indu}
+Chamaremos um operador $F:$ $\mathcal{P}(A)$ $\rightarrow$ $\mathcal{P}(A)$ indutivo se a sequência de estágios $X_\alpha$, onde $\alpha$ é um inteiro, definida por
+\begin{equation}
+\label{seq_pf_ind}
+\begin{array}{rcl}
+X_0&= &\emptyset, \\
+X_{\alpha+1} & = & F(X_\alpha), \mbox{ e}
+\end{array}
+\end{equation}
+é crescente, isto é, se $X_\beta$ $\subseteq$ $X_\alpha$ para todo $\beta$ $<$ $\alpha$. 
+A sequência de estágios de um operador indutivo alcança um ponto fixo (Teorema \ref{tarski_knaster}), que geralmente é denotado por $X_\infty$ ou $F_\infty$. $\hfill \ensuremath{\Box}$ 
+\end{definicao}
+
+Assim, se $X$ ocorre positivamente em $\phi$, então o operador $\phi^\mathfrak{I}$ é monótono (ver Lema \ref{lem_op_mono}), isso implicará que existirá uma relação {\emph{mínima}} ou {\emph{menor}} $X \subseteq A^k$ tal que $\phi^\mathfrak{I}(X)\: =\: X$. 
+
+A seguir o Teorema de Tarski-Knaster. 
+
+
+
+\begin{teorema}[Tarski-Knaster]\label{tarski_knaster} Todo operador monótono $F: \mathcal{P}(A) \rightarrow \mathcal{P}(A)$ tem um menor ponto fixo {\bf{lfp}}$(F)$ que pode ser definido como
+\begin{equation}
+\begin{array}{lcl}
+\mbox{\bf lfp}(F) &=& \bigcap \: \{Y \mid F(Y)=Y \}
+\end{array}
+\end{equation}
+Além disso, {\bf{lfp}}$(F)= X_\infty = \bigcup_i X_i$ para a sequência $X_i$ (Definição \ref{seq_pf_ind})
+\cite{Libkin12}.
+\end{teorema}
+
+Os tipos de pontos fixos mais estudados são: menor ponto fixo ({\bf{lfp}}) (Definição \ref{func_mono}), ponto fixo inflacionário ({\bf{ifp}}) e ponto fixo parcial ({\bf{pfp}}). 
+
+Dizemos que o operador $ F $ é {\bf{inflacionário}} se $ X \subseteq F (X) $, para todo $ X \in \mathcal{P}(A) $ e que o operador $F$ é {\bf{monótono}} se $ X \subseteq Y $ implica $ F(X) \subseteq F (Y) $, para todo $ X, Y \in \mathcal{P}(A) $. Denotamos por $ F_{\infty} $ o estágio $ F_i $ que é um ponto fixo de $ F $, se existir, e $ \emptyset $ caso contrário. A sequência de estágios indutiva atinge um ponto fixo em algum estágio da sequência. 
+%Se $ F $ é indutivo, chamamos de {\bf{ponto fixo indutivo}} de $ F $ e definimos como {\bf{ind}}$(F) = F_\infty $. 
+Se $ F $ é inflacionário, chamamos de {\bf{ponto fixo inflacionário}} de $ F $ e definimos como {\bf{inf}}$(F) = F_\infty $. 
+%Um operador monótono sempre tem um {\bf{menor ponto fixo}} (inclusão $ \subseteq $) definido como {\bf{lfp}}. 
+No caso de $ F $ ser um operador arbitrário, chamamos $ F_\infty $ de {\bf{ponto fixo parcial}} de $ F $ e denotamos por {\bf{pfp}}$(F) $.
+
+\section{Lógica de Menor Ponto Fixo (LFP)}
+\label{LFP}
+
+Nesta seção vamos apresentar como aumentar a sintaxe da lógica de primeira ordem com o operador de menor ponto fixo.
+
+A lógica de menor ponto fixo (LFP) é obtida estendendo a linguagem da FO com a seguinte regra:
+\begin{itemize}
+\item se $ X $ é uma variável relacional de aridade $k$, $ \overline{x} = x_1, \ldots, x_k $ e $ \phi(X, \overline{x}) $ é uma LFP-fórmula positiva em $ X $, então $ \big[\lfpsop_{X, \overline{x}} \: \phi (X, \overline{x})\big]\: (\overline{t}) $ é uma LFP-fórmula, onde $ \overline{t} = t_1, \ldots, t_k $ é uma tupla de termos de comprimento $ k $.
+\end{itemize}
+
+
+Dada uma interpretação $ \mathfrak{I} $, a relação de satisfatibilidade para as novas fórmulas é definida
+\begin{equation}
+\begin{array}{lcl}
+\mathfrak{I} \:\models \: \big[ \lfpsop_{X, \overline{x}} \: \phi (X, \overline{x})\big] \:(\overline{t}) &\textrm{ sse }& \big(t_1^\mathfrak{I}, \ldots, t_k^\mathfrak{I}\big)\: \in \: \lfpop (\phi^\mathfrak{I}).
+\end{array}
+\end{equation}
+
+\begin{lema} \label{lema_lfp} Seja $F:$ $\mathcal{P}(A^k)$ $\rightarrow$ $\mathcal{P}(A^k)$ um operador monótono sobre um conjunto finito $A$. Se $F$ é computável em tempo polinomial (com respeito à $|A|$), então {\bf{lfp}}$(F)$ também o é \cite{Gradel2007}.
+\end{lema}
+
+Do fato que operações em primeira ordem serem computáveis em tempo polinomial e pelo Lema \ref{lema_lfp} podemos concluir que toda propriedade definível em LFP de estruturas finitas é computável em tempo polinomial  \cite{Gradel2007}. 
+
+Restrita a estruturas ordenadas, \lfp\ é equivalentemente \ifp\ e definem exatamente as {\emph{queries}} em PTIME (\cite{Immerman82,Vardi1982}).
+
+\begin{teorema}[\lfp\ = \ PTIME, \ sobre \ estruturas \ ordenadas]
+Uma classe de estruturas ordenadas pode ser definida em {\emph{LFP}} se, e somente se, está em {\emph{PTIME}}.
+\end{teorema}
+
+O papel da ordem é importante aqui, uma vez que \lfp\ não pode definir consultas em PTIME sobre estruturas não-ordenadas. Um problema polinomial, como o de decidir se uma estrutura tem um domínio de cardinalidade par, não pode ser definido em \lfp\ \cite{kolaitis1996expressive}. Sobre estruturas não-ordenadas, temos somente a inclusão de que LFP $\subseteq$ PTIME, mas não a recíproca. 
+
+
+
+
+\section{Lógica de Ponto Fixo Inflacionário (IFP)}
+
+A lógica IFP é outra extensão para a lógica de primeira ordem com operador de ponto fixo inflacionário. Essa extensão permite a construção de um operador de ponto fixo que não é necessariamente monótono.
+
+A lógica IFP é definida semelhante à lógica LFP, mas sem a restrição para que as variáveis de ponto fixo ocorram apenas positivamente na fórmula (Definição \ref{form_posi}), e a semântica é definida por um operador inflacionário associado.
+
+
+\begin{itemize}
+\item se $X$ é uma variável relacional de aridade $k$, $\overline{x} = x_1, \dots, x_k$ e  $\phi(X,\overline{x})$ é uma \ifp-fórmula, então $\big[\ifpsop_{X,\overline{x}} \ \phi(X, \overline{x}) \lor X\overline{x}\big]\: (\overline{t})$ é uma \ifp-fórmula, onde $\overline{t} = t_1, \ldots, t_k$ é uma tupla de termos de comprimento $k$.
+\end{itemize}
+
+A relação de satisfatibilidade é definida como:
+
+\begin{equation}
+\begin{array}{lcl}
+\mathfrak{I} \:\models\: \big[\ifpsop_{X,\overline{x}} \ \phi(X, \overline{x})\big] \: (\overline{t}) &\textrm{ sse }& \big(t_1^\mathfrak{I}, \ldots, t_k^\mathfrak{I}\big)\: \in \: \ifpop(\phi^\mathfrak{I})
+\end{array}
+\end{equation}
+
+As lógicas \lfp\ e \ifp\ têm o mesmo poder expressivo. Este resultado foi provado para estrutura finitas por Gurevich e Shelah em \cite{gurevich1986fixed} e depois a restrição sobre a cardinalidade das estruturas foi removida por Kreutzer \cite{kreutzer2002pure}.
+
+
+\begin{teorema}[Kreutzer]\label{trad_ifp_lfp} Para toda {\emph{IFP}}-fórmula, existe uma {\emph{LFP}}-fórmula equivalente \cite{Gradel2007}.
+
+\end{teorema}
+
+\begin{proposicao}[Capturando {\bf PTIME} com  IFP]\label{prop_ifp_ptime} {\emph{IFP}} captura {\emph{PTIME}} sobre estruturas finitas e ordenadas \cite{Gradel2007}.
+\end{proposicao}
+
+
+
+
+
+\section{Lógica de Ponto Fixo Parcial (PFP)}
+
+Outra importante lógica é a lógica de ponto fixo parcial (PFP):
+\begin{itemize}
+\item se $X$ é uma variável relacional de aridade $k$, $\overline{x} = x_1, \dots, x_k$ e $\phi(X,\overline{x})$ é uma \pfp-fórmula, então $\big [\pfpsop_{X,\overline{x}} \ \phi(X, \overline{x})\big] \: (\overline{t})$ é uma \pfp-fórmula, onde $\overline{t} = t_1, \ldots, t_k$ é uma tupla de termos de comprimento $k$.
+\end{itemize}
+
+E a relação de satisfatibilidade correspondente é:
+
+$$\mathfrak{I}\: \models \: \big[\pfpsop_{X,\overline{x}} \ \phi(X, \overline{x})\big](\overline{t}) \textrm{ sse } \big(t_1^\mathfrak{I}, \ldots, t_k^\mathfrak{I}\big)\: \in \: \pfpop(\phi^\mathfrak{I}).$$
+
+Em \cite{abiteboul1991datalog,Vardi1982}, foi mostrado que  \pfp\ captura PSPACE, a classe dos problemas de decisão que podem ser resolvidos usando espaço polinomial, sobre estruturas ordenadas:
+
+\begin{teorema}[\pfp\ = \ PSPACE, \ sobre \ estruturas  ordenadas]
+U\-ma  clas\-se de estruturas ordenadas pode ser definida em {\emph{PFP}} se, e somente se, está em {\emph{PSPACE}}.
+\end{teorema}
+
+Muitos outros resultados de captura têm sido provados para várias lógicas e classes de complexidade, ver referência \cite{Immerman99} para tais resultados. Temos as seguintes relações entre as lógicas mencionadas acima: 
+$$ 
+\textrm{\lfp} = \textrm{\ifp} \subseteq \textrm{$\exists$SO} \subseteq \textrm{PFP}, 
+$$ 
+onde a última inclusão somente vale para estruturas ordenadas. Queremos generalizar os operadores de ponto fixo considerados na teoria tradicional de ponto fixo a fim de explorar novas maneiras de definir lógicas visando a caracterização de seu poder expressivo através das classes de complexidade dentro da perspectiva da complexidade descritiva. Vamos introduzir a abordagem relacional no próximo capítulo. 
+
+

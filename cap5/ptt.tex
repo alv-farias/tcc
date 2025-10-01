@@ -1,0 +1,968 @@
+\chapter{\, Partição em Triângulos e problemas relacionados}
+
+Neste capítulo, vamos representar outro tipo de problema da categoria dos problemas da classe NP-completo. Trata-se dos problemas de Partição em Triângulos, que usamos a sigla PtT. Outro problema que será mostrado é o problema do Emparelhamento-3D (3DM). E, ainda temos o problema do Exact-3-Cover (X3C). A finalidade desse arsenal de problemas em NP-completo é passarmos por problemas com várias características e verificar que nosso estudo de representá-los usando gadgets para tentar reconhecer algum padrão existente na classe dos problemas NPC e ganhar maiores habilidades com a estrutura pensada aqui.
+
+\subsection*{5.1 \, Lógica do problema da Partição em triângulos}
+
+Uma {\em Partição em Triângulos} é um subconjunto de três vértices $C$ em um grafo $G$ tal que todos os membros do mesmo estão conectados por arestas (formando um clique) e que por sua vez é chamado de triângulo e nenhum triângulo pode compartilhar vértices ou arestas.
+
+Daí, o problema é definido assim:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em                         
+\item[\sf PtT:]\
+Será que é possível particionar todos os vértices do grafo $G$ em triângulos\,?
+
+\qquad
+--- (i.e., grupos de 3, onde todos estão conectados por arestas)
+
+\squishend \squishend \squishend
+
+\squishlist
+\item[\bf Teorema:] {\sf PtT} é NP-Completo.
+\squishend
+
+A seguir, nós vamos ver a abordagem com os {\em gadgets} lógicos para o problema da {\em partição de triângulos}.
+
+O primeiro passo é definir aquilo que {\sf \small É} ou {\sf \small Não É}, e no problema {\em PtT} nós temos o seguinte:
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]
+Ou o triângulo do grafo é selecionado ou não é selecionado
+\squishend \squishend
+
+\begin{center} \begin{tikzpicture}
+
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+\end{tikzpicture} \end{center}
+
+Daí, para obter o {\em gadget} da variável definimos a operação de negação ({\sf \small NEG})
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=8cm,yshift=-.8cm,rotate=90]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.8,-.9) {\scriptsize $\bullet$};
+    \node (n2) at (0.8,-.9) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=9.8cm,yshift=-.8cm,rotate=270]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.8,-.9) {\scriptsize $\bullet$};
+    \node (n2) at (0.8,-.9) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   %\node at (4,-2.2) {\em Se um deles É, então o outro Não é};
+
+\end{tikzpicture} \end{center}
+
+Quer dizer, como os triângulos compartilham vértice ou aresta, exatamente um eles devem ser selecionado para o particionamento.
+
+Essa incompatibilidade (operação de negação) pode ocorrer com mais de dois triângulos, tanto a negação por vértice em comum como a negação por aresta em comum:
+
+\vspace{4pt}
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=.9cm,yshift=-.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=9cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (1.6,0) {\scriptsize $\bullet$};
+    \node (n2) at (-.8,-1.2) {\scriptsize $\bullet$};
+    \node (n3) at (.8,-1.2) {\scriptsize $\bullet$};
+    \node (n4) at (2.4,-1.2) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)
+          (n0) to (n2)   (n1) to (n2)
+          (n0) to (n3)   (n1) to (n3)
+          (n0) to (n4)   (n1) to (n4);
+   \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Com isso temos a relação de negação:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em                         
+\item[\small \sf NEG:\,]
+Se um triângulo é selecionado, então o outro não é selecionado \:---\: (e vice-versa)
+\squishend \squishend \squishend
+
+
+\begin{comment}
+    Tendo como base a exclusão mútua é possível obter uma relação de equivalência lógica entre os triângulos, neste caso, se um determinado triângulo $A$ for selecionado, o triângulo $B$ também deve ser
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf A};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf B};
+   \end{scope}
+
+   \node at (1.6,-1.6) {\em O triângulo {\sf A} É \,sse\, o triângulo {\sf B} É};
+
+\end{tikzpicture} \end{center}
+\end{comment}
+
+\begin{comment}
+    E com essa construção é possível perceber um pequeno padrão na lógica dos triângulos: Se um caminho de triângulos tem tamanho par, a relação entre eles é estabelecida como exclusão mútua e se o caminho entre os triângulos tem tamanho ímpar, a relação é estabelecida como equivalência.
+
+\begin{center} \begin{tikzpicture}
+
+   % Caminho de tamanho 2
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf A};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf B};
+   \end{scope}
+
+   % Caminho de tamanho 3
+
+  \begin{scope}[xshift=-.8*.9cm,yshift=-1.9cm]
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf A};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf B};
+   \end{scope}
+  \end{scope}
+
+
+   % Caminho de tamanho 4
+
+  \begin{scope}[xshift=2*-.8*.9cm,yshift=2*-1.9cm]
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf A};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf B};
+   \end{scope}
+  \end{scope}
+
+
+   % Caminho de tamanho 5
+
+  \begin{scope}[xshift=3*-.8*.9cm,yshift=3*-1.9cm]
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf A};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=7.2cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf B};
+   \end{scope}
+  \end{scope}
+
+  \node at (7,-.35) {\sf exclusão mútua};
+  \node at (7,-.35-1.9) {\sf equivalência};
+  \node at (7,-.35-2*1.9) {\sf exclusão mútua};
+  \node at (7,-.35-3*1.9) {\sf equivalência};
+
+\end{tikzpicture} \end{center}
+
+A relação de incompatibilidade nos permite obter o {\em gadget} lógico {\sf \small NEG} que é o nosso {\em gadget} da variável. Em seguida foi possível obter uma relação de equivalência entre os triângulos. O próximo passo para definição da lógica da {\em partição em triângulos} ({\em PtT}) é obtermos o {\em gadget} lógico da disjunção ({\sf \small OU}).
+
+Na relação de disjunção, se os triângulos $A$ e $B$ são de valores opostos, ou seja, um {\sf \small É} selecionado e outro {\sf \small Não é}, a relação de disjunção está satisfeita e isso a exclusão mútua já permite mas a disjunção também é satisfeita se ambos os triângulos tem o mesmo valor.
+
+Neste segundo caso a equivalência não resolve pois a mesma permite ambos os triângulos não serem selecionados, por isso, tomando como base a exclusão mútua e uma pequena modificação é possível obter a seguinte construção:
+
+A intuição é que neste caso, se o novo triângulo $C$ for selecionado nenhum dos triângulos centrais podem ser selecionados e obrigando os triângulos $A$ e $B$ a serem selecionados.
+
+Com a construção da disjunção é bem fácil obtermos uma relação de implicação.
+
+Porque
+\[
+   (\, a \:\rightarrow\: b\,)
+   \quad \equiv \quad
+   (\, \bar a \:\vee\: b\,)
+\]
+
+Possibilitando obtermos a seguinte construção:
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8,xshift=-1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf A};
+   \end{scope}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\small \sf c};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf B};
+   \end{scope}
+
+   \node at (1.6,-2.3) {\em Se o triângulo {\sf A} É, então o triângulo {\sf B} É};
+   \node at (2.3,-3.1) {\em --- (mas, se {\sf A} Não é, então {\sf B} pode ser ou não ...)};
+\end{tikzpicture} \end{center}
+
+\subsection{Garbage Collection}
+
+A definição do problema {\em PtT} diz que todos os vértices do grafo $G$ devem ser cobertos pela seleção de triângulos. Só que isso complica bastante as coisas pois como podemos perceber nas nossas construções alguns vértices não são cobertos.
+
+Então podemos considerar uma variante do problema em que é necessário cobrir apenas os vértices marcados com ($\star$) do grafo e com isso as construções apresentadas ficam com alguns detalhes adicionais, como por exemplo a exclusão mútua:
+
+\begin{center} \begin{tikzpicture}
+
+  \begin{scope}[xshift=2*-.8*.9cm,yshift=2*-1.9cm]
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf A};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\large $\star$};
+    \node (n2) at (0.9,-.8) {\large $\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\small \sf c};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\large $\star$};
+    \node (n2) at (0.9,-.8) {\large $\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\small \sf d};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf B};
+   \end{scope}
+  \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Neste caso, ao selecionar todos os vértices ($\star$) a problemática é satisfeita mas ainda assim sobrariam vértices. Em alguns casos, é possível adicionar componentes que recolhem os vértices descobertos - ({\em Garbage Collector}).
+
+A intuição da exclusão mútua com ($\star$) é que exatamente um dos triângulos $c$ e $d$ será selecionado, logo, um deles terá um vértice descoberto e podemos cobri ele da seguinte forma:
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf A};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (nc) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\large $\star$};
+    \node (n2) at (0.9,-.8) {\large $\star$};
+
+    \draw (nc) to (n1)   (n1) to (n2)   (n2) to (nc);
+
+    \node at (0,-.5) {\small \sf c};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (nd) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\large $\star$};
+    \node (n2) at (0.9,-.8) {\large $\star$};
+
+    \draw (nd) to (n1)   (n1) to (n2)   (n2) to (nd);
+
+    \node at (0,-.5) {\small \sf d};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize \sf B};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=1.0cm]
+    \node (g1) at (-.4,0) {\scriptsize $\bullet$};
+    \node (g2) at (0.4,0) {\scriptsize $\bullet$};
+
+    \draw (g1) to (g2)
+          (g1) to (nc)  (g1) to (nd)
+          (g2) to (nc)  (g2) to (nd);
+   \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Mas nas outras construções (disjunção e implicação) ainda não fica claro como o componente local deve ser para cobrir os vértices descobertos após a seleção.
+
+No entanto, a construção de um esquema {\em Global} resolveria esse problema. No caso, teríamos 3 cópias do grafo $G$
+
+\begin{center} \begin{tikzpicture}
+
+   \draw (0,0) ellipse (1cm and .85cm);
+
+   \draw (6,0) ellipse (1cm and .85cm);
+
+   \draw (3,-2.5) ellipse (1cm and .85cm);
+
+   \node at (-1.2,.8) {$\sf G$};
+   \node at (7.2,.8) {$\sf G_1$};
+   \node at (1.8,-3.2) {$\sf G_2$};
+
+\end{tikzpicture} \end{center}
+
+A intuição é que as 3 cópias do grafo $G$ obviamente terão as cópias dos vértices não cobertos e por esse quantitativo de cópias é possível fazer triângulos com os vértices não selecionados.
+
+\begin{center} \begin{tikzpicture}
+
+   \draw (0,0) ellipse (1cm and .85cm);
+   \node (x) at (0,0) {\scriptsize \sf $\bullet$};
+
+   \draw (6,0) ellipse (1cm and .85cm);
+   \node (x1) at (6,0) {\scriptsize \sf $\bullet$};
+
+   \draw (3,-2.5) ellipse (1cm and .85cm);
+   \node (x2) at (3,-2.5) {\scriptsize \sf $\bullet$};
+
+   \node at (-1.2,.8) {$\sf G$};
+   \node at (7.2,.8) {$\sf G_1$};
+   \node at (1.8,-3.2) {$\sf G_2$};
+
+   \draw (x) to (x1)  (x1) to (x2)  (x2) to (x);
+
+\end{tikzpicture} \end{center}
+
+Agora, é fácil ver que
+
+\squishlist \item[] \squishlist
+
+\vspace{4pt}
+\item[\tt 1.]
+Qualquer seleção de triângulos que cobre todos os vértices marcados ($\star$) de $G$,\\
+pode ser estendida para cobrir todos os vértices do grafo $G$-$G_1$-$G_2$
+
+\vspace{4pt}
+\item[\tt 2.]
+Qualquer seleção de triângulos que cobre todos os vértices do grafo $G$-$G_1$-$G_2$\\
+contém uma coleção de triângulos em $G$ que cobre todos os vértices marcados ($\star$) 
+de $G$\\
+--- ({\em porque os vértices marcados de $G$ estão todos cobertos, e eles só possuem
+arestas em $G$})
+
+\squishend \squishend
+
+\subsection{Continuando a Lógica dos triângulos}
+
+Com a construção do {\em gadget} da variável {\sf \small NEG} e o {\em gadget} da disjunção ({\sf \small OU}) o próximo passo é definir o {\em gadget} da disjunção tripla ({\sf \small TROU}).
+\[
+   (\, x \:\vee\: y \:\vee\: z \,)
+\]
+E para isso, a gente começa com a nossa disjunção
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  x};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-.8cm]
+    \node (n0) at (0,0) {};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\small \sf c};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  y};
+   \end{scope}
+
+\end{tikzpicture} \end{center}
+
+A construção da disjunção atual obriga que os triângulos $x$ ou $x$ (ou ambos) seja selecionados, mas para termos a construção do {\sf \small TROU} deve haver a possibilidade de ambos não serem. Considere então a seguinte modificação
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (x2) at (0.9,-.8) {};
+
+    \draw (n0) to (n1)   (n1) to (x2)   (x2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  x};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-.8cm]
+    \node (n0) at (0,0) {};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\small \sf c};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (y1) at (-.9,-.8) {};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (y1)   (y1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  y};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-3.5cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+
+    \draw[bend left]  (n0) to (x2);
+    \draw[bend right] (n0) to (y1);
+    \draw (x2) .. controls (-.7,.5) and (0.7,0.5) .. (y1);
+
+    \node at (0,0.6) {\small \sf d};
+   \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Com a adição do triângulo $d$ é possível que $x$ e $y$ não sejam selecionados ao selecionarmos os triângulos $c$ e $d$ e isso permite a construção do {\em gadget} do {\sf \small OU}-{\em modificado} atua ligando e desligando a disjunção entre $x$ e $y$ - ({\em i.e, elimina qualquer restrição sobre as variáveis}).
+
+Por outro lado, se for necessário manter a disjunção entre $x$ e $y$ funcionando, basta não selecionar o triângulo $d$.
+
+A intuição agora é portanto, utilizar uma terceira variável $z$ que quando a mesma não for selecionada a disjunção entre $x$ e $y$ deve se manter funcionando.
+\[
+   (\, z \:\vee\: x \:\vee\: y \,)
+   \quad \equiv \quad
+   (\, \bar z \:\rightarrow\: (x \vee y) \,)
+\]
+
+E a construção pode ser feita da seguinte forma:
+\end{comment}
+
+O próximo passo para a abordagem dos {\em gadgets} lógicos é a construção do {\em gadget} do {\sf \small OU}.
+
+E aqui é feita a seguinte esperteza adicionando alguns vértices "estrela" que são obrigados a serem cobertos.
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  x};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-.8cm]
+    \node (n0) at (0,0) {};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\small \sf c};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  y};
+   \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Quer dizer, é fácil perceber que selecionando o triângulo $c$ os triângulos $x$ e $y$ devem ser selecionados, caso contrário, um dos dois ficará de fora do {\em particionamento}.
+
+Isso significa que ao menos um dos triângulos ($x, y$) deve assumir o estado {\sf \small É} (possivelmente os dois).
+
+Agora é necessário obtermos o {\em gadget} do {\sf \small TROU}.
+
+E isso é uma tarefa fácil de obter com uma pequena alteração no {\sf \small OU}.
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (x2) at (0.9,-.8) {};
+
+    \draw (n0) to (n1)   (n1) to (x2)   (x2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  x};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-.8cm]
+    \node (n0) at (0,0) {};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\small \sf c};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (y1) at (-.9,-.8) {};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (y1)   (y1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  y};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-3.5cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+
+    \draw[bend left]  (n0) to (x2);
+    \draw[bend right] (n0) to (y1);
+    \draw (x2) .. controls (-.7,.5) and (0.7,0.5) .. (y1);
+
+    \node at (0,0.6) {\small \sf d};
+   \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Com essa alteração retiramos a restrição de um dos triângulos $x, y$ serem selecionados (ou ambos).
+
+E concluímos a esperteza para o {\sf \small TROU} da seguinte forma:
+
+
+
+
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (x2) at (0.9,-.8) {};
+
+    \draw (n0) to (n1)   (n1) to (x2)   (x2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  x};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-.8cm]
+    \node (n0) at (0,0) {};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\small \sf c};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (y1) at (-.9,-.8) {};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (y1)   (y1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  y};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-3.5cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+
+    \draw[bend left]  (n0) to (x2);
+    \draw[bend right] (n0) to (y1);
+    \draw (x2) .. controls (-.7,.5) and (0.7,0.5) .. (y1);
+
+    \node at (0,0.6) {\small \sf d};
+   \end{scope}
+
+
+   \begin{scope}[xshift=-2.17cm,yshift=-2.82cm]
+   \begin{scope}[scale=.8]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (x2) at (0.9,-.8) {};
+
+    \draw (n0) to (n1)   (n1) to (x2)   (x2) to (n0);
+
+    \node at (0,-.5) {\scriptsize  z};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-.8cm]
+    \node (n0) at (0,0) {};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\small \sf f};
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {$\star$};
+    \node (n2) at (0.9,-.8) {$\star$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=5.4cm]
+    \node (n0) at (0,0) {};
+    \node (y1) at (-.9,-.8) {};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (y1)   (y1) to (n2)   (n2) to (n0);
+
+    \node at (0,-.5) {\sf  e};
+   \end{scope}
+
+   \end{scope}
+
+\end{tikzpicture} \end{center}
+
+{\bf Análise:}
+
+\squishlist \item[] \squishlist
+
+\item[\tt 1.]
+Se $z$ {\sf \small Não é} selecionado, então o triângulo $e$ tem que ser selecionado, o que implica que $d$
+{\sf \small Não é} selecionado, o que implica que $x,y$ devem satisfazer $(x \vee y)$;
+
+\item[\tt 2.]
+Se $z$ {\sf \small É} selecionado, então $e$ pode ser ou não ser selecionado, o que implica que
+$d$ também pode ser ou não ser selecionado, o que elimina qualquer restrição sobre $x,y$.
+
+\squishend \squishend
+
+Daí, com os {\em gadgets} lógicos: {\sf \small NEG, OU} e {\sf \small TROU} é fácil fazer uma redução de  {\sf \small 3SAT}.
+
+\input{cap5/3DM}
+\input{cap5/x3c}

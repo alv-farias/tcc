@@ -1,0 +1,26 @@
+\subsection*{5.3 \, Lógica do problema Exact-3-Cover (X3C)}
+
+Dado um conjunto $X$ e uma determinada coleção de subconjuntos $C$, um {\em exact-cover} é uma subcoleção de conjuntos $C' \subseteq C$ em que cada um dos elementos de $X$ é coberto exatamente uma vez por um subconjunto de $C'$
+
+Daí, o problema {\sf \small X3C} pode ser definido da seguinte forma:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em                         
+\item[\sf X3C:]\
+Será que é possível cobrir todos os elementos de $X$ utilizando subconjuntos de 3 elementos onde cada elemento só aparece em exatamente um subconjunto\,?
+\squishend \squishend \squishend
+
+\squishlist
+\item[\bf Teorema:] {\sf X3C} é NP-Completo.
+\squishend
+
+Os 3 problemas citados neste capítulo são bem semelhantes e analisando o problema {\em exact-3-cover}, podemos nos apoiar na redução para o problema das {\em partições de triângulos}, utilizando elementos semelhantes com base nos {\em gadgets} lógicos da linguagem dos triângulos.
+
+A intuição é a seguinte, converter o conjunto $X$ com a coleção $C$ em um determinado grafo $G = (V, E)$. Para cada 3-subconjunto podemos implementar um triângulo e que neste caso poderá ter duas soluções dentro do problema {\sf \small PtT} que corresponde a selecionar ou não o 3-subconjunto.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap5//imagens/3subconjunto.png}
+    \caption{3-subconjunto em PtT}
+    \label{fig:3subInPtt}
+\end{figure}
+

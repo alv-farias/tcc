@@ -1,0 +1,420 @@
+\subsection*{3.4 \: A lógica do problema do Conjunto Dominante}
+
+Um {\em Conjunto Dominante} em um grafo $G$ é um subconjunto de vértices $D$ onde todos os vértices do grafo $G$ ou estão em $D$ ou são vizinhos de algum vértices que está em $D$.
+
+Daí, o problema é definido assim:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em
+\item[\sf CDom:]\
+Será que existe um subconjunto de vértices $D$ de tamanho $k$ tal que todo vértice do grafo $G$ ou está em $D$ ou tem um vizinho em $D$\,?
+\squishend \squishend \squishend 
+
+\squishlist
+\item[\bf Teorema:] {\sf CDom} é NP-Completo.
+\squishend
+
+Nos exemplos abaixo é bem fácil identificar os {\em conjuntos dominantes}
+
+\begin{comment}
+Mais uma vez é possível perceber um problema de minimização pois a dificuldade está em encontrar um {\em conjunto dominante} pequeno.
+
+Portanto, para provar que o problema do {\em conjunto dominante} é NP-completo, pode ser feita a redução do mesmo para um outro problema de minimização, neste caso a {\em cobertura de vértices}.
+
+Dado um grafo $G$ é possível construir um grafo $\Bar{G}$ onde para cada aresta $(u,v)$ do grafo original é adicionado um novo vértice $uv$ que está conectado aos dois extremos da aresta $(u,v)$. 
+\end{comment}
+
+
+% \fig{.3}{./imagens-clique-CDom/cdom.png}
+
+\begin{center} \begin{tikzpicture}[xscale=1.0,yscale=.8]
+
+   \node (n1) at (0,-1) {\small $\bullet$};
+   \node at ($ (n1) - (.3,0.4) $) {$c$};
+
+   \node (n2) at (0,1) {\small $\bullet$};
+   \node at ($ (n2) - (.3,-.4) $) {$a$};
+
+
+   \node (n3) at (2,1) {\small $\bullet$};
+   \node at ($ (n3) - (-.3,-.4) $) {$b$};
+
+   \node (n4) at (2,-1) {\small $\bullet$};
+   \node at ($ (n4) - (-.3,0.4) $) {$d$};
+
+   \node (n0) at (3.2,0) {\small $\bullet$};
+   \node at ($ (n0) + (0.4,0.0) $) {$e$};
+
+   \draw[thick] (n0) to (n3)  (n0) to (n4);
+
+   \draw[thick] (n1) to (n2)  (n2) to (n3)  
+                (n3) to (n4)  (n4) to (n1);  
+
+ \begin{scope}[xshift=8cm]
+   \node (nc) at (0,-1) {\small $\bullet$};
+   \node at ($ (nc) - (.3,0.4) $) {$c$};
+
+   \node (na) at (0,1) {\small $\bullet$};
+   \node at ($ (na) - (.3,-.4) $) {$a$};
+
+
+   \node (nb) at (2,1) {\small $\bullet$};
+   \node at ($ (nb) - (-.2,-.5) $) {$b$};
+
+   \node (nd) at (2,-1) {\small $\bullet$};
+   \node at ($ (nd) - (-.2,0.5) $) {$d$};
+
+   \node (ne) at (3.2,0) {\small $\bullet$};
+   \node at ($ (ne) + (0.4,0.0) $) {$e$};
+
+   \draw[thick] (ne) to (nb)  (ne) to (nd);
+
+   \draw[thick] (nc) to (na)  (na) to (nb)  
+                (nb) to (nd)  (nd) to (nc);  
+
+   \node[gray!70] (nac) at (-1.0,0) {\small $\bullet$};
+   \node[gray!70] at ($ (nac) - (0.5,0.0) $) {$ac$};
+
+   \node[gray!70] (nab) at (1.0,1.8) {\small $\bullet$};
+   \node[gray!70] at ($ (nab) + (0.0,0.5) $) {$ab$};
+
+   \node[gray!70] (ncd) at (1.0,-1.8) {\small $\bullet$};
+   \node[gray!70] at ($ (ncd) + (0.0,-.5) $) {$ab$};
+
+   \node[gray!70] (nbe) at (3.2,1.0) {\small $\bullet$};
+   \node[gray!70] at ($ (nbe) + (0.5,0.5) $) {$be$};
+
+   \node[gray!70] (nde) at (3.2,-1.0) {\small $\bullet$};
+   \node[gray!70] at ($ (nde) + (0.5,-.5) $) {$de$};
+
+   \node[gray!70] (nbd) at (1.3,0.0) {\small $\bullet$};
+   \node[gray!70] at ($ (nbd) + (-.5,0.0) $) {$bd$};
+
+   \draw[gray!70,thick] (na) to (nac)   (nc) to (nac);
+   \draw[gray!70,thick] (na) to (nab)   (nb) to (nab);
+   \draw[gray!70,thick] (nc) to (ncd)   (nd) to (ncd);
+   \draw[gray!70,thick] (nb) to (nbe)   (ne) to (nbe);
+   \draw[gray!70,thick] (nd) to (nde)   (ne) to (nde);
+   \draw[gray!70,thick] (nb) to (nbd)   (nd) to (nbd);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+\vspace{-10pt}
+
+\begin{comment}
+    A intuição é que qualquer {\em Cobertura de vértices} no grafo $G$ é um {\em conjunto dominante} em $\Bar{G}$ 
+\\---\: (Por que?)
+
+O grafo $\Bar{G}$ contém todos os vértices do grafo original, logo a {\em cobertura de vértices} onde pelo menos um dos vértices do grafo $G$ faz parte, está presente no grafo $\Bar{G}$. Se para cada aresta ($u,v$) foi adicionado um novo vértice intermediário ($uv$) pelo menos um de seus vértices adjacentes ($u$ ou $v$) está na cobertura de vértices do grafo $G$.
+
+Um {\em conjunto dominante} é um conjunto de vértices tal que cada vértice do grafo pertence ao {\em conjunto dominante} ou é conectado a um membro dele. Se considerarmos como {\em conjunto dominante} a {\em cobertura de vértices do grafo original}, cada vértice do grafo original $G$ faz parte do {\em conjunto dominante} naturalmente e consequentemente domina todos os vértices intermediários pela própria construção.
+
+Agora, imagine que $D$ é {\em um conjunto dominante} em $\Bar{G}$ com tamanho $k$. Se $D$ não contém nenhum dos novos vértices $uv$, então $D$ também é uma {\em cobertura de vértices} no grafo original $G$ - (Por que?)
+
+Como o conjunto $D$ é dominante, todos os vértices do grafo $\Bar{G}$ são parte de $D$ ou vizinhos de algum algum vértice de $D$ e isso obviamente inclui os vértices $uv$ que pela própria restrição, não fazem parte do {\em conjunto dominante}.
+
+Se o vértice $uv$ é dominado, isso indica que pelo menos um dos vértices adjacentes ($u$ ou $v$) fazem parte do conjunto dominante $D$ e isso implica que para cada aresta ($u,v$) no grafo $G$ pelo menos um dos vértices está em $D$. Finalmente, como $D$ contém pelo menos um dos vértices ($u,v$) o mesmo satisfaz a condição para ser uma cobertura de vértice no grafo original.
+
+Mas caso o {\em conjunto dominante} $D$ contém algum vértice $uv$. Então se $u$ ou $v$ está contido em $D$ podemos remover o vértice $uv$ do subconjunto $D$ e substituir por algum vértice original do grafo $G$. Se nenhum deles está no subconjunto $D$ então podemos trocar o vértice $uv$ por qualquer um dos vértices originais.
+
+O subconjunto resultante continua sendo um {\em conjunto dominante} de $\Bar{G}$. Esse processo pode ser executado repetidas vezes até não haver mais vértices $uv$ no subconjunto $D$. E esse subconjunto $D$ que contém apenas vértices do grafo original $G$ é um cobertura de vértices no mesmo.
+\end{comment}
+
+A seguir é apresentada a abordagem em termos de {\em gadgets} lógicos. Novamente, o primeiro passo é definir aquilo que {\sf \small É} ou {\sf \small Não É}, e nesse caso tem-se a seguinte ideia:
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]
+ou o vértice $v$ é selecionado para o conjunto dominante ou ele não é.
+\squishend \squishend
+
+Daí, para obter o {\em gadget} da variável é necessário definir a operação de negação ({\sf \small NEG}), e isso é obtido com a seguinte esperteza:
+
+% \fig{.4}{./imagens-clique-CDom/neg-v2.png}
+
+\begin{center} \begin{tikzpicture}[outer sep=-1.5pt]
+
+ \begin{scope}[yscale=1.2]
+   \node (x) at (0,0) {\small $\bullet$};
+   \node[right] at (1,0) {\small \sf É};
+
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+   \node[right] at (1,-1.2) {\small \sf Não é};
+
+   \node (a) at (-1.0,-.6) {};
+
+   \node (b1) at (-1.0,-.4) {\small $\bullet$};
+   \node (b2) at (-1.0,-.8) {\small $\bullet$};
+
+   \draw[thick] (x) to (nx)   (b1) to (x)   (b1) to (nx)
+                              (b2) to (x)   (b2) to (nx);
+
+   \node[left] at (-1,0.4) {\small \sf k = 1};
+
+   \node at (0,-2.0) {$x$};
+
+   \draw [gray!80] plot [smooth , tension=.8] coordinates {($ (a) - (0.35,-.35) $) 
+                                                           ($ (x) + (0.15,0.35) $) 
+                                                           ($ (x) + (0.5,-.6) $)
+                                                           ($ (nx) + (0.15,-.35) $) 
+                                                           ($ (a) - (0.35,0.35) $)
+                                                         };
+   \draw[gray!80] ($ (a) - (0.35,0.35) $) to ($ (a) - (0.35,-.35) $);
+
+ \end{scope}
+     
+\end{tikzpicture} \end{center}
+Quer dizer,
+\squishlist \item[] \squishlist
+\item[\bf -] Em CDom $k=1$ indica que é necessário pelo menos um vértice para se obter um conjunto dominante no {\em gadget} da variável;
+\item[\bf -] Neste caso, os únicos vértices que dominam todos os outros são os vértices mais a direita que indicam os estados {\sf \small É} ou {\sf \small Não É}.
+\squishend \squishend    
+
+O próximo passo é obter o {\em gadget} lógico para o {\sf \small OU}. Para isso, tem-se seguinte esperteza:
+
+% \fig{.3}{./imagens-clique-CDom/ou-cdom.png}
+
+\begin{center} \begin{tikzpicture}[outer sep=-1.5pt]
+
+ \begin{scope}[yscale=1.2]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+
+   \node (a) at (-1.0,-.6) {};
+
+   \node (b1) at (-1.0,-.4) {\small $\bullet$};
+   \node (b2) at (-1.0,-.8) {\small $\bullet$};
+
+   \draw[thick] (x) to (nx)   (b1) to (x)   (b1) to (nx)
+                              (b2) to (x)   (b2) to (nx);
+
+   \node[left] at (-1,0.4) {\small \sf k = 1};
+
+   \node at (0,-2.0) {$x$};
+
+   \draw [gray!80] plot [smooth , tension=.8] coordinates {($ (a) - (0.35,-.35) $) 
+                                                           ($ (x) + (0.15,0.35) $) 
+                                                           ($ (x) + (0.5,-.6) $)
+                                                           ($ (nx) + (0.15,-.35) $) 
+                                                           ($ (a) - (0.35,0.35) $)
+                                                         };
+   \draw[gray!80] ($ (a) - (0.35,0.35) $) to ($ (a) - (0.35,-.35) $);
+
+ \end{scope}
+     
+ \begin{scope}[xshift=8cm,xscale=-1,yscale=1.2]
+
+   \node (y) at (0,0) {\small $\bullet$};
+   \node (ny) at (0,-1.2) {\small $\bullet$};
+
+   \node (a) at (-1.0,-.6) {};
+
+   \node (b1) at (-1.0,-.4) {\small $\bullet$};
+   \node (b2) at (-1.0,-.8) {\small $\bullet$};
+
+   \draw[thick] (y) to (ny)   (b1) to (y)   (b1) to (ny)
+                              (b2) to (y)   (b2) to (ny);
+
+   \node[left] at (-2.0,0.4) {\small \sf k = 1};
+
+   \node at (0,-2.0) {$y$};
+
+   \draw [gray!80] plot [smooth , tension=.8] coordinates {($ (a) - (0.35,-.35) $) 
+                                                           ($ (y) + (0.15,0.35) $) 
+                                                           ($ (y) + (0.5,-.6) $)
+                                                           ($ (ny) + (0.15,-.35) $) 
+                                                           ($ (a) - (0.35,0.35) $)
+                                                         };
+   \draw[gray!80] ($ (a) - (0.35,0.35) $) to ($ (a) - (0.35,-.35) $);
+
+ \end{scope}
+     
+   \node (o1) at (3.2,0) {\small $\bullet$};
+   \node (o2) at (4.8,0) {\small $\bullet$};
+   \node (o3) at (4,0.6) {\small $\bullet$};
+   \node (o4) at (4,-.6) {\small $\bullet$};
+
+   \draw[thick] (o1) to (o3)    (o3) to (o4)   (o4) to (o2);
+
+   \node at (4.0,1.4) {\small \sf k = 1};
+   \node at (4.0,-1.4) {\small \sf OU};
+
+   \draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (o1) - (0.35,0.0) $) 
+                                                                ($ (o3) + (0.00,0.3) $) 
+                                                                ($ (o2) + (0.35,0.0) $) 
+                                                                ($ (o4) + (0.00,-.3) $) 
+                                                         };
+
+   \draw[thick] (x) to (o1)    (o2) to (y);
+
+\end{tikzpicture} \end{center}
+
+A ideia da construção é que os vértices centrais do {\sf \small OU} só podem ser dominados se um deles for selecionado. Isto significa que sempre um dos vértices das extremidades ficará de fora do conjunto dominante. Logo, aquele que não faz parte do {\em conjunto dominante} deve ser dominado por um dos {\em gadgets} de variáveis ({\sf \small NEG}).
+
+Agora é preciso obter o {\em gadget} lógico do {\sf \small TROU}, e a intuição é a seguinte:
+
+% \fig{.3}{./imagens-clique-CDom/ou-m-cdom.png}
+
+\begin{center} \begin{tikzpicture}
+
+   \node (o1) at (3.2,0) {\small $\bullet$};
+   \node (o2) at (4.8,0) {\small $\bullet$};
+   \node (o3) at (4,0.6) {\small $\bullet$};
+   \node (o4) at (4,-.6) {\small $\bullet$};
+
+   \draw[thick] (o1) to (o3)    (o3) to (o4)   (o4) to (o2);
+
+   \node at (4.0,1.4) {\small \sf k = 2};
+   \node at (4.0,-3.2) {\small \sf OU-modificado};
+
+   \node (c) at (4.0,-1.4) {\small $\bullet$};
+   \node (d) at (4.0,-2.1) {\small $\bullet$};
+
+   \draw[thick] (c) to (d);
+   \draw[thick,bend left] (d) to (o1);
+   \draw[thick,bend right] (d) to (o2);
+
+   \draw [gray!80] plot [smooth cycle, tension=1.0] coordinates {($ (o1) - (0.75,0.0) $) 
+                                                                ($ (o3) + (0.00,0.3) $) 
+                                                                ($ (o2) + (0.75,0.0) $) 
+                                                                ($ (d) + (0.00,-.5) $) 
+                                                         };
+
+\end{tikzpicture} \end{center}
+
+Basicamente, os dois vértices adicionados só podem ser dominados se um deles for selecionado. Isso permite que os {\em gadgets} de variáveis ({\sf \small NEG}) estejam livres para assumir qualquer valor caso o vértice mais a baixo seja selecionado. Com isso é fácil obter o {\sf \small TROU}.
+
+\begin{center} \begin{tikzpicture}[outer sep=-1.5pt]
+
+ \begin{scope}[yscale=1.2]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+
+   \node (a) at (-1.0,-.6) {};
+
+   \node (b1) at (-1.0,-.4) {\small $\bullet$};
+   \node (b2) at (-1.0,-.8) {\small $\bullet$};
+
+   \draw[thick] (x) to (nx)   (b1) to (x)   (b1) to (nx)
+                              (b2) to (x)   (b2) to (nx);
+
+   \node[left] at (-1,0.4) {\small \sf k = 1};
+
+   \node at (0,-2.0) {$x$};
+
+   \draw [gray!80] plot [smooth , tension=.8] coordinates {($ (a) - (0.35,-.35) $) 
+                                                           ($ (x) + (0.15,0.35) $) 
+                                                           ($ (x) + (0.5,-.6) $)
+                                                           ($ (nx) + (0.15,-.35) $) 
+                                                           ($ (a) - (0.35,0.35) $)
+                                                         };
+   \draw[gray!80] ($ (a) - (0.35,0.35) $) to ($ (a) - (0.35,-.35) $);
+
+ \end{scope}
+     
+ \begin{scope}[xshift=8cm,xscale=-1,yscale=1.2]
+
+   \node (y) at (0,0) {\small $\bullet$};
+   \node (ny) at (0,-1.2) {\small $\bullet$};
+
+   \node (a) at (-1.0,-.6) {};
+
+   \node (b1) at (-1.0,-.4) {\small $\bullet$};
+   \node (b2) at (-1.0,-.8) {\small $\bullet$};
+
+   \draw[thick] (y) to (ny)   (b1) to (y)   (b1) to (ny)
+                              (b2) to (y)   (b2) to (ny);
+
+   \node[left] at (-2.0,0.4) {\small \sf k = 1};
+
+   \node at (0,-2.0) {$y$};
+
+   \draw [gray!80] plot [smooth , tension=.8] coordinates {($ (a) - (0.35,-.35) $) 
+                                                           ($ (y) + (0.15,0.35) $) 
+                                                           ($ (y) + (0.5,-.6) $)
+                                                           ($ (ny) + (0.15,-.35) $) 
+                                                           ($ (a) - (0.35,0.35) $)
+                                                         };
+   \draw[gray!80] ($ (a) - (0.35,0.35) $) to ($ (a) - (0.35,-.35) $);
+
+ \end{scope}
+     
+ \begin{scope}[xshift=8.8cm,yshift=-5.5cm,xscale=-1,yscale=1.2]
+
+   \node (z) at (0,0) {\small $\bullet$};
+   \node (nz) at (0,-1.2) {\small $\bullet$};
+
+   \node (a) at (-1.0,-.6) {};
+
+   \node (b1) at (-1.0,-.4) {\small $\bullet$};
+   \node (b2) at (-1.0,-.8) {\small $\bullet$};
+
+   \draw[thick] (z) to (nz)   (b1) to (z)   (b1) to (nz)
+                              (b2) to (z)   (b2) to (nz);
+
+   \node[left] at (-2.0,0.4) {\small \sf k = 1};
+
+   \node at (0,-2.0) {$z$};
+
+   \draw [gray!80] plot [smooth , tension=.8] coordinates {($ (a) - (0.35,-.35) $) 
+                                                           ($ (z) + (0.15,0.35) $) 
+                                                           ($ (z) + (0.5,-.6) $)
+                                                           ($ (nz) + (0.15,-.35) $) 
+                                                           ($ (a) - (0.35,0.35) $)
+                                                         };
+   \draw[gray!80] ($ (a) - (0.35,0.35) $) to ($ (a) - (0.35,-.35) $);
+
+ \end{scope}
+     
+   \node (o1) at (3.2,0) {\small $\bullet$};
+   \node (o2) at (4.8,0) {\small $\bullet$};
+   \node (o3) at (4,0.6) {\small $\bullet$};
+   \node (o4) at (4,-.6) {\small $\bullet$};
+
+   \draw[thick] (o1) to (o3)    (o3) to (o4)   (o4) to (o2);
+
+   \node at (4.0,1.4) {\small \sf k = 2};
+  %\node at (4.0,-3.2) {\small \sf OU-modificado};
+
+   \node (c) at (4.0,-1.4) {\small $\bullet$};
+   \node (d) at (4.0,-2.1) {\small $\bullet$};
+
+   \draw[thick] (c) to (d);
+   \draw[thick,bend left] (d) to (o1);
+   \draw[thick,bend right] (d) to (o2);
+
+   \draw [gray!80] plot [smooth cycle, tension=1.0] coordinates {($ (o1) - (0.75,0.0) $) 
+                                                                ($ (o3) + (0.00,0.3) $) 
+                                                                ($ (o2) + (0.75,0.0) $) 
+                                                                ($ (d) + (0.00,-.5) $) 
+                                                         };
+   \draw[thick] (x) to (o1)    (o2) to (y);
+
+ \begin{scope}[xshift=0.8cm,yshift=-5.5cm]
+
+   \node (o1) at (3.2,0) {\small $\bullet$};
+   \node (o2) at (4.8,0) {\small $\bullet$};
+   \node (o3) at (4,0.6) {\small $\bullet$};
+   \node (o4) at (4,-.6) {\small $\bullet$};
+
+   \draw[thick] (o1) to (o3)    (o3) to (o4)   (o4) to (o2);
+
+   \node at (4.0,1.4) {\small \sf k = 1};
+   \node at (4.0,-1.4) {\small \sf OU};
+
+   \draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (o1) - (0.35,0.0) $) 
+                                                                ($ (o3) + (0.00,0.3) $) 
+                                                                ($ (o2) + (0.35,0.0) $) 
+                                                                ($ (o4) + (0.00,-.3) $) 
+                                                         };
+   \draw[thick,bend right=60] (d) to (o1);
+   \draw[thick] (o2) to (z);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Com todos os problemas apresentados nesse capítulo, torna-se clara a ideia que temos como representar os problemas que trabalhamos com a estrutura de gadgets lógicos.
+

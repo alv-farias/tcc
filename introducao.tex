@@ -1,0 +1,581 @@
+\chapter{Introdução} \label{introducao}
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Os estudos que geralmente são feitos na área de computação, relacionados a computabilidade dos problemas algorítmicos, buscam categorizar esses problemas pelo grau de suas dificuldades inerentes. É muito comum deparar-se com problemas fáceis e com problemas bem difíceis, mas, como determinar quão difícil é um problema? Durante bastante tempo, vários estudos são realizados com o objetivo de determinar parâmetros que podem definir o nível de dificuldade de um problema e ainda de alguma forma categorizá-los.
+
+A maior parte dos problemas computacionais classificados são definidos a partir de uma máquina de Turing. De maneira resumida, uma máquina de Turing pode ser definida como uma sextupla \(M = (Q, \Sigma, q_0, F^+, F^-, \delta)\), onde há o conjunto de estados, o alfabeto, o estado inicial, estados de aceitação, estados de rejeição e a função de transição, respectivamente \cite{papadimitriou1996computationalcomplexity}.
+
+Quando se trata de problemas computacionais há várias classes que são estudadas. Em termos de linguagens é possível definir a classe P como os problemas decidíveis em tempo polinomial em uma máquina de Turing determinística (de fita única). Já os problemas NP são aqueles que podem ser verificados em tempo polinomial e em termos de linguagem estar em NP significa que o problema é decidido por uma máquina de Turing não-determinística de tempo polinomial \cite{sipser2012introducaoateoria}.
+
+Em teoria da complexidade computacional tem-se que os problemas NP-completos são os problemas mais difíceis da classe de problemas NP. Um determinado problema ''A'' em NP está em NPC se somente se todos os problemas NP podem ser reduzidos à ele. A redução polinomial é tida com o principal mecanismo para demonstrar que um problema é NPC \cite{cormen2012algoritmos}.
+
+O conceito de problemas NPC foi inicialmente sugerido por Stephen Cook e Leonid Levin em meados dos anos 70. Os autores indicaram que alguns problemas tidos como NP eram de fato NP-completo, logo, se um determinado algoritmo de tempo polinomial fosse apresentado para um problema NPC todos os outros problemas em NP seriam resolvidos em tempo polinomial \cite{sipser2012introducaoateoria}.
+
+A redução polinomial é a principal técnica para investigar problemas NPC pois a mesma consiste em demonstrar que dois problemas são relacionados \cite{gareyjohnson1979computersandintractability} e apesar disso, muito do que é documentado na literatura no que se diz respeito a tais reduções acabam sendo apresentados de maneira mais direta, não havendo um detalhamento sobre o procedimento de redução realizado. De certa maneira isso responde ao questionamento que leva ao uso da técnica de maneira mais direta, mas deixa uma lacuna dentro de tal análise sobre os passos executados evitando por exemplo uma nova implementação para problemas distintos.
+
+Uma das propostas deste trabalho é apresentar uma investigação sobre os problemas NPC na ótica de suas reduções, partindo do entendimento de um determinado problema e analisando o mesmo com a finalidade de entender quais passos podem ser dados para se obter a redução que muitas vezes é apresentada de forma direta.
+
+Quer dizer, quando a gente se debruça sobre esse assunto, consultando livros ou
+a internet, a gente encontra um monte de reduções e argumentos de corretude já
+prontos.
+
+E daí, o sentimento que nos acomete é expresso por perguntas como
+
+\squishlist \item[] \squishlist \em
+\item\,
+Como é que se pensou nisso\,?
+\squishend \squishend
+
+ou
+
+\squishlist \item[] \squishlist \em
+\item\,
+Será que eu conseguiria pensar em algo assim\,?
+\squishend \squishend
+
+ou ainda 
+
+\squishlist \item[] \squishlist \em
+\item\,
+Como é que se pensa sobre isso\,?
+\squishend \squishend
+
+Bom, outra proposta desse trabalho é responder essas perguntas.
+
+Mas, voltando ao começo da história, a nossa perplexidade inicial foi superada
+quando alguém sugeriu: ``Bom, em uma redução, um problema funciona como uma
+linguagem que usamos para descrever outro problema''.
+
+Esse é o ponto de vista lógico.
+
+E esse foi o ponto de partida do nosso trabalho \:---\: ({\em o título apareceu
+logo após o primeiro encontro})
+
+Quer dizer, com a lógica a gente consegue descrever qualquer coisa.
+
+E com um problema NP-completo a gente também consegue.
+
+Então, em algum sentido, os problemas NP-completos devem conter uma lógica
+completa dentro deles \:---\: ({\em e os problemas polinomiais devem conter
+uma lógica incompleta})
+
+Nesse ponto, o primeiro objetivo do trabalho ficou claro para nós: entender qual
+é a lógica dos problemas computacionais \:---\: ({\em ou qual é a lógica de cada
+um deles})
+
+Mas, isso ainda não é tudo.
+
+Quer dizer, continuando essa conversa, outra pessoa observou: ``Vocês já notaram
+que é bem mais fácil reduzir um problema para a lógica (e.g., {\small \sf SAT})
+do que fazer a redução no sentido contrário?''
+
+Nesse momento, os outros disseram: ``Sim! porque será que isso é o caso?''
+
+E aqui nós temos o segundo objetivo do nosso trabalho.
+
+Bom, o que vem a seguir não é uma resposta completa para essas duas perguntas.
+
+O que nós vamos apresentar é um relato do progresso que nós conseguimos fazer 
+até agora.
+
+O restante desse capítulo faz uma breve revisão da lógica, e uma breve revisão
+da teoria da NP-completude \:---\: ({\em apresentando o seu problema mais famoso:
+o {\small \sf SAT}})
+
+O capítulo 2 introduz a ferramenta técnica que nós temos utilizado para realizar
+a nossa investigação: os {\em gadgets} lógicos \:---\: ({\em esse é o principal
+resultado do nosso trabalho})
+
+No capítulo 3 nós colocamos essa ferramenta para funcionar, apresentando reduções
+para 4 problemas NP-completos sobre grafos: o {\small \sf CobV}, o {\small \sf CInd}, 
+o {\small \sf Cliq} e o {\small \sf CDom}.
+
+Uma leitura preliminar desse trabalho poderia ser interrompida aqui, pois nesse 
+ponto já se pode ter alguma ideia do que nós fizemos \:---\: ({\em e daí pular
+para a conclusão, onde nós falamos sobre o que nós ainda pretendemos fazer ...})
+
+Continuando, após alguma experiência com os {\em gadgets} lógicos, a gente começa
+a notar que os problemas computacionais já possuem os seus próprios recursos lógicos,
+por assim dizer.
+
+E a ideia é que explorar esses recursos lógicos pode facilitar tremendamente a
+tarefa de redução e a prova de NP-completude.
+
+A maneira como isso é feito na prática consiste em formular variantes do problema
+{\small \sf SAT} baseadas nesses recursos lógicos \:---\: ({\em e provar a sua
+NP-completude})
+
+E daí, a tarefa se resume a reduzir uma dessas variantes ao problema.
+
+Para tirar vantagem desse esquema, nós apresentamos no capítulo 4 algumas variantes
+de {\small \sf SAT}, e provamos a sua completude utilizando os {\em gadgets} lógicos.
+
+Outro aspecto interessante da teoria da NP-completude é que apesar da sua aparência
+superficial distinta, alguns problemas são quase idênticos do ponto de vista lógico.
+
+Assim, faz sentido apresentar a NP-completude dessas famílias em conjunto.
+
+No capítulo 5, nós apresentamos a família do {\small \sf PtT} (Partição em
+Triângulos), que também contém o {\small \sf 3DM} e o {\small \sf X3C}.
+
+No capítulo 6, nós apresentamos dois problemas sobre triângulos monocromáticos:
+o {\small \sf TMon-2v} e o {\small \sf TMon-2a}.
+
+Finalmente, no capítulo 7 nós apresentamos as nossas conclusões.
+
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+\section*{1.1 \, Uma breve revisão da lógica\footnote{Nessa seção, nós apresentamos a
+lógica a partir de um ponto de vista que a torna semelhante aos problemas 
+computacionais que nós vamos ver nos capítulos seguintes.}}
+
+{\em
+Mas, o que é a lógica?}
+
+Bom, a lógica diz respeito a coisas sobre as quais a gente diz: {\small \sf É} ou
+{\small \sf Não é}.
+
+Quer dizer, quando se fala em lógica todo mundo costuma pensar em {\small \sf É
+Verdade} e {\small \sf Não é Verdade} \\---\: ({\em ou é falso})
+
+Mas na realidade pode ser qualquer coisa.
+
+Por exemplo,
+
+\squishlist \item[] \squishlist
+\item[\bf -] {\small \sf É Verde}
+\item[\bf -] {\small \sf É Selecionado}
+\item[\bf -] {\small \sf É Bonito}
+\item[\bf -] e por aí vai ...
+\squishend \squishend
+
+Então, a lógica é o domínio das dicotomias \:---\: ({\em mas, a gente fala sobre
+isso outra hora ...})
+
+Daí, uma vez que nós temos essas coisas, o próximo passo é colocá-las em relação.
+
+Quer dizer, uma vez que a gente sabe de uma coisa que ela {\small \sf É} (ou
+{\small \sf Não é}), isso pode nos permitir concluir que uma outra coisa 
+{\small \sf É} (ou {\small \sf Não é}).
+
+{\em
+Porque?}
+
+Ora, porque as duas coisas estão relacionadas logicamente.
+
+E isso significa que existe uma relação lógica que vincula as duas coisas.
+
+A gente pode pensar que a relação lógica mais básica que existe é a 
+{\em identidade}\footnote{Não é claro que o sinal `$=$' seja a melhor forma de
+representar a relação. Talvez fosse melhor escrever
+\[
+   x \quad \text{\small \sf Id} \quad y
+\]}
+\[
+ \begin{array}{c}
+   x \quad = \quad y
+  \\ [6pt]
+   \text{\em Se $x$ {\small \sf É}, \,então $y$ também {\small \sf É}}
+  \\ [6pt]
+   \text{\em Se $x$ {\small \sf Não é}, \,então $y$ também {\small \sf Não é}}
+ \end{array}
+\]
+E a ideia é que, se a gente pode olhar para $x$, então não é preciso olhar para
+$y$ para saber o que está acontecendo com ele \:---\: ({\em esse é o princípio
+da representação})
+
+A seguir, nós temos a relação de {\em negação}
+\[
+ \begin{array}{c}
+   x \quad \text{\small \sf NEG} \quad y
+  \\ [6pt]
+   \text{\em Se $x$ {\small \sf É}, \,então $y$ {\small \sf Não é}}
+  \\ [6pt]
+   \text{\em Se $x$ {\small \sf Não é}, \,então $y$ {\small \sf É}}
+ \end{array}
+\]
+A ideia é que isso é diferente do {\small \sf NÃO} \:---\: ({\em que é uma relação
+unária})
+
+Mas, uma vez que a gente tem os dois no sistema, a gente ganha a oportunidade
+de dizer a mesma coisa de duas maneiras diferentes
+\[
+ \begin{array}{ccc}
+   x \quad = \quad \text{\small \sf NÃO} \: y & \quad \equiv \quad & 
+   x \quad \text{\small \sf NEG} \quad y
+  \\ [6pt]
+   & \uparrow &
+  \\ 
+   & \text{\scriptsize \sf é a mesma coisa que}
+ \end{array}
+\]
+---\: ({\em o que pode ser útil na prática})
+
+Mas, essas duas relações ainda são muito rígidas \:---\: ({\em elas amarram as 
+duas variáveis de maneira muito firme})
+
+Então, o próximo passo é introduzir a relação de {\em implicação}
+
+\[
+ \begin{array}{c}
+   x \quad \rightarrow \quad y
+  \\ [6pt]
+   \text{\em Se $x$ {\small \sf É}, \,então $y$ também {\small \sf É}}
+  \\ [6pt]
+   \text{\em Se $x$ {\small \sf Não é}, \,então isso nada diz sobre $y$}
+ \end{array}
+\]
+
+O que é a mesma coisa que a relação de {\em disjunção} ({\small \sf OU})
+
+\[
+   x \quad \vee \quad y  \qquad \equiv \qquad  
+   \text{\small \sf NÃO} \:\: x \quad \rightarrow \quad y
+\]
+
+Mas que a gente pensa de um jeito diferente
+
+\[
+ \begin{array}{c}
+   x \quad \text{\small \sf OU} \quad y
+  \\ [6pt]
+   \text{\em $x$ {\small \sf É} \: ou \:  $y$ {\small \sf É}}
+ \end{array}
+\]
+
+É só com a implicação que o jogo lógico propriamente dito tem início.
+
+Quer dizer, o jogo lógico é o raciocínio.
+
+E o raciocínio consiste em deduzir uma coisa a partir de outra \:---\: ({\em ou
+propagar informação de um lado para outro})
+
+A implicação é a relação lógica paradigmática do raciocínio
+\[
+ \begin{array}{c}
+   x \quad \rightarrow \quad y
+  \\ [6pt]
+   \text{\em Se $x$ {\small \sf É}, \,então $y$ também {\small \sf É}}
+ \end{array}
+\]
+Quer dizer, saber alguma coisa sobre $x$ pode nos permitir concluir alguma coisa
+sobre $y$.
+
+Mas, apenas se $x$ {\small \sf É}.
+
+Nesse sentido, a gente pode pensar que a implicação é meia identidade.
+
+E que juntando as duas metades, a gente consegue a identidade inteira
+\[
+   x \quad = \quad y  \qquad \equiv \qquad  
+   x \quad \rightarrow \quad y, 
+   \quad\:
+   \text{\small \sf NÃO} \:\: x \quad \rightarrow \quad \text{\small \sf NÃO} \:\: y
+\]
+A gente também pode pensar que a implicação é meia negação.
+
+E que juntando as duas metades, a gente consegue a negação inteira
+\[
+   x \quad \text{\small \sf NEG} \quad y  \qquad \equiv \qquad  
+   x \quad \rightarrow \quad \text{\small \sf NÃO} \:\: y, 
+   \quad\:
+   \text{\small \sf NÃO} \:\: x \quad \rightarrow \quad y
+\]
+Aqui começa a ficar claro que a implicação e o {\small \sf NÃO} já bastam para
+dizer qualquer coisa \:---\: ({\em o que é uma coisa que a gente já sabia \:---\:
+porque?})
+
+Mas de fato ainda falta uma coisa.
+
+Quer dizer, com a implicação a gente consegue propagar informação de maneira
+controlada \:---\: ({\em i.e., dependendo do valor que está sendo propagado})
+
+Mas, a implicação é uma relação binária entre variáveis \:---\: ({\em ou dicotomias})
+
+E apenas relacionando dicotomias a gente não consegue formar uma tricotomia.
+
+Na prática, isso significa que a gente não consegue descrever qualquer coisa
+utilizando apenas as variáveis, o {\small \sf NÃO}, o {\small \sf NEG} e o
+{\small \sf OU}.
+
+Existem diversas maneiras de escapar dessa limitação.
+
+E a solução adotada pela lógica é o esquema de composicionalidade associado aos
+parênteses
+\[
+   \big(\, (\, x \:\:\: \vee \:\:\: y \,) \:\:\: \vee \:\:\: z \,\big)
+   \qquad \qquad \qquad \qquad
+   \big(\, x \:\:\: \rightarrow \:\:\: (\, y \:\:\: \rightarrow \:\:\: z \,) \,\big)
+\]
+Por meio dos parênteses, a gente pode definir relações ternárias
+\[
+   \big(\, (\, x \:\:\: \vee \:\:\: y \,) \:\:\: \vee \:\:\: z \,\big)
+   \qquad \equiv \qquad 
+   \big(\, x \:\:\: \vee \:\:\: y \:\:\: \vee \:\:\: z \,\big)
+\]
+---\: ({\em o {\small \sf TROU})
+
+E uma vez que a gente tem as relações ternárias, a gente consegue construir as
+relações quaternárias
+\[
+   \big(\, (\, x \:\:\: \vee \:\:\: y \,) \:\:\: \vee \:\:\: z \:\:\: \vee \:\:\: w \,\big)
+   \qquad \equiv \qquad 
+   \big(\, x \:\:\: \vee \:\:\: y \:\:\: \vee \:\:\: s \,\big), \quad
+   \big(\, \text{\small \sf NÃO} \:\: s \:\:\: \vee \:\:\: z \:\:\: \vee \:\:\: w \,\big)
+\]
+---\: ({\em o {\small \sf QUATROU})
+
+Pronto!
+
+Agora nós já temos os recursos suficientes para descrever qualquer coisa com a lógica.
+
+
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+\section*{1.2 \, Uma breve revisão da NP-completude\footnote{Essa seção foi escrita
+com a suposição de que essa não é a primeira apresentação da teoria da NP-completude 
+ao leitor \:---\: ({\em ou, pelo menos, de que ela não é a última ...})}}
+
+Não é preciso muito tempo de trabalho com problemas computacionais para descobrir
+que existem alguns deles que são bem difíceis.
+
+Daí, com mais algum tempo, a gente descobre que existem muitos problemas bem difíceis.
+
+E daí, com ainda mais tempo, a gente nota uma peculiaridade, quer dizer, existe uma grande quantidade deles que começa assim:
+
+\squishlist \item[] \squishlist \em
+\item\,
+Será que existe ... \quad ?
+\squishend \squishend
+
+Uma vez que a gente nota isso, já não é difícil formalizar a coisa assim:
+
+\squishlist
+\item[\bf Definição:]
+{\small \sf NP} é a classe dos problemas de decisão (i.e., 
+{\small \sf SIM}/{\small \sf NÃO}) que podem ser resolvidos em tempo polinomial
+por uma máquina de Turing não-determinística.
+\squishend
+
+Quer dizer, a máquina de Turing não-determinística é a máquina que advinha as coisas.
+
+Daí que, ao receber um problema que tem a forma da pergunta acima, ela advinha a
+coisa que se está perguntando.
+
+Mas, como a coisa pode existir ou não, a máquina precisa verificar se aquilo que
+ela advinhou faz sentido ou não \:---\: ({\em i.e., é uma resposta válida para o
+problema}), e essa verificação leva tempo polinomial \:---\: ({\em esse é o {\small \sf P} do
+nome da classe {\small \sf NP}}). Dito isso, uma vez que a classe {\small \sf NP} foi definida, a gente consegue obter um
+problema NP-completo de maneira bem prosaica \:---\: ({\em i.e., um problema que,
+se for resolvido em tempo polinomial, permite obter a solução de qualquer problema
+da classe {\small \sf NP} em tempo polinomial}). Vejamos o seguinte problema: 
+
+\squishlist \item[] \squishlist \em
+\item[\small \sf MT-nD:\:]
+Será que a máquina de Turing não-determinística M, que executa 
+
+\vspace{-2pt}\qquad\:\:
+em tempo polinomial,
+responde {\small \sf SIM} ou {\small \sf NÃO} para a entrada $x$\,?
+\squishend \squishend
+
+Segue disso que torna-se bem fácil ver que {\small \sf MT-nD} está na classe {\small \sf NP}, porque uma máquina não-determinística N pode adivinhar as "adivinhações" que a máquina
+M vai fazer durante a sua computação sobre a entrada $x$. Logo, N simula a computação de M para verificar se a resposta que ela dá é
+{\small \sf SIM} ou {\small \sf NÃO} \:---\: ({\em o que leva tempo polinomial}).
+
+Agora, imagine que A é um problema da classe {\small \sf NP}. Além disso, imagine que M$_A$ é uma máquina de Turing não-determinística que resolve o problema
+A em tempo polinomial. Também, imagine que $x$ é uma instância qualquer do problema A, e que M é uma máquina de Turing determinística que resolve o problema
+{\small \sf MT-nD} em tempo polinomial. Então, nós podemos executar a máquina M sobre as entradas M$_A$ e $x$ para resolver
+o problema A \\---\: ({\em em tempo polinomial}). Uma vez que nós temos o nosso primeiro problema NP-completo, nós podemos obter o
+segundo por meio de uma redução. Assim, chegamos ao ponto do problema {\small \sf SAT} que é definido assim:
+
+\squishlist \item[] \squishlist \em
+\item\,
+Será que existe uma atribuição de valores verdade que satisfaz a fórmula CNF $\Phi$\,?
+\squishend \squishend
+
+A ideia da redução é bem simples, pois quer dizer, {\small \sf SAT} é um problema da lógica, e  com a lógica é possível descrever qualquer coisa. Nosso objetivo é o de descrever uma computação de uma máquina não-determinística
+que termina com a resposta {\small \sf SIM} \:---\: ({\em por meio de uma fórmula
+$\Phi$}).
+
+Vejamos a ideia a seguir:
+
+\squishlist \item[] \squishlist
+\item[\tt 1.]
+Se a fórmula $\Phi$ é satisfatível, então a computação existe, e a máquina 
+não-determinística responde {\small \sf SIM}
+\vspace{2pt}
+\item[\tt 2.]
+Se a fórmula $\Phi$ não é satisfatível, então a computação não existe, e a máquina 
+não-determinística responde {\small \sf NÃO}
+\squishend \squishend
+
+Logo, se a gente tem uma máquina determinística que resolve {\small \sf SAT},
+então essa máquina resolve {\small \sf MT-nD} \:---\: ({\em e todos os outros
+problemas da classe {\small \sf NP}}). Logo, segue o seguinte teorema que já conhecido da literatura:
+
+\squishlist
+\item[\bf Teorema:]
+{\small \sf SAT} é NP-completo.
+\squishend
+
+
+
+A estratégia da lógica para descrever uma computação consiste em descrever o
+comportamento de cada bit ao longo da computação, o que faz sentido, pois um bit é uma coisa que {\small \sf É} ou {\small \sf Não é}, em outras plavras: 
+\[
+   \text{\em $b$ {\small \sf É} 1 \:ou\: $b$ {\small \sf Não é} 1}
+\]
+Com isso é fácil imaginar que a computação vai acontecer na máquina de Turing, porque na máquina de Turing no máximo um bit da memória muda a cada passo da
+computação \\---\: ({\em e isso é fácil de descrever na lógica}).
+
+A seguir, a gente lembra que a nossa máquina de Turing executa em tempo polinomial:
+$n^k$ unidades de tempo. Logo, a computação só vai ter tempo de visitar no máximo $n^k$ células da memória
+\:---\: ({\em porque a cabeça de leitura só pode dar um passo a cada unidade de
+tempo}), e esses são os bits que a computação utiliza, e, além disso, esses são os bits que a lógica precisa descrever. Daí, basta essa ideia que é bem simples:
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]
+a variável $x_i$ indica se o $i$-ésimo bit é 1 ou 0 \:---\: ({\em por meio dos seus
+estados {\small \sf É} e {\small \sf Não é}})
+\squishend \squishend
+
+Nesse ponto, nós fazemos uma observação bem importante: a lógica não tem a noção de tempo, e por isso, não faz sentido dizer que uma variável lógica muda de valor. No entanto, sem mudança não há computação. Assim, a ideia da lógica é expressar a noção de mudança por meio de duas variáveis. Faremos assim: a ideia é utilizar as variáveis $x_i^t$ e $x_i^{t+1}$ para indicar
+os valores do $i$-ésimo bit nos instantes de tempo $t$ e $t+1$. Com isso, para dizer que não muda, basta escrever assim: 
+\[
+   x_i^t \quad = \quad x_i^{t+1}
+\]
+E dizer que muda, a escrita disso pode se dar por:
+\[
+   x_i^t \quad \text{\small \sf NEG} \quad x_i^{t+1}
+\]
+
+
+Surge agora a necessidade de uma variável
+diferente para representar o bit a cada instante da computação. Daí, como a computação leva tempo $n^k$, isso vai resultar em um total de:
+\[
+   n^k \:\: \cdot \:\: n^k \quad\:\: = \quad\:\: n^{2k}
+\]
+O que não é um problema \:---\: ({\em porque isso é uma quantidade
+polinomial}). O próximo passo é descrever como a computação começa, e como ela evolui.
+
+Bom, descrever como a computação começa é fácil: basta dizer qual é o valor de cada bit no instante de tempo 0. O valor desses bits é determinado pela entrada $x$ que a máquina recebe e consultando essa entrada, a gente pode escrever a fórmula assim:
+\[
+   x_0^0 \:\: = \: \text{\small \sf É}, \quad
+   x_1^0 \:\: = \: \text{\small \sf Não é}, \quad
+   x_2^0 \:\: = \: \text{\small \sf Não é}, \quad
+   x_3^0 \:\: = \: \text{\small \sf É}, \quad
+   \ldots
+\]
+Agora, é preciso descrever como a computação evolui. Mas, a evolução da computação em um dado instante depende do estado em que a máquina se encontra naquele instante. Isso é algo que ainda não foi representado.
+
+Pode-se imaginar que os estados da máquina são:
+\[
+   q_1, \quad
+   q_2, \quad
+   q_3, \quad
+   \ldots, \quad
+   q_m
+\]
+---\: ({\em uma quantidade constante})
+
+Logo, a ideia é fazer algo semelhante ao que foi feito com os bits da memória. Isto é,
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]
+a variável $y_j^t$ vai indicar se a máquina se encontra no instante $t$ da computação ou não (por meio dos seus estados {\small \sf É} e {\small \sf Não é}). 
+\squishend \squishend
+
+Assim, será preciso determinar o estado da máquina no início da computação: 
+\[
+   y_0^0 \:\: =\: \text{\small \sf É}, \quad
+   y_1^0 \:\: = \: \text{\small \sf Não é}, \quad
+   y_2^0 \:\: = \: \text{\small \sf Não é}, \quad
+   y_3^0 \:\: = \: \text{\small \sf Não é}, \quad
+   \ldots
+\]
+Só falta dizer uma coisa:  na máquina de Turing a mudança sempre acontece no lugar em que a cabeça de leitura está posicionada, só que isso é algo que ainda não foi representado. E neste ponto, pode ser feito novamente, o mesmo que foi feito com os bits da memória e os estados da máquina, ou seja: 
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]
+a variável $z_\ell^t$ vai indicar se a cabeça de leitura se encontra na posição $\ell$
+da fita no instante $t$ ou não \:---\: (por meio dos seus estados {\small \sf É} e {\small \sf Não é}).
+\squishend \squishend
+
+E precisamos dizer como a computação começa:
+\[
+   z_0^0 \:\: =\: \text{\small \sf É}, \quad
+   z_1^0 \:\: = \: \text{\small \sf Não é}, \quad
+   z_2^0 \:\: = \: \text{\small \sf Não é}, \quad
+   z_3^0 \:\: = \: \text{\small \sf Não é}, \quad
+   \ldots
+\]
+
+
+Pronto, nós já se tem todas as variáveis necessárias. Assim, podemos dizer como a computação evolui. Temos que a computação da máquina de Turing evolui por meio da execução das suas regras de transição. Por exemplo: 
+
+\[ \tt
+   \big(\, 
+    q_j, \:\:
+    0, \:\:
+    q_h, \:\:
+    1, \:\:
+    \rightarrow
+   \,\big)
+\]
+\[
+ \begin{array}{l}
+   \text{\em Se a máquina se encontra no estado $q_j$ lendo o bit 0}
+  \\ [4pt]
+   \quad \text{\em então ela passa para o estado $q_h$, escreve o bit 1}
+  \\ [4pt]
+   \quad \text{\em e move a cabeça de leitura para a direita}
+ \end{array}
+\]
+Dito isso, é quase imediato traduzir isso para uma fórmula da lógica
+\[
+   \Big(\,
+   y_j^t  \:\: \text{\small \sf É} \:\:\: \rightarrow \:\:\: \big(\,
+   z_\ell^t  \:\: \text{\small \sf É} \:\:\: \rightarrow \:\:\: (\,
+   x_\ell^t  \:\: \text{\small \sf Não é} \:\:\: \rightarrow \:\:\: 
+   y_h^{t+1}  \:\: \text{\small \sf É}
+   \,) \,\big) \,\Big)
+\]
+---\: ({\em também vai ser obtido fórmulas análogas dizendo que $y_g^{t+1}$
+{\small \sf Não é}, para $g \neq h$})
+\[
+   \Big(\,
+   y_j^t  \:\: \text{\small \sf É} \:\:\: \rightarrow \:\:\: \big(\,
+   z_\ell^t  \:\: \text{\small \sf É} \:\:\: \rightarrow \:\:\: (\,
+   x_\ell^t  \:\: \text{\small \sf Não é} \:\:\: \rightarrow \:\:\: 
+   x_\ell^{t+1}  \:\: \text{\small \sf É}
+   \,) \,\big) \,\Big)
+\]
+e
+\[
+   \Big(\,
+   y_j^t  \:\: \text{\small \sf É} \:\:\: \rightarrow \:\:\: \big(\,
+   z_\ell^t  \:\: \text{\small \sf É} \:\:\: \rightarrow \:\:\: (\,
+   x_\ell^t  \:\: \text{\small \sf Não é} \:\:\: \rightarrow \:\:\: 
+   z_{\ell+1}^{t+1}  \:\: \text{\small \sf É}
+   \,) \,\big) \,\Big)
+\]
+A ideia é que vai ser possível obter fórmulas assim 
+
+\squishlist \item[] \squishlist
+\item[\bf -] para cada estado $q_j$
+\item[\bf -] para cada posição da fita $\ell$
+\item[\bf -] e para cada instante de tempo $t$
+\squishend \squishend
+
+A fórmula ficará grande, mas,  ainda assim, com tamanho polinomial.
+
+E, finalmente, ainda é preciso dizer que a máquina responde {\small \sf SIM} ao final
+da computação.
+
+Aqui, a gente assume que $q_m$ é o estado de aceitação da máquina. E, acrescentamos o seguinte estado à fórmula:
+\[
+   q_m \:\: = \: \text{\small \sf É}
+\]
+
+Com isso, concluimos que conseguimos a descrição da computação em uma máquina de Turing.

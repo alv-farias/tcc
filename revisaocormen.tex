@@ -1,0 +1,30 @@
+\chapter{Revisão Problemas NP - Cormen} \label{revcormen}
+
+\section{Introdução}
+
+O "problema da parada'' de Turing que não pode ser resolvido por qualquer computador, não importa quanto tempo seja executado.
+
+Existem problemas que podem ser resolvidos não em tempo polinomial $O(n^k)$ para qualquer constante $k$. Em geral, pensamos que problemas que podem ser resolvidos em tempo polinomial são tratáveis, ou fáceis, ou problemas que exigem tempo super polinomial são intratáveis ou difíceis.
+
+Problemas NP-completos cujo status é desconhecido. Ainda não foi descoberto nenhum algoritmo. Essa questão denominada por $P \neq NP$.
+
+Vários problemas NP-completo são torturantes porque se parecem com problemas que conseguiríamos resolver em tempo polinomial. 
+
+\section{NP completude e as Classes P e NP}
+
+Três classes de problemas: P, NP e NPC.
+
+A classe P consiste nos problemas que podem ser resolvidos em tempo polinomial. Mais especificamente, problemas que podem ser resolvidos em tempo $O(n^k)$ para alguma constante $k$, onde $n$ é o tamanho da entrada para o problema.
+
+A classe NP consiste nos problemas que são verificáveis em tempo polinomial. O que significa um problema verificável em tempo polinomial? Se tivéssemos algum tipo de certificado de uma solução, poderíamos verificar se o certificado é correto em tempo polinomial para o tamanho da entrada para o problema. Exemplo: ciclo hamiltoniano, dado um grafo dirigido $G=(V,E)$ um certificado seria uma sequência $\langle V_1, V_2, V_3, \ldots, V_{|V|}\rangle$ de $|V|$ vértices. É fácil verificar que $\langle V_i, V_{i+1} \rangle \in E$. Outro exemplo: satisfazibilidade 3-CNF um certificado seria uma atribuição de valores a variáveis. Poderíamos verificar em tempo polinomial que essa atribuição satisfaz a fórmula booleana.
+
+Qualquer problema em P também está em NP visto que, se um problema está em P, podemos resolvê-lo em tempo polinomial sem nem mesmo termos um certificado .. podemos acreditar que P $\subseteq$ NP. A questão em aberto é se P é ou não subconjunto próprio de NP.
+
+Informalmente, um problema está na classe NPC - NP-completo se ele está em NP e é tão difícil quanto qualquer problema em NP.
+
+Afirmamos se qualquer problema NP-completo pode ser resolvido em tempo polinomial, então todo problema em NP tem um tempo polinomial, então todo problema em NP tem um algoritmo em tempo polinomial. A maioria dos teóricos da ciência da computação acredita que os problemas NP-completos sejam intratáveis já que, dada a ampla faixa de problemas NPC já estudados sem que ninguém tenha descoberto uma solução polinomial para nenhum deles.. 
+
+\subsection{Como mostrar que um problema é NP-completo}
+
+Quando dizemos que um problema é NP-completo, fica subentendido que trata-se de um problema difícil de resolver (ou do menos que achamos que é difícil), e não de um problema fácil de resolver.
+

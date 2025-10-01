@@ -1,0 +1,197 @@
+\documentclass[oneside]{book}
+
+\title{Complexidade Computacional - Problemas NP}
+
+\author{\LARGE Álvaro Farias}
+
+
+%%Use packages
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{xspace}
+\usepackage{mathdots}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{tocloft}
+\usepackage[brazil]{babel}
+
+\usepackage{natbib}
+\usepackage[utf8]{inputenc} 
+\usepackage{pdfpages}
+\usepackage{microtype}
+\usepackage{enumerate}
+\usepackage{setspace}
+\usepackage{comment}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+           \node[shape=circle,draw,minimum width=16pt,inner sep=2pt] (char) {#1};}}
+
+
+%%New Commands
+\newcommand{\ol}{\overline}
+
+\newcommand{\squishlist}{
+ \begin{list}{$\bullet$}
+  { \setlength{\itemsep}{0pt}
+     \setlength{\parsep}{3pt}
+     \setlength{\topsep}{3pt}
+     \setlength{\partopsep}{0pt}
+     \setlength{\leftmargin}{1.5em}
+     \setlength{\labelwidth}{1em}
+     \setlength{\labelsep}{0.5em} } }
+
+\newcommand{\squishend}{
+  \end{list}  }
+
+\newcommand{\fig}[2] {
+\begin{figure}[h!]
+ \begin{center}
+ \includegraphics[scale=#1]{#2}
+ \end{center}
+\end{figure}
+}
+% My math defs
+
+% My defs
+
+\newcommand{\fo}{FO}
+\newcommand{\so}{SO}
+\newcommand{\lfp}{LFP}
+\newcommand{\ifp}{IFP}
+\newcommand{\pfp}{PFP}
+\newcommand{\rifp}{RIFP}
+\newcommand{\rifpone}{RIFP$_1$}
+
+
+
+\newcommand{\lfpop}{\mathbf{lfp}}
+\newcommand{\lfpsop}{\mathit{lfp}}
+
+\newcommand{\indop}{\mathbf{ind}}
+
+\newcommand{\ifpop}{\mathbf{ifp}}
+\newcommand{\ifpsop}{\mathit{ifp}}
+
+\newcommand{\pfpop}{\mathbf{pfp}}
+\newcommand{\pfpsop}{\mathit{pfp}}
+
+\newcommand{\rifpop}{\mathbf{rifp}}
+\newcommand{\rifpsop}{\mathit{rifp}}
+
+\newcommand{\nifpop}{\mathbf{nifp}}
+\newcommand{\nifpsop}{\mathit{nifp}}
+
+\newcommand{\ope}{\mathcal{F}}
+\newcommand{\rel}{\mathcal{R}}
+
+
+
+%%New Theorems
+
+\newtheorem{definicao}{Defini\c c\~ao}[section]
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicao}[teorema]{Proposição}
+\newtheorem{corolario}[teorema]{Corol\' ario}
+\newtheorem{exemplo}{Exemplo}[section]
+\newtheorem{nota}{Nota}[section]
+
+
+%\newcommand{\rcal}{\mathcal{R}}
+\newcommand{\sinf}{\mathrm{\textsc{SInf}}}
+\newcommand{\mathsc}[1]{\mathrm{\textsc{#1}}}
+\newcommand*{\bfrac}[2]{\genfrac{}{}{0pt}{}{#1}{#2}}
+\newcommand{\blank}{\sqcup}
+
+
+%\newcommand{\rifp}{RIFP}
+%\newcommand{\rifpone}{{\rifp$_1$}}
+%\newcommand{\rifpop}{\mathbf{rifp}}
+
+
+%%New enviroments
+
+\newenvironment{prova}{ \begin{list}{} {\setlength{\leftmargin}{0pt} \setlength{\rightmargin}{0pt}} \item\textbf{Prova.}}
+{\hspace{\stretch{1}}\rule{1.3217ex}{2ex}\end{list}}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+\begin{document}
+\doublespacing
+\onehalfspacing
+\linespread{2} 
+\include{capa}
+\cleardoublepage
+
+
+
+\include{folharosto}
+\cleardoublepage  %Ends the current page.
+
+%Increase page number by 1 to consider "Folha de Aprovacao"
+
+
+%\includepdf[pages={1}]{ficha.pdf}
+
+%\includepdf[pages={1}]{file.pdf}
+\addtocounter{page}{1}
+
+\include{dedica}
+\cleardoublepage  %Ends the current page.
+
+\addcontentsline{toc}{chapter}{Agradecimentos}
+\include{agradpt}
+\cleardoublepage  %Ends the current page.
+
+\include{epigrafe}
+\cleardoublepage  %Ends the current page.
+
+\addcontentsline{toc}{chapter}{Resumo}
+\include{resumo}
+
+\addcontentsline{toc}{chapter}{Abstract}
+\include{abstract}
+
+
+%Produce the table of contents (Sumário)
+\tableofcontents
+
+
+\include{introducao}
+
+\include{cap2}
+\include{cap3/cobv}
+\include{cap4}
+\include{cap5/ptt}
+\include{cap6/tmon2v}
+\include{cap7}
+%\include{revisaocormen}
+%\include{revisaosipser}
+%\include{revisao-pc}
+%\include{logicapf}
+%\include{teorialogicarifp}
+%\include{logicarifp}
+%\include{resultadorifpso}
+%\include{resultadorifp1}
+%\include{resultadorifpnifp}
+%\include{conc}
+\addcontentsline{toc}{chapter}{Referências Bibliográficas}
+\bibliographystyle{alpha}
+\bibliography{versao02}
+
+
+\end{document}

@@ -1,0 +1,133 @@
+\chapter{Noções Básicas de Complexidade Computacional} \label{preliminare}
+
+Neste capítulo serão introduzidos os conceitos básicos dos estudos feitos pelos livros \cite{cormen2012algoritmos} e do livro \cite{sipser2012introducaoateoria}
+
+
+\section{Teoria da Complexidade}
+
+Nesta seção apresentaremos as ideias da Teoria da Complexidade que são norteadas pela seguinte questão: "O que faz com que alguns problemas computacionalmente sejam considerados difíceis e outros fáceis? ". Essa é a questão central da Teoria da Complexidade e ela tem pelo menos 35 anos. Em uma das importantes conquistas da teoria da complexidade até agora, os pesquisadores descobriram um elegante esquema para classificar os problemas conforme a sua dificuldade computacional. Ele é análogo a tabela periódica. Usando esse esquema, podemos demonstrar um método para dar evidências de que certos problemas são computacionalmente difíceis, ainda que sejamos incapazes de provar que eles o são \cite{sipser2012introducaoateoria}.
+
+
+\subsection{Figuras}
+
+\vspace{15pt}
+\begin{center} \begin{tikzpicture}
+
+    \draw (0,0) circle (0.5cm);
+    \node at (0,-1) {uma bolinha};
+
+    \draw (4.5,-0.5) rectangle (5.5,0.5);
+    \node at (5,-1) {um quadradinho};
+
+    \draw (9.5,-0.5) to (10.5,-0.5) to (10,.3) to cycle;
+    \node at (10,-1) {um triângulo};
+
+\end{tikzpicture} \end{center}
+
+\vspace{4pt}
+\begin{center} \begin{tikzpicture}
+
+    \draw[red] (0,0) circle (0.5cm);
+    \node at (0,-1) {uma bolinha};
+    \node at (0,-1.55) {colorida};
+
+    \draw[blue] (4.5,-0.5) rectangle (5.5,0.5);
+    \node at (5,-1) {um quadradinho};
+    \node at (5,-1.55) {colorido};
+
+    \draw[green] (9.5,-0.5) to (10.5,-0.5) to (10,.3) to cycle;
+    \node at (10,-1) {um triângulo};
+    \node at (10,-1.55) {colorido};
+
+\end{tikzpicture} \end{center}
+
+\vspace{4pt}
+\begin{center} \begin{tikzpicture}
+
+    \draw[fill=red] (0,0) circle (0.5cm);
+    \node at (0,-1) {uma bolinha};
+    \node at (0,-1.55) {cheia};
+
+    \draw[fill=blue] (4.5,-0.5) rectangle (5.5,0.5);
+    \node at (5,-1) {um quadradinho};
+    \node at (5,-1.55) {cheio};
+
+    \draw[fill=green] (9.5,-0.5) to (10.5,-0.5) to (10,.3) to cycle;
+    \node at (10,-1) {um triângulo};
+    \node at (10,-1.55) {cheio};
+
+\end{tikzpicture} \end{center}
+
+\vspace{4pt}
+\begin{center} \begin{tikzpicture} [yscale=.8]
+
+   \node[left] at (0,1) {uma linha muito fininha mesmo};
+   \draw[ultra thin] (1,1) to (10,1);
+
+   \node[left] at (0,0) {uma linha bem fininha};
+   \draw[very thin] (1,0) to (10,0);
+
+   \node[left] at (0,-1) {uma linha fina};
+   \draw[thin] (1,-1) to (10,-1);
+
+   \node[left] at (0,-2) {uma linha grossa};
+   \draw[thick] (1,-2) to (10,-2);
+
+   \node[left] at (0,-3) {uma linha bem grossa};
+   \draw[very thick] (1,-3) to (10,-3);
+
+   \node[left] at (0,-4) {uma linha muito grossa mesmo};
+   \draw[ultra thick] (1,-4) to (10,-4);
+
+   \node[left] at (0,-5) {uma linha super grossa};
+   \draw[line width=3pt] (1,-5) to (10,-5);
+
+\end{tikzpicture} \end{center}
+
+\vspace{5pt}
+\begin{center} \begin{tikzpicture} [outer sep = 3pt]
+
+    \node (x) at (1,0) {\small $\bullet$};
+    \node (y) at (9,0) {\small $\bullet$};
+
+    \draw[thick, bend left] (x) to (y);
+    \draw[thick, bend right] (x) to (y);
+
+    \node at (5,0) {duas linhas tortas};
+
+
+\end{tikzpicture} \end{center}
+
+\vspace{5pt}
+\begin{center} \begin{tikzpicture} [outer sep = 3pt]
+
+    \node (x) at (1,0) {\small $\bullet$};
+    \node (y) at (9,0) {\small $\bullet$};
+
+    \draw[thick, rounded corners=10pt] (x) to (2,1) to (8,1) to (y);
+    \draw[thick, rounded corners=10pt] (x) to (2,-1) to (8,-1) to (y);
+
+    \node at (5,0) {duas linhas entortadas};
+
+
+\end{tikzpicture} \end{center}
+
+\begin{center} \begin{tikzpicture} [outer sep = 3pt]
+
+    \node (x) at (1,0) {\small $\bullet$};
+    \node (y) at (9,0) {\small $\bullet$};
+
+    \draw[thick] (x) .. controls (4,1.5) and (6,-1.5) .. (y);
+
+    \node at (5,-1) {uma linha entortada};
+
+
+\end{tikzpicture} \end{center}
+
+
+\subsection{3-SAT}
+
+
+\subsubsection{Redução}
+
+

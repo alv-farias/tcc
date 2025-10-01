@@ -1,0 +1,434 @@
+\chapter{\, Conclusão}
+
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Este trabalho iniciou com a seguinte pergunta:
+
+\squishlist \item[] \squishlist \em
+\item\,
+Como é que se pensa sobre as reduções que provam a NP-completude\,?
+\squishend \squishend
+
+E a resposta a obtida foram os {\em gadgets} lógicos. Ou seja, ao deparar-se com um problema difícil, que inicialmente desconfia-se ser um problema NP-completo, agora temos uma sequência de passos que se pode seguir:
+
+\squishlist \item[] \squishlist
+\item[\tt 1.] identificar alguma coisa que possa fazer o papel daquilo que 
+              {\small \sf É} ou {\small \sf Não é};
+\item[\tt 2.] tentar estabelecer a relação de negação ({\small \sf NEG}) entre esses elementos; 
+\item[\tt 3.] tentar construir um componente que relaciona esses elementos
+              de acordo com a lógica do {\small \sf OU};
+\item[\tt 4.] tentar modificar esse componente e utilizá-lo como base para
+              a construção do {\small \sf TROU}.
+\squishend \squishend
+
+
+Esse método ainda não foi colocado à prova, porque em todos os exemplos partiu-se de reduções conhecidas para poder chegar à uma redução baseada em
+{\em gadgets} lógicos\footnote{a única exceção foi o problema {\small \sf TMon-2A}}.
+
+Nesse ponto, pode-se dizer que as reduções conhecidas já estavam
+articulando a lógica subjacente do problema, que é explicitada pelas reduções apresentadas. Mesmo assim, não é fácil encontrar argumentos para esse tipo de hipótese.
+
+Por outro lado, chamou a nossa atenção a semelhança que se pode notar na sequência de reduções que este trabalho apresenta.
+
+Em parte, isso pode ser explicado pelo fato de que, após ter tido sucesso em construir as primeiras reduções, obteve-se um modelo para construir as próximas.
+
+Mas, existem certos aspectos estruturais recorrentes que persistem em atrair a nossa atenção.
+
+Por exemplo, o {\em gadget} do {\small \sf OU} sempre envolve a articulação de uma tricotomia ou de alguma relação ternária.
+
+Por exemplo,
+
+\squishlist \item[] \squishlist
+
+\item[\raisebox{1.5pt}{\tiny $\bullet$}\:]
+No caso de {\small \sf 3Col} é o vértice de 3 cores;
+
+\vspace{5pt}
+\item[\raisebox{1.5pt}{\tiny $\bullet$}\:]
+No caso de {\small \sf CobV} e {\sf CInd} é o par de vértices ligado por uma aresta,
+acompanhado do parâmetro $k$
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+
+ \begin{scope}[xshift=3.5cm,rotate = 90 ]
+
+   \node (o1) at (0,0) {\small $\bullet$};
+   \node (o2) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (o1) to (o2);
+   \node at (.9,-.6) {\small \sf k = 1};
+
+   \draw[gray!80] (0,-.6) ellipse (.5cm and 1.0cm);
+
+ \end{scope}
+
+ \begin{scope}[xshift=9.5cm,yshift=1.2cm,rotate = 90 ]
+
+   \node (o1) at (-1.2,0) {\small $\bullet$};
+   \node (o2) at (-1.2,-1.2) {\small $\bullet$};
+
+   \draw[thick] (o1) to (o2);
+   \node at (-.3,-.6) {\small \sf k = 1};
+
+   \coordinate (A) at (-1.2,-1.7);
+   \coordinate (B) at (-1.7,-1.2);
+   \coordinate (C) at (-1.7,0);
+   \coordinate (D) at (-1.2,0.5);
+   \coordinate (E) at (-0.7,0);
+   \coordinate (F) at (-0.7,-1.2);
+
+   \draw[gray!80] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+;
+\vspace{5pt}
+\item[\raisebox{1.5pt}{\tiny $\bullet$}\:]
+No caso de {\small \sf PtT} são os 3 triângulos no centro do componente
+
+\begin{center} \begin{tikzpicture}
+
+   \begin{scope}[scale=.8,xshift=1.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=2.7cm,yshift=-.8cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+
+   \end{scope}
+
+   \begin{scope}[scale=.8,xshift=3.6cm]
+    \node (n0) at (0,0) {\scriptsize $\bullet$};
+    \node (n1) at (-.9,-.8) {\scriptsize $\bullet$};
+    \node (n2) at (0.9,-.8) {\scriptsize $\bullet$};
+
+    \draw (n0) to (n1)   (n1) to (n2)   (n2) to (n0);
+   \end{scope}
+
+\end{tikzpicture} \end{center}
+.
+\squishend \squishend
+
+E em outros problemas, como {\small \sf 3DM}, {\small \sf TMon-2V} e {\small \sf TMon-2V}, já é possível encontrar a relação ternária embutida na definição do próprio problema.
+
+Diante disso,  há diversos pares de problemas onde o primeiro é NP-completo e o segundo não é, vejamos:
+
+\squishlist \item[] \squishlist
+\item[\bf -\,] {\small \sf 3SAT} \,e\, {\small \sf 2SAT}; 
+\item[\bf -\,] {\small \sf 3Col} \,e\, {\small \sf 2Col}; 
+\item[\bf -\,] {\small \sf 3DM} \,e\, {\small \sf bipartite matching}; 
+\item[\bf -\,] entre outros.
+\squishend \squishend
+
+E é possível refletir se essa investigação lógica poderia jogar alguma luz sobre essa questão.
+
+Com este trabalho ainda não se obteve muito progresso nessa direção, mas esse é um tema para trabalhos futuros.
+
+Outro aspecto estrutural recorrente que aparece nas reduções apresentadas  é a construção do {\small \sf TROU} por meio da modificação do {\small \sf OU}, com a introdução de um botão liga-desliga nesse componente.
+
+Por exemplo, 
+
+\squishlist \item[] \squishlist
+
+\item[\raisebox{1.5pt}{\tiny $\bullet$}\:]
+o {\small \sf TROU} de {\small \sf 3Col}
+
+\begin{center} \begin{tikzpicture}[scale=.6, every node/.style={scale=.8}]
+
+    \node (a) at (0,0) {\small $\bullet$};
+    \node (b) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (a) to (b);
+    \draw (v.north east) to (a);
+    \draw (v.south east) to (b);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (a) + (0.3,0.35) $) 
+                                                            ($ (b) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$z$};
+
+
+  \node (o1) at (4,0) {\small $\bullet$};
+  \node (o2) at (6,0) {\small $\bullet$};
+  \node (vd) at (5,.9) {\small \sf Vd};
+
+  \draw (o1) to (o2)  (o1) to (vd)  (o2) to (vd);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (o1) + (-.35,-.25) $) 
+                                                             ($ (o2) + (0.35,-.25) $) 
+                                                             ($ (vd) + (0.0,0.4) $) 
+                                                            };
+  \node at (5,-1.0) {\small \sf OU};
+
+  \draw (a) to (o1);
+
+
+ \begin{scope}[xshift=5cm,yshift=-3cm]
+    \node (a) at (0,0) {\small $\bullet$};
+    \node (b) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (a) to (b);
+    \draw (v.north east) to (a);
+    \draw (v.south east) to (b);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (a) + (0.3,0.35) $) 
+                                                            ($ (b) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$x$};
+
+ \begin{scope}[xshift=10cm,xscale=-1]
+
+    \node (c) at (0,0) {\small $\bullet$};
+    \node (d) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (c) to (d);
+    \draw (v.north west) to (c);
+    \draw (v.south west) to (d);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (c) + (0.3,0.35) $) 
+                                                            ($ (d) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$y$};
+ 
+  \end{scope}
+
+
+  \node (om1) at (4,0) {\small $\bullet$};
+  \node (om2) at (6,0) {\small $\bullet$};
+  \node (vd) at (5,1.4) {\small $\bullet$};
+  \node at (5.8,1.7) {\sf a};
+
+  \draw (om1) to (om2)  (om1) to (vd)  (om2) to (vd);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (om1) + (-.35,-.25) $) 
+                                                             ($ (om2) + (0.35,-.25) $) 
+                                                             ($ (vd) + (0.0,0.4) $) 
+                                                            };
+  \node at (5,-1.0) {\small \sf OU-m};
+
+  \draw (a) to (om1)   (om2) to (c);
+
+  \draw (o2) to (vd);
+
+  \node (vm) at (5,2.6) {\small \sf Vm};
+
+  \draw (vd) to (vm);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+;
+\vspace{12pt}
+\item[\raisebox{1.5pt}{\tiny $\bullet$}\:]
+o {\small \sf TROU} de {\small \sf CobV}
+
+\begin{center} \begin{tikzpicture}[scale=.7,xscale=1.1,yscale=.9, every node/.style={scale=.9}]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node (nx) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (x) to (nx);
+   \node[left] at (-1,-.6) {\small \sf k = 1};
+
+   \draw[gray!80] (0,-.6) ellipse (.5cm and 1.0cm);
+   \node at (0,-2.0) {$x$};
+
+ \begin{scope}[xshift=8cm]
+
+   \node (y) at (0,0) {\small $\bullet$};
+   \node (ny) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (y) to (ny);
+   \node[right] at (1,-.6) {\small \sf k = 1};
+
+   \draw[gray!80] (0,-.6) ellipse (.5cm and 1.0cm);
+   \node at (0,-2.0) {$y$};
+
+ \end{scope}
+
+ \begin{scope}[xshift=8cm,yshift=-3.5cm]
+
+   \node (z) at (0,0) {\small $\bullet$};
+   \node (nz) at (0,-1.2) {\small $\bullet$};
+
+   \draw[thick] (z) to (nz);
+   \node[right] at (1,-.6) {\small \sf k = 1};
+
+   \draw[gray!80] (0,-.6) ellipse (.5cm and 1.0cm);
+   \node at (0,-2.0) {$z$};
+
+ \end{scope}
+
+ \begin{scope}[xshift=3.3cm,rotate = 90 ]
+
+   \node (t1) at (0,0) {\small $\bullet$};
+   \node (t2) at (0,-1.6) {\small $\bullet$};
+   \node (t3) at (-1.2,-0.8) {\small $\bullet$};
+
+\draw [gray!80] plot [smooth cycle, tension=1] coordinates {($ (t1) + (0.3,0.3) $) 
+                                                            ($ (t2) + (0.3,-.3) $) 
+                                                            ($ (t3) + (-.3,0.0) $) 
+                                                           };
+
+   \draw[thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.0,-.8) {\small \sf k = 2};
+   \node at (-1.4,.8) {\small \sf TROU};
+
+
+   \draw[thick] (x) to (t1);
+   \draw[thick] (y) to (t2);
+   \draw[thick,rounded corners=10pt] (z) to ($ (t3) - (2.25,0) $) to (t3);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+;
+\vspace{12pt}
+\item[\raisebox{1.5pt}{\tiny $\bullet$}\:]
+o {\small \sf TROU} de {\small \sf 1-em-3SAT}
+
+\begin{center} 
+\begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8,scale=.7, every node/.style={scale=.8}]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$a$};
+
+   \draw[thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$b$};
+   \node at ($ (t2) +  (0.4,0) $) {$c$};
+
+ \begin{scope}[xshift=-3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$F$};
+
+   \draw[thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+ \end{scope}
+
+ \begin{scope}[xshift=3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \draw[thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+
+   \draw [line width=0.7pt, double distance=2pt] (t3) to ($ (t3) + (0,.6) $);
+   \node at ($ (t3) +  (0.0,1.0) $) {$d$};
+ \end{scope}
+
+\begin{scope}[xshift=7cm,yshift=2.15cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$a$};
+
+   \draw[thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \draw [line width=0.7pt, double distance=2pt] (t1) to ($ (t1) - (1,0) $);
+   \node at ($ (t1) - (.5,-.35) $) {\scriptsize \sf NEG};
+
+   \draw [line width=0.7pt, double distance=2pt] (t2) to ($ (t2) + (1,0) $);
+   \node at ($ (t2) + (.5,0.35) $) {\scriptsize \sf NEG};
+
+   \node at ($ (t2) +  (1.5,0) $) {$z$};
+\end{scope}
+
+\end{tikzpicture} \end{center}
+.
+\squishend \squishend
+
+\vspace{5pt}
+Aqui, mais uma vez, poderia-se pensar que isso é apenas um princípio heurístico de construção, que foi encontrado e adotado nesse trabalho. Mas talvez haja algo mais. Quer dizer, considere mais uma vez a relação de negação:
+
+\[
+ \begin{array}{c}
+   x \quad \text{\small \sf NEG} \quad y
+  \\ [8pt]
+   \text{\em Se \,$x$\, {\small \sf É}, \,então \,$y$\, {\small \sf Não é}}
+  \\ [4pt]
+   \text{\em Se \,$x$\, {\small \sf Não é}, \,então \,$y$\, {\small \sf É}}
+ \end{array}
+\]
+e a relação de implicação:
+\[
+ \begin{array}{c}
+   x \quad \rightarrow \quad y
+  \\ [8pt]
+   \text{\em Se \,$x$\, {\small \sf É}, \,então \,$y$\, também {\small \sf É}}
+  \\ [4pt]
+   \text{\em Se \,$x$\, {\small \sf Não é}, \,então isso nada diz sobre \,$y$}
+ \end{array}
+\]
+
+Inicialmente, a primeira relação é apresentada como um tanto rígida, no sentido de que ela vincula as duas variáveis independentemente de qualquer contexto. E foi deixado de maneira implícita a ideia de que a flexibilidade da implicação advém do fato de que as variáveis só estão vinculadas quando $x$ se encontra no estado {\small \sf É} \:---\: ({\em no outro caso, a variável $y$ está livre para
+variar}).
+
+Uma outra maneira de ver as coisas, consiste em pensar que isso é uma relação entre variáveis modulada ou regulada por um {\sf ``}valor verdade{\sf ''}.
+
+O problema é que esse é o valor verdade de uma das variáveis envolvidas na relação, o que tira um pouco de flexibilidade da situação.
+ 
+Desse ponto de vista, o {\small \sf TROU} aparece como uma solução para esse problema. Quer dizer, agora tem-se uma relação entre duas variáveis que é modulada ou regulada pelo estado de uma terceira variável.
+
+E as nossas construções explicitariam o fato de que isso é obtido por meio da modificação da relação original, para a introdução de um ponto de regulação
+\:---\: ({\em i.e., o botão liga-desliga}).
+
+Aqui se abre toda uma nova dimensão de investigação, pois isso conecta este trabalho com um princípio de operação muito geral, que se encontra nas redes relacionais organizacionais: o {\em princípio do estímulo e inibição}.
+
+Por exemplo, é possível encontrar esse princípio nas redes químicas (metabolismo), onde um catalizador (molécula) implementa uma relação (reação entre moléculas) que pode estar ativa ou inativa, dependendo da presença ou não de um elemento (molécula) que se acopla a ele \:---\: ({\em em seu ponto de regulação}).
+
+O princípio do estímulo e inibição também é a base da operação das redes neurais. E ele também é a base do funcionamento dos transistores, onde a relação entre dois sinais é modulada ou regulada por um terceiro sinal.
+
+Agora, esse princípio é encontrado na lógica. E isso pode indicar que a linguagem humana é mais um sistema que opera de acordo com esse princípio.
+
+Mas essa conclusão ainda é muito prematura, e necessita de mais investigação.
+
+Finalmente, a lógica dos problemas computacionais articulada por meio dos {\em gadgets} lógicos é apenas o aspecto superficial que aparece após as construções destes elementos.
+
+Mas essas construções precisam tomar alguma coisa como ponto de partida: os elementos e relações primitivas de cada problema. E aqui a diversidade reaparece outra vez. Porque os problemas são todos diferentes do ponto de vista conceitual. Mas, em todos os casos, essa diversidade serve de base para fazer a construção da lógica \:---\: ({\em quando os problemas são NP-completos})
+
+Então, alguma coisa pode haver de comum aí.
+
+A ideia deste trabalho é fazer essa investigação examinando as {\em linguagens de base} dos problemas.
+
+E isso é mais uma coisa que pretende-se fazer no futuro.
+
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 

@@ -1,0 +1,1191 @@
+\chapter{\,Os gadgets lógicos}
+
+A investigação da lógica dos problemas computacionais é inciada
+com um problema bastante conhecido: 3-coloração de grafos.
+
+De maneira breve, uma {\em 3-coloração} de um grafo $G$ é uma atribuição
+das cores {\small \sf Verde}, {\small \sf Azul} ou {\small \sf Vermelho} aos
+vértices de $G$, de modo que dois vértices vizinhos não possuem a mesma cor.
+
+Logo, o problema {\small \sf 3Col} é definido pela pergunta:
+
+\squishlist \item[] \squishlist \em
+\item\,
+Será que o grafo $G$ possui uma 3-coloração\,?
+\squishend \squishend
+
+Abaixo está a representação de dois grafos exemplos. Vejamos:
+
+\begin{center} \begin{tikzpicture}[xscale=1.0,yscale=.8]
+
+   \node (n0) at (-1,0) {\small $\bullet$};
+
+   \node (n1) at (0,-1) {\small $\bullet$};
+   \node (n2) at (0,1) {\small $\bullet$};
+
+   \node (n3) at (2,1) {\small $\bullet$};
+   \node (n4) at (2,-1) {\small $\bullet$};
+
+   \node (n5) at (4,1) {\small $\bullet$};
+  
+   \draw[thick] (n0) to (n1)  (n0) to (n2);
+
+   \draw[thick] (n1) to (n2)  (n2) to (n3)  
+                (n3) to (n4)  (n4) to (n1);  
+
+   \draw[thick] (n3) to (n5);
+
+ \begin{scope}[xshift=8cm]
+
+   \node (n1) at (0,-1) {\small $\bullet$};
+   \node (n2) at (0,1) {\small $\bullet$};
+
+   \node (n3) at (2,1) {\small $\bullet$};
+   \node (n4) at (2,-1) {\small $\bullet$};
+
+   \draw[thick] (n1) to (n2)  (n2) to (n3)  
+                (n3) to (n4)  (n4) to (n1)
+                (n1) to (n3)  (n2) to (n4);  
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+É bem fácil construir uma 3-coloração para o grafo da esquerda.
+
+Mas, é impossível fazer isso para o grafo da direita \:---\: ({\em porque?})
+
+Apesar da simplicidade desses exemplos, o problema {\small \sf 3Col} é considerado bem difícil na literatura. Veja a seguir o teorema que trata disso:
+
+\squishlist
+\item[\bf Teorema:]
+{\small \sf 3Col} é NP-completo.
+\squishend
+
+Vemos abaixo o esquema da redução que prova esse fato.
+
+Considere a seguinte fórmula: 
+\[
+   \Phi \quad = \quad
+   (\, u \:\: \vee \:\: \bar v \:\: \vee \:\: w \,)
+   \:\:\: \wedge \:\:\:
+   (\, v \:\: \vee \:\: x \:\: \vee \:\: \bar y \,)
+\]
+\begin{figure}
+\begin{center} \begin{tikzpicture}
+
+   \node (n) at (3,2) {\circled{\small $\sf N$}};
+   \node (t) at (2.1,3.1) {\circled{\small $\sf T$}};
+   \node (f) at (3.9,3.1) {\circled{\small $\sf F$}};
+   \draw (n) to (t)  (t) to (f)  (f) to (n);
+
+   \node (u) at (0,0) {\circled{$\sf u$}};
+   \node (nu) at (-1.5,0) {\circled{$\sf \bar u$}};
+   \draw (u) to (nu);
+
+   \node[yshift=-1.2cm] (v) at (0,0) {\circled{$\sf v$}};
+   \node[yshift=-1.2cm] (nv) at (-1.5,0) {\circled{$\sf \bar v$}};
+   \draw (v) to (nv);
+
+   \node[yshift=-2.4cm] (w) at (0,0) {\circled{$\sf w$}};
+   \node[yshift=-2.4cm] (nw) at (-1.5,0) {\circled{$\sf \bar w$}};
+   \draw (w) to (nw);
+
+   \node[yshift=-3.6cm] (x) at (0,0) {\circled{$\sf x$}};
+   \node[yshift=-3.6cm] (nx) at (-1.5,0) {\circled{$\sf \bar x$}};
+   \draw (x) to (nx);
+
+   \node[yshift=-4.8cm] (y) at (0,0) {\circled{$\sf y$}};
+   \node[yshift=-4.8cm] (ny) at (-1.5,0) {\circled{$\sf \bar y$}};
+   \draw (y) to (ny);
+
+   \node (t1) at (6,0) {\circled{$$}};
+   \node (t2) at (6,-1.4) {\circled{$$}};
+   \node (t3) at (7.2,-0.7) {\circled{$$}};
+   \draw (t1) to (t2)  (t2) to (t3)  (t3) to (t1);
+
+  \begin{scope}[xshift=3cm,yshift=-.7cm]
+   \node (t4) at (6,0) {\circled{$$}};
+   \node (t5) at (6,-1.4) {\circled{$$}};
+   \node (t6) at (7.2,-0.7) {\circled{$$}};
+   \draw (t4) to (t5)  (t5) to (t6)  (t6) to (t4);
+  \end{scope}
+
+   \draw (t3) to (t4);
+
+ \begin{scope}[yshift=-3cm]
+   \node (s1) at (6,0) {\circled{$$}};
+   \node (s2) at (6,-1.4) {\circled{$$}};
+   \node (s3) at (7.2,-0.7) {\circled{$$}};
+   \draw (s1) to (s2)  (s2) to (s3)  (s3) to (s1);
+
+  \begin{scope}[xshift=3cm,yshift=-.7cm]
+   \node (s4) at (6,0) {\circled{$$}};
+   \node (s5) at (6,-1.4) {\circled{$$}};
+   \node (s6) at (7.2,-0.7) {\circled{$$}};
+   \draw (s4) to (s5)  (s5) to (s6)  (s6) to (s4);
+  \end{scope}
+
+   \draw (s3) to (s4);
+ \end{scope}
+
+ \draw[bend right=20] (u) to (t1);
+ \draw[bend right=20] (nv) to (t2);
+ \draw[bend right=20] (v) to (s1);
+ \draw[bend right=8] (w) to (t5);
+ \draw[bend right=20] (x) to (s2);
+ \draw[bend right=20] (ny) to (s5);
+
+ \draw[bend left=20,gray!70] (nu) to (n);
+ \draw[bend left=20,gray!70] (u) to (n);
+
+ \draw[bend left=20,gray!70] (nv) to (n);
+ \draw[bend left=20,gray!70] (v) to (n);
+
+ \draw[bend left=20,gray!70] (nw) to (n);
+ \draw[bend left=20,gray!70] (w) to (n);
+
+ \draw[bend left=20,gray!70] (nx) to (n);
+ \draw[bend left=20,gray!70] (x) to (n);
+
+ \draw[bend left=20,gray!70] (ny) to (n);
+ \draw[bend left=20,gray!70] (y) to (n);
+
+
+   \node (u) at (0,0) {\circled{$\sf u$}};
+   \node[yshift=-1.2cm] (v) at (0,0) {\circled{$\sf v$}};
+   \node[yshift=-2.4cm] (w) at (0,0) {\circled{$\sf w$}};
+   \node[yshift=-3.6cm] (x) at (0,0) {\circled{$\sf x$}};
+   \node[yshift=-4.8cm] (y) at (0,0) {\circled{$\sf y$}};
+
+ \draw[bend left=20,gray!70] (n) to ($ (t6.north) - (.2,0) $);
+ \draw[bend left=20,gray!70] (f) to ($ (t6.north) + (.1,0) $);
+
+ \draw[bend left=20,gray!70] (n) to ($ (s6.north) - (.2,0) $);
+ \draw[bend left=20,gray!70] (f) to ($ (s6.north) + (.1,0) $);
+
+\end{tikzpicture} \end{center}
+\caption{3Col é NPC} \label{fig:npc3col}
+\end{figure}
+Nesse ponto, surge a seguinte questão:
+
+\squishlist \item[] \squishlist \em
+\item\,
+Qual é a lógica de $\sf 3Col$\,?
+\squishend \squishend
+
+Iniciamos identificando o que {\small \sf É} ou {\small \sf Não é}. Nesse problema em questão, existem 3 opções: 
+
+\begin{center} \begin{tikzpicture}
+
+   \node at (0,0) {\small $\bullet$};
+   \node at (0,-.5) {\sf u};
+   \node at (0,-1.1) {\sf \small (vértice)};
+
+   \node[right] at (2,0) {$\Rightarrow$ \quad \em u é Verde,\, u é Azul\, ou\, u é Vermelho};
+
+\end{tikzpicture} \end{center}
+
+Então, o primeiro passo é restringir a situação para apenas duas opções. Para isso, utiliza-se a seguinte observação: 
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]
+Em um triângulo, cada vértice possui uma cor diferente
+\squishend \squishend
+
+\begin{center} \begin{tikzpicture}[scale=.8]
+
+   \node (n1) at (0,0) {\small $\bullet$};
+   \node at (0,.5) {\sf a};
+
+   \node (n2) at (-1.2,-1) {\small $\bullet$};
+   \node at (-1.7,-1.0) {\sf b};
+
+   \node (n3) at (1.2,-1) {\small $\bullet$};
+   \node at (1.7,-1.0) {\sf c};
+
+   \draw (n1) to (n2)   (n2) to (n3)   (n3) to (n1);
+
+\end{tikzpicture} \end{center}
+
+
+
+Logo, é possível estipular a cor de cada vértice
+
+\begin{center} \begin{tikzpicture}[scale=.8]
+
+   \node (n1) at (0,0) {\small $\bullet$};
+   \node at (.4,.6) {\small \sf Vermelho};
+
+   \node (n2) at (-1.2,-1) {\small $\bullet$};
+   \node at (-1.6,-1.5) {\small \sf Verde};
+
+   \node (n3) at (1.2,-1) {\small $\bullet$};
+   \node at (1.6,-1.5) {\small \sf Azul};
+
+   \draw (n1) to (n2)   (n2) to (n3)   (n3) to (n1);
+
+\end{tikzpicture} \end{center}
+
+---\: ({\em i.e., ``\,{\sf Vermelho}'' é a cor estipulada para vértice $\sf a$}). Isso encerra, porque se um vértice $\sf u$ é conectado ao vértice {\small \sf Vermelho}, então ele só vai ter duas opções de cores, pela própria definição do problema: 
+
+\begin{center} \begin{tikzpicture}
+
+   \node[right] (verm) at (-.2,1.1) {\sf \small Vermelho};
+
+   \node (u) at (0,0) {\small $\bullet$};
+   \node at (0,-.5) {\sf u};
+
+   \draw[bend left] (u.north west) to (verm.south west);
+
+   \node[right] at (2,0) {$\Rightarrow$ \quad \em u é Verde \,ou\, u é Azul};
+
+\end{tikzpicture} \end{center}
+
+Daí, o próximo passo é relacionar essas coisas. Mas o ponto positivo é que o problema já entrega uma relação de graça, vejamos: 
+
+\vspace{6pt}
+\begin{center} \begin{tikzpicture}
+
+   \node[right] (verm) at (-.2,.8) {\sf \small Vermelho};
+
+   \node (u) at (-.8,0) {\small $\bullet$};
+   \node at (-1.2,-.2) {\sf u};
+
+   \node (v) at (2.0,0) {\small $\bullet$};
+   \node at (2.4,-.2) {\sf v};
+
+   \draw (u) to (v);
+
+   \draw[bend left] (u.north) to (verm.west);
+   \draw[bend right] (v.north) to (verm.east);
+
+   \node at (.6,-1.2) {\em Se u é Verde,\, v é Azul};
+   \node at (.6,-1.8) {\em Se u é Azul,\, v é Verde};
+
+\end{tikzpicture} \end{center}
+
+Quer dizer, essa é a operação de negação ({\small \sf NEG}).
+
+E com ela, é possível construir o gadget de uma variável lógica
+
+\begin{center} \begin{tikzpicture}
+
+    \node (a) at (0,0) {\small $\bullet$};
+    \node (b) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (a) to (b);
+    \draw (v.north east) to (a);
+    \draw (v.south east) to (b);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (a) + (0.3,0.35) $) 
+                                                            ($ (b) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+
+    \node[right] at ($ (a) + (1,0.05) $) {\sf É};
+    \node[right] at ($ (b) + (1,-.0) $) {\sf Não é};
+
+    \node at (0,-2) {$x$};
+
+\end{tikzpicture} \end{center}
+
+\vspace{-5pt}
+---\: ({\em o primeiro gadget lógico obtido})
+
+Vamos assumir que a cor {\small \sf Verde} determina o estado do gadget, ou seja, 
+
+\squishlist \item[] \squishlist
+\item[\bf -] se o vértice de cima é Verde,\, então $x$ {\small \sf É}
+\item[\bf -] se o vértice de baixo é Verde,\, então $x$ {\small \sf Não é}
+\squishend \squishend
+
+A dificuldade está em que apenas com as variáveis e a operação {\small \sf NEG} não conseguimos
+fazer muita coisa pelo motivo de que as variáveis existem mas não há algo que as relacione entre si. Isso nos leva ao próximo passo que é conseguir o {\small \sf OU} ou a implicação
+\[
+   (\, x \:\: \vee \:\: y \,) \qquad \equiv \qquad
+   (\, \bar x \:\: \rightarrow \:\: y \,)
+\]
+
+Quer dizer, a implicação (inferência) é a relação que propaga informação \:---\:
+({\em se isso, então aquilo}), e é com ela que o raciocínio lógico começa a funcionar. Essa operação também pode ser vista como a operação {\small \sf OU}. Observando o seu funcionamento é possível chegar na seguinte estrutura:
+
+\begin{center} \begin{tikzpicture}[outer sep=5pt,yscale=.8]
+
+   \node (x) at (0,0) {\small $\bullet$};
+   \node at (0,-.5) {\sf x};
+
+   \node (a) at (2.5,0) {\small $\bullet$};
+   \node at (2.5,-.5) {\sf a};
+
+   \node (b) at (5,0) {\small $\bullet$};
+   \node at (5,-.5) {\sf b};
+
+   \node (y) at (7.5,0) {\small $\bullet$};
+   \node at (7.5,-.5) {\sf y};
+
+   \draw (x) to (a)   (a) to (b)   (b) to (y);
+
+   \node (vd) at (3.75,1.0) {\sf \small Verde};
+
+   \node (vm) at (3.75,2.0) {\sf \small Vermelho};
+
+   \draw[bend left] (x) to (vm);
+   \draw[bend left] (a) to (vd);
+   \draw[bend right] (b) to (vd);
+   \draw[bend right] (y) to (vm);
+
+   \node (vd) at (3.75,-1.7) {\em x é Verde \,ou\, y é Verde};
+
+\end{tikzpicture} \end{center}
+
+A ideia é que $\sf a$ e $\sf b$ devem assumir as cores {\small \sf Azul} e
+{\small \sf Vermelho}. E o lado do {\small \sf Azul} força a variável correspondente a ter a cor {\small \sf Verde}. E, no lado do {\small \sf Vermelho}, a variável pode ter a cor {\small \sf Verde} ou {\small \sf Azul}. Seguindo por esse raciocínio vemos três configurações do {\small \sf OU}: 
+\[
+  \begin{array}{c|c}
+    \qquad x \qquad & \qquad y \qquad
+  \\
+   \hline
+  \\[-12pt]
+    \sf Verde & \sf Azul
+  \\
+    \sf Azul & \sf Verde
+  \\
+    \sf Verde & \sf Verde
+  \end{array}
+\]
+
+Abaixo nós temos o esquema com as variáveis
+
+\begin{center} \begin{tikzpicture}
+
+    \node (a) at (0,0) {\small $\bullet$};
+    \node (b) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (a) to (b);
+    \draw (v.north east) to (a);
+    \draw (v.south east) to (b);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (a) + (0.3,0.35) $) 
+                                                            ($ (b) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$x$};
+
+ \begin{scope}[xshift=10cm,xscale=-1]
+
+    \node (c) at (0,0) {\small $\bullet$};
+    \node (d) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (c) to (d);
+    \draw (v.north west) to (c);
+    \draw (v.south west) to (d);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (c) + (0.3,0.35) $) 
+                                                            ($ (d) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$y$};
+ 
+  \end{scope}
+
+
+  \node (o1) at (4,0) {\small $\bullet$};
+  \node (o2) at (6,0) {\small $\bullet$};
+  \node (vd) at (5,.9) {\small \sf Vd};
+
+  \draw (o1) to (o2)  (o1) to (vd)  (o2) to (vd);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (o1) + (-.35,-.25) $) 
+                                                             ($ (o2) + (0.35,-.25) $) 
+                                                             ($ (vd) + (0.0,0.4) $) 
+                                                            };
+  \node at (5,-1.0) {\small \sf OU};
+
+  \draw (a) to (o1)   (o2) to (c);
+
+\end{tikzpicture} \end{center}
+
+---\: ({\em esse é o nosso segundo gadget lógico}).
+
+E aqui fica fácil ver que nós temos várias possibilidades de construção. Elas aparecem no esquema a seguir:
+\[
+ \begin{array}{c}
+   (\, x \:\: \vee \:\: y\,)          \qquad\quad
+   (\, \bar x \:\: \vee \:\: y\,)     \qquad\quad
+   (\, x \:\: \vee \:\: \bar y\,)     \qquad\quad
+   (\, \bar x \:\: \vee \:\: \bar y\,)  
+ \\ [10pt]
+   (\, \bar x \:\: \rightarrow \:\: y\,)          \qquad\quad
+   (\, x \:\: \rightarrow \:\: y\,)               \qquad\quad
+   (\, \bar x \:\: \rightarrow \:\: \bar y\,)     \qquad\quad
+   (\, x \:\: \rightarrow \:\: \bar y\,)  
+ \end{array}
+\]
+
+Outra questão que surge é que apenas com as variáveis e as operações {\small \sf NEG} e {\small \sf OU} não conseguimos descrever muitas configurações do problema. Dentro da lógica é possível relacionar várias variáveis e não necessariamente apenas duas. Então o próximo passo é conseguir o {\small \sf TROU}, que encontra-se esquematizado a seguir:
+\[
+   (\, x \:\: \vee \:\: y \:\: \vee \:\: z \,)
+   \qquad \equiv \qquad
+   (\, x \:\: \vee \:\: y \,) \:\: \vee \:\: z 
+\]
+Quer dizer, o {\small \sf TROU} permite obter a {\em composicionalidade}: É possível montar um {\small \sf OU} entre uma variável e uma relação {\small \sf OU} do tipo:
+\[
+ \begin{array}{l}
+   (\, x \:\: \vee \:\: y \,) \:\: \vee \:\: z 
+  \\[-8pt]
+    \, \underbrace{\qquad \qquad}
+  \\
+    \:\:\:\quad \textsf{\scriptsize OU}
+ \end{array}
+\]
+
+E com essa ideia, pode-se obter o {\small \sf QUATROU} (outra ideia que apresentamos no esquema a seguir).
+\[
+ \begin{array}{l}
+   \big(\, (x \:\: \vee \:\: y) \:\: \vee \:\: z \,\big) \:\: \vee \:\: w 
+  \\[-8pt]
+    \, \underbrace{\qquad \qquad \qquad \quad\:}
+  \\
+    \qquad\quad\: \textsf{\scriptsize OU}
+ \end{array}
+\]
+Em outras palavras, o {\small \sf TROU} introduz no sistema um esquema de montagem, com o qual constroem-se estruturas arbitrariamente complexas, mas ainda é preciso construir o {\small \sf TROU}, e com as ideias acima temos algumas intuições de como fazer.
+
+\squishlist \item[] \squishlist \em
+\item[$\rightarrow\:$]
+O {\small \sf TROU} é a relação de {\small \sf OU} entre uma variável
+e outra estrutura do {\small \sf OU}
+\squishend \squishend 
+
+E depois de experimentar um pouquinho, é possível obter a seguinte estrutura
+
+\begin{center} \begin{tikzpicture}[scale=.8]
+
+    \node (a) at (0,0) {\small $\bullet$};
+    \node (b) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (a) to (b);
+    \draw (v.north east) to (a);
+    \draw (v.south east) to (b);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (a) + (0.3,0.35) $) 
+                                                            ($ (b) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$z$};
+
+
+  \node (o1) at (4,0) {\small $\bullet$};
+  \node (o2) at (6,0) {\small $\bullet$};
+  \node (vd) at (5,.9) {\small \sf Vd};
+
+  \draw (o1) to (o2)  (o1) to (vd)  (o2) to (vd);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (o1) + (-.35,-.25) $) 
+                                                             ($ (o2) + (0.35,-.25) $) 
+                                                             ($ (vd) + (0.0,0.4) $) 
+                                                            };
+  \node at (5,-1.0) {\small \sf OU};
+
+  \draw (a) to (o1);
+
+
+ \begin{scope}[xshift=5cm,yshift=-3cm]
+    \node (a) at (0,0) {\small $\bullet$};
+    \node (b) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (a) to (b);
+    \draw (v.north east) to (a);
+    \draw (v.south east) to (b);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (a) + (0.3,0.35) $) 
+                                                            ($ (b) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$x$};
+
+ \begin{scope}[xshift=10cm,xscale=-1]
+
+    \node (c) at (0,0) {\small $\bullet$};
+    \node (d) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (c) to (d);
+    \draw (v.north west) to (c);
+    \draw (v.south west) to (d);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (c) + (0.3,0.35) $) 
+                                                            ($ (d) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$y$};
+ 
+  \end{scope}
+
+
+  \node (om1) at (4,0) {\small $\bullet$};
+  \node (om2) at (6,0) {\small $\bullet$};
+  \node (vd) at (5,1.4) {\small $\bullet$};
+  \node at (5.8,1.7) {\sf a};
+
+  \draw (om1) to (om2)  (om1) to (vd)  (om2) to (vd);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (om1) + (-.35,-.25) $) 
+                                                             ($ (om2) + (0.35,-.25) $) 
+                                                             ($ (vd) + (0.0,0.4) $) 
+                                                            };
+  \node at (5,-1.0) {\small \sf OU-m};
+
+  \draw (a) to (om1)   (om2) to (c);
+
+  \draw (o2) to (vd);
+
+  \node (vm) at (5,2.6) {\small \sf Vm};
+
+  \draw (vd) to (vm);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+---\: ({\em esse é o terceiro gadget lógico})
+
+\vspace{5pt}
+A ideia aqui é a seguinte:
+
+\squishlist \item[] \squishlist
+
+\item[\tt 1.]
+Na situação em que $z \: \: =$ {\small \sf Não é}, o vértice $\sf a$ precisa assumir a cor 
+{\small \sf Verde}. 
+
+E isso habilita a lógica do {\small \sf OU} entre $x$ e $y$.
+
+\vspace{5pt}
+\item[\tt 2.]
+Na situação em que $z \: \: =$ {\small \sf É}, o vértice $\sf a$ fica livre para variar 
+entre {\small \sf Verde} e {\small \sf Azul}.
+
+E isso elimina qualquer restrição sobre as cores de $x$ e $y$.
+
+\squishend \squishend
+
+
+\vspace{8pt}
+\section*{2.1 \: A NP-completude de {\sf 3Col}}
+
+Agora que os três gadgets lógicos foram obtidos, é bem fácil provar a NP-completude de {\sf 3Col}. Quer dizer, basta fazer a redução de {\sf 3SAT}. Para isso, o {\small \sf TROU} será representado de maneira esquemática da seguinte forma:
+
+\begin{center} \begin{tikzpicture}
+
+    \draw[thick] (0,0) rectangle (2.2,1.2);
+
+    \node at (1.1, .8) {\sf \Large T};
+
+    \node (t1) at (.5,.3) {\tiny $\bullet$};
+    \node (t2) at (1.1,.3) {\tiny $\bullet$};
+    \node (t3) at (1.7,.3) {\tiny $\bullet$};
+
+\end{tikzpicture} \end{center}
+
+E a redução é representada assim:
+\[
+   \Phi \quad = \quad
+   (\, u \:\: \vee \:\: \bar v \:\: \vee \:\: w \,)
+   \:\:\: \wedge \:\:\:
+   (\, v \:\: \vee \:\: x \:\: \vee \:\: \bar y \,)
+\]
+
+\vspace{-4pt}
+\begin{center} \begin{tikzpicture}
+
+    \draw[thick] (0,0) rectangle (2.2,1.2);
+
+    \node at (1.1, .8) {\sf \Large T};
+
+    \node (t1) at (.5,.3) {\tiny $\bullet$};
+    \node (t2) at (1.1,.3) {\tiny $\bullet$};
+    \node (t3) at (1.7,.3) {\tiny $\bullet$};
+
+
+  \begin{scope}[xshift=7cm]
+    \draw[thick] (0,0) rectangle (2.2,1.2);
+
+    \node at (1.1, .8) {\sf \Large T};
+
+    \node (t4) at (.5,.3) {\tiny $\bullet$};
+    \node (t5) at (1.1,.3) {\tiny $\bullet$};
+    \node (t6) at (1.7,.3) {\tiny $\bullet$};
+  \end{scope}
+
+
+ \begin{scope}[xshift=-2cm,yshift=-2.5cm,rotate=-90,scale=-.8]
+
+    \node (a) at (0,0) {\small $\bullet$};
+    \node (b) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (a) to (b);
+    \draw (v.north west) to (a);
+    \draw (v.north east) to (b);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (a) + (0.3,0.35) $) 
+                                                            ($ (b) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (-2.2,-.6) {$u$};
+ 
+  \end{scope}
+
+ \begin{scope}[xshift=1.0cm,yshift=-2.5cm,rotate=-90,scale=-.8]
+
+    \node (c) at (0,0) {\small $\bullet$};
+    \node (d) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (c) to (d);
+    \draw (v.north west) to (c);
+    \draw (v.north east) to (d);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (c) + (0.3,0.35) $) 
+                                                            ($ (d) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (-2.2,-.6) {$v$};
+ 
+  \end{scope}
+
+
+ \begin{scope}[xshift=4.0cm,yshift=-2.5cm,rotate=-90,scale=-.8]
+
+    \node (e) at (0,0) {\small $\bullet$};
+    \node (f) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (e) to (f);
+    \draw (v.north west) to (e);
+    \draw (v.north east) to (f);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (e) + (0.3,0.35) $) 
+                                                            ($ (f) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (-2.2,-.6) {$w$};
+ 
+  \end{scope}
+
+
+ \begin{scope}[xshift=7.0cm,yshift=-2.5cm,rotate=-90,scale=-.8]
+
+    \node (g) at (0,0) {\small $\bullet$};
+    \node (h) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (g) to (h);
+    \draw (v.north west) to (g);
+    \draw (v.north east) to (h);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (g) + (0.3,0.35) $) 
+                                                            ($ (h) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (-2.2,-.6) {$x$};
+ 
+  \end{scope}
+
+
+ \begin{scope}[xshift=10.0cm,yshift=-2.5cm,rotate=-90,scale=-.8]
+
+    \node (i) at (0,0) {\small $\bullet$};
+    \node (j) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (i) to (j);
+    \draw (v.north west) to (i);
+    \draw (v.north east) to (j);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (i) + (0.3,0.35) $) 
+                                                            ($ (j) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (-2.2,-.6) {$y$};
+ 
+  \end{scope}
+
+ 
+  \draw (a) to (t1);
+  \draw (d) to (t2);
+  \draw (e) to (t3);
+
+  \draw (d) to (t4);
+  \draw (h) to (t5);
+  \draw (i) to (t6);
+
+\end{tikzpicture} \end{center}
+
+Mas, ao apesentar as coisas assim encapsuladas, não é possível visualizar realmente o que está acontecendo. Daí, vamos  verificar outra vez o {\small \sf TROU}. Note o esquema a seguir:
+
+\begin{center} \begin{tikzpicture}[scale=.8]
+
+    \node (a) at (0,0) {\small $\bullet$};
+    \node (b) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (a) to (b);
+    \draw (v.north east) to (a);
+    \draw (v.south east) to (b);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (a) + (0.3,0.35) $) 
+                                                            ($ (b) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$z$};
+
+
+  \node (o1) at (4,0) {\small $\bullet$};
+  \node at (3.4,-.5) {\sf d};
+
+  \node (o2) at (6,0) {\small $\bullet$};
+  \node at (6.6,-.5) {\sf e};
+
+  \node (vd) at (5,.9) {\small \sf Vd};
+
+
+  \draw (o1) to (o2)  (o1) to (vd)  (o2) to (vd);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (o1) + (-.35,-.25) $) 
+                                                             ($ (o2) + (0.35,-.25) $) 
+                                                             ($ (vd) + (0.0,0.4) $) 
+                                                            };
+  % \node at (5,-1.0) {\small \sf OU};
+
+  \draw (a) to (o1);
+
+
+ \begin{scope}[xshift=5cm,yshift=-3cm]
+    \node (a) at (0,0) {\small $\bullet$};
+    \node (b) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (a) to (b);
+    \draw (v.north east) to (a);
+    \draw (v.south east) to (b);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (a) + (0.3,0.35) $) 
+                                                            ($ (b) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$x$};
+
+ \begin{scope}[xshift=10cm,xscale=-1]
+
+    \node (c) at (0,0) {\small $\bullet$};
+    \node (d) at (0,-1.2) {\small $\bullet$};
+
+    \node (v) at (-1,-.6) {\small \sf Vm};
+
+    \draw (c) to (d);
+    \draw (v.north west) to (c);
+    \draw (v.south west) to (d);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (c) + (0.3,0.35) $) 
+                                                            ($ (d) + (0.3,-.35) $) 
+                                                            ($ (v) + (-.5,0.0) $) 
+                                                           };
+    \node at (0,-2) {$y$};
+ 
+  \end{scope}
+
+
+  \node (om1) at (4,0) {\small $\bullet$};
+  \node at (3.4,-.5) {\sf b};
+
+  \node (om2) at (6,0) {\small $\bullet$};
+  \node at (6.6,-.5) {\sf c};
+
+  \node (vd) at (5,1.4) {\small $\bullet$};
+  \node at (5.8,1.7) {\sf a};
+
+  \draw (om1) to (om2)  (om1) to (vd)  (om2) to (vd);
+
+\draw [gray!80] plot [smooth cycle, tension=.8] coordinates {($ (om1) + (-.35,-.25) $) 
+                                                             ($ (om2) + (0.35,-.25) $) 
+                                                             ($ (vd) + (0.0,0.4) $) 
+                                                            };
+  % \node at (5,-1.0) {\small \sf OU-m};
+
+  \draw (a) to (om1)   (om2) to (c);
+
+  \draw (o2) to (vd);
+
+  \node (vm) at (5,2.6) {\small \sf Vm};
+
+  \draw (vd) to (vm);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+E agora, é possível reorganizar as coisas assim:
+
+\vspace{4pt}
+\begin{center} \begin{tikzpicture}[outer sep = 3pt]
+
+   \node (nz) at (-2,-.5) {\small $\bullet$};
+   \node at (-2,-.1) {$\bar z$};
+   \node (z) at (0,-.5) {\small $\bullet$};
+   \node at (0,-.1) {$z$};
+
+   \draw (z) to (nz);
+
+   \node (nx) at (-2,-2) {\small $\bullet$};
+   \node at (-2,-1.6) {$\bar x$};
+   \node (x) at (0,-2) {\small $\bullet$};
+   \node at (0,-1.6) {$x$};
+   \draw (x) to (nx);
+
+   \node (ny) at (-2,-4) {\small $\bullet$};
+   \node at (-2,-3.6) {$\bar y$};
+   \node (y) at (0,-4) {\small $\bullet$};
+   \node at (0,-3.6) {$\bar y$};
+   \draw (y) to (ny);
+
+   \node (a) at (6,-3) {\small $\bullet$};
+   \node at (6,-2.6) {$\sf a$};
+   \node (b) at (4,-2) {\small $\bullet$};
+   \node at (4,-1.6) {$\sf b$};
+   \node (c) at (4,-4) {\small $\bullet$};
+   \node at (4,-4.4) {$\sf c$};
+
+   \node (vm) at (6,-4) {\small \sf Vm};
+
+   \draw (a) to (vm);
+
+   \draw (a) to (b)   (b) to (c)   (c) to (a);
+
+   \draw (x) to (b);
+   \draw (y) to (c);
+
+   \node (e) at (8,-3) {\small $\bullet$};
+   \node at (8,-3.4) {$\sf e$};
+   \node (d) at (8,-.5) {\small $\bullet$};
+   \node at (8,-.1) {$\sf d$};
+   \node (vd) at (10.5,-1.75) {\small \sf Verde};
+
+   \draw (d) to (e)   (e) to (vd)   (vd) to (d);
+
+   \draw (z) to (d)   (a) to (e);
+
+\end{tikzpicture} \end{center}
+
+Fazendo isso, o esquema obtido é bem semelhante ao que foi apresentado na figura \ref{fig:npc3col} para provar a NP-completude de {\sf 3Col}.
+
+
+
+\vspace{8pt}
+\section*{2.2 \: O problema da 4-coloração}
+
+A seguir, a investigação continua com a variante do problema com 4 cores. Com isso, é possível afirmar o seguinte:
+
+\squishlist
+\item[\bf Teorema:]
+{\sf 4Col} é NP-completo.
+\squishend
+
+Isso é bem fácil de ver, fazendo a redução de {\sf 3Col}.
+
+Quer dizer, se alguém pergunta
+
+\squishlist \item[] \squishlist \em
+\item\,
+Será que o grafo $G$ pode ser 3-colorido\,?
+\squishend \squishend
+
+Então, pode-se adicionar um novo vértice a $G$ e conectá-lo a todos os vértices do grafo. E isso leva à segunda pergunta:
+
+\squishlist \item[] \squishlist \em
+\item\,
+Será que esse outro grafo pode ser 4-colorido\,?
+\squishend \squishend
+
+
+A figura abaixo mostra o esquema para a redução:
+
+\begin{center} \begin{tikzpicture}[scale=.7]
+
+   \node (n0) at (-1,0) {\small $\bullet$};
+
+   \node (n1) at (0,-1) {\small $\bullet$};
+   \node (n2) at (0,1) {\small $\bullet$};
+
+   \node (n3) at (2,1) {\small $\bullet$};
+   \node (n4) at (2,-1) {\small $\bullet$};
+
+   \node (n5) at (4,1) {\small $\bullet$};
+  
+   \draw[thick] (n0) to (n1)  (n0) to (n2);
+
+   \draw[thick] (n1) to (n2)  (n2) to (n3)  
+                (n3) to (n4)  (n4) to (n1);  
+
+   \draw[thick] (n3) to (n5);
+
+
+ \begin{scope}[xshift=11cm]
+   \node (n0) at (-1,0) {\small $\bullet$};
+
+   \node (n1) at (0,-1) {\small $\bullet$};
+   \node (n2) at (0,1) {\small $\bullet$};
+
+   \node (n3) at (2,1) {\small $\bullet$};
+   \node (n4) at (2,-1) {\small $\bullet$};
+
+   \node (n5) at (4,1) {\small $\bullet$};
+  
+   \draw[thick] (n0) to (n1)  (n0) to (n2);
+
+   \draw[thick] (n1) to (n2)  (n2) to (n3)  
+                (n3) to (n4)  (n4) to (n1);  
+
+   \draw[thick] (n3) to (n5);
+
+   \node (x) at (2,3) {\small $\bullet$};
+
+   \draw[gray!70,bend right] (x) to (n0);
+   \draw[gray!70,bend right=10] (x) to (n1);
+   \draw[gray!70,bend right=10] (x) to (n2);
+
+   \draw[gray!70] (x) to (n3);
+
+   \draw[gray!70,bend left] (x) to (n4);
+   \draw[gray!70,bend left] (x) to (n5);
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+
+A ideia é que saber responder a segunda pergunta, então significa saber a resposta para a primeira pergunta.
+
+E isso faz sentido, porque intuitivamente o problema {\sf 4Col} é mais difícil do que o problema {\sf 3Col}.
+
+Agora, o mais interessante é que {\sf 4Col} não é realmente mais difícil do que
+{\sf 3Col} \:---\: ({\em módulo {\sf P}}). Também é possível fazer a redução de {\sf 4Col} para {\sf 3Col}. A figura abaixo mostra o esquema da redução:
+
+\begin{center} \begin{tikzpicture}[outer sep = 4pt]
+
+   \node (x2) at (0,0) {\small $\bullet$};
+   \node at (0,-.4) {$x_2$};
+   \node (x1) at (0,4) {\small $\bullet$};
+   \node at (0,4.4) {$x_1$};
+
+   \node (vm) at (-1,2) {\small \sf Vm};
+   \draw (x1) to (vm)   (x2) to (vm);
+
+   \node (y2) at (10,0) {\small $\bullet$};
+   \node at (10,-.4) {$y_2$};
+   \node (y1) at (10,4) {\small $\bullet$};
+   \node at (10,4.4) {$y_1$};
+
+   \node (vm) at (11,2) {\small \sf Vm};
+   \draw (y1) to (vm)   (y2) to (vm);
+
+   \node (a) at (4,0) {\small $\bullet$};
+   \node (b) at (6,0) {\small $\bullet$};
+
+   \node (c) at (4,4) {\small $\bullet$};
+   \node (d) at (6,4) {\small $\bullet$};
+
+   \node (e) at (5,1.2) {\small $\bullet$};
+   \node (f) at (5,2.8) {\small $\bullet$};
+   \node (g) at (6,2) {\small $\bullet$};
+
+   \node (vm) at (7.4,2) {\small \sf Vm};
+
+   \draw (a) to (b)   (b) to (e)   (e) to (a);
+   \draw (c) to (d)   (d) to (f)   (f) to (c);
+   \draw (e) to (f)   (f) to (g)   (g) to (e);
+
+   \draw (g) to (vm);
+
+   \draw (x2) to (a)  (y2) to (b);
+
+   \draw (x1) to (c)  (y1) to (d);
+
+   \draw[gray!70] (0,2) ellipse (1.5cm and 3cm);
+
+   \draw[gray!70] (10,2) ellipse (1.5cm and 3cm);
+
+\end{tikzpicture} \end{center}
+
+
+Quer dizer, nas pontas tem-se os gadgets dos vértices de 4 cores, e no centro o gadget da aresta.
+
+A ideia é que o gadget do vértice é formado por um par, onde cada elemento pode ser {\small \sf Verde} ou {\small \sf Azul} \:---\: ({\em em um total de 4 possibilidades}).
+
+E o gadget da aresta garante que a coloração de um lado não é igual a coloração do outro lado.
+
+Não é difícil chegar nessa estrutura a partir dos gadgets lógicos\footnote{Note
+que em cima nós temos um {\small \sf OU}, e embaixo nós temos outro {\small \sf OU}}
+\:---\: ({\em se a gente tem em mente o que se quer fazer}).
+
+Mas, essa não é a única maneira de fazer as coisas. Quer dizer, como já foi obtida a lógica de {\sf 3Col}, e, lembrando que, com a lógica, é possível descrever qualquer coisa.
+
+Para descrever o vértice de 4 cores, temos:
+
+\squishlist \item[] \squishlist
+\item[\bf -]
+Utiliza-se 4 variáveis \:---\: ({\em uma para cada cor});
+\item[\bf -]
+Implementa-se o {\small \sf OU} de todas elas \:---\: ({\em para garantir que uma das cores é o caso});
+\item[\bf -]
+e com isso afirma-se que se uma delas é verdadeira, então as outras são falsas \:---\: ({\em porque o
+vértice não pode ter mais de uma cor}).
+\squishend \squishend
+
+Para fazer essa construção, são utilizados os seguintes componentes:
+
+\begin{center} \begin{tikzpicture}[outer sep = 4pt]
+
+    \draw[thick] (0,0) rectangle (2.8,1.2);
+
+    \node at (1.4, .8) {\sf \Large Q};
+
+    \node (q1) at (.5,.3) {\tiny $\bullet$};
+    \node (q2) at (1.1,.3) {\tiny $\bullet$};
+    \node (q3) at (1.7,.3) {\tiny $\bullet$};
+    \node (q4) at (2.3,.3) {\tiny $\bullet$};
+
+    \node at (1.4, -.8) {\sf \small QUATROU};
+
+
+ \begin{scope}[xshift=8cm,yshift=.3cm]
+
+    \node (x) at (0,0) {\small $\bullet$};
+    \node (y) at (3,0) {\small $\bullet$};
+
+    \draw[->,very thick] (x) to (y);
+
+    \node at (1.5, -1.1) {\sf implicação-VF};
+    \node at (1.5, -1.9) {\em (\,Se V, então F\,)};
+
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+e os gadgets das variáveis.
+
+\vspace{5pt}
+A coisa fica assim
+
+\begin{center} \begin{tikzpicture}[outer sep = 5pt]
+
+    \draw[thick] (0,0) rectangle (2.8,1.2);
+
+    \node at (1.4, .8) {\sf \Large Q};
+
+    \node (q1) at (.5,.3) {\tiny $\bullet$};
+    \node (q2) at (1.1,.3) {\tiny $\bullet$};
+    \node (q3) at (1.7,.3) {\tiny $\bullet$};
+    \node (q4) at (2.3,.3) {\tiny $\bullet$};
+
+    \node[draw] (x1) at (-2,-2) {$x_1$};
+    \node[draw] (x2) at (-2,-4.5) {$x_2$};
+
+    \node[draw] (x3) at (4.8,-2) {$x_3$};
+    \node[draw] (x4) at (4.8,-4.5) {$x_4$};
+
+    \draw[bend right] (x1) to (q1)   (x2) to (q2);
+
+    \draw[bend left] (x3) to (q4)   (x4) to (q3);
+
+    \draw[->,very thick] (x1) to (x2);
+    \draw[->,very thick] (x1) to (x3);
+    \draw[->,very thick] (x1) to (x4);
+
+    \draw[->,very thick] (x2) to (x3);
+    \draw[->,very thick] (x2) to (x4);
+
+    \draw[->,very thick] (x3) to (x4);
+
+
+\end{tikzpicture} \end{center}
+
+\vspace{5pt}
+Com isso, é possível representar o vértice de 4 cores dessa maneira:
+
+\vspace{5pt}
+\begin{center} \begin{tikzpicture}
+
+   \draw[thick] (.5,.5) rectangle (-1.5,-3.5);
+
+   \node at (-.9,-1.5) {\Large \sf 4V};
+
+   \node (v1) at (0,0) {\small $\bullet$};
+   \node (v2) at (0,-1) {\small $\bullet$};
+   \node (v3) at (0,-2) {\small $\bullet$};
+   \node (v4) at (0,-3) {\small $\bullet$};
+
+\end{tikzpicture} \end{center}
+
+Logo, o gadget da aresta fica da seguinte forma: 
+
+\begin{center} \begin{tikzpicture}[outer sep = 1pt]
+
+   \draw[thick] (.5,.5) rectangle (-1.5,-3.5);
+
+   \node at (-.9,-1.5) {\Large \sf 4V};
+
+   \node (v1) at (0,0) {\small $\bullet$};
+   \node (v2) at (0,-1) {\small $\bullet$};
+   \node (v3) at (0,-2) {\small $\bullet$};
+   \node (v4) at (0,-3) {\small $\bullet$};
+
+ \begin{scope}[xshift=8cm,xscale=-1]
+
+   \draw[thick] (.5,.5) rectangle (-1.5,-3.5);
+
+   \node at (-.9,-1.5) {\Large \sf 4V};
+
+   \node (w1) at (0,0) {\small $\bullet$};
+   \node (w2) at (0,-1) {\small $\bullet$};
+   \node (w3) at (0,-2) {\small $\bullet$};
+   \node (w4) at (0,-3) {\small $\bullet$};
+
+ \end{scope}
+
+  \draw[->,very thick] (v1) to (w1);
+  \draw[->,very thick] (v2) to (w2);
+  \draw[->,very thick] (v3) to (w3);
+  \draw[->,very thick] (v4) to (w4);
+
+
+\end{tikzpicture} \end{center}
+
+
+
+
+
+
+
+O {\small \sf TROU} de {\small \sf 3Col} introduz o sistema de montagem que permite obter o {\small \sf QUATROU} necessário para o problema {\small \sf 4Col}.
+
+Apresentadas as representações que precisávamos, e as ideias de construir essas representações, seguimos para usá-las nos problemas em grafos no próximo capítulo. 

@@ -1,0 +1,230 @@
+\subsection*{6.2 \: A lógica do problema do Triângulo Monocromático-2A}
+
+O {\em triângulo monocromático} citado no problema anterior tinha como foco os vértices que formam o triângulo. Nessa variação do problema, a coloração é feita nas arestas. Daí, o problema pode ser definido da seguinte forma:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em
+\item[\sf Tmon-2A:]\
+Será que é possível colorir as arestas do grafo $G$ com 2 cores de modo que não exista nenhum triângulo monocromático?
+\squishend \squishend \squishend
+
+\squishlist
+\item[\bf Teorema:] {\sf Tmon-2A} é NP-Completo.
+\squishend
+
+Os problemas {\sf Tmon-2V} e {\sf Tmon-2A} tem alguma semelhanças e por isso a redução segue basicamente as mesmas etapas:
+
+\begin{enumerate}
+    \item O {\em gadget} das variáveis;
+    \item O {\em gadget} das cláusulas;
+    \item O {\em gadget} da super-aresta.
+\end{enumerate}
+
+A diferença desta redução é que o {\em gadget} da super aresta é construído levando em conta a coloração das arestas, ou seja, garantir que um determinado par de arestas devem ter cores opostas:
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap6//images/sp-ar-2a.png}
+    \caption{super-aresta inicial}
+    \label{sa-ini}
+\end{figure}
+
+Com essa representação fica fácil construir o {\em gadget} da variável ({\sf \small NEG})
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap6//images/neg-2a.png}
+    \caption{NEG - Tmon-2A}
+    \label{neg-tmon-2a}
+\end{figure}
+
+- (A aresta de coloração vermelha determinar o valor da variável)
+
+O {\em gadget} da variável neste caso fica igual ao {\em gadget} apresentado na seção anterior: apenas um triângulo.
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+      \node (c) at (0,0) {$(x \vee \Bar{y} \vee \Bar{z}) \quad \Rightarrow{}$};
+      \node (xc) at (2,-0.5) {\small $\bullet$};
+      \node (zc) at (3,-0.5) {\small $\bullet$};
+      \node (yc) at (2.5,0.5) {\small $\bullet$};
+
+      \node (x) at (1.8, -0.8) {$x$};
+      \node (z) at (3.2, -0.8) {$\Bar{z}$};
+      \node (y) at (2.5, 0.8) {$\Bar{y}$};
+
+      \draw[thick] (xc) to (yc) to (zc) to (xc);
+\end{tikzpicture}  \end{center}
+
+O que falta é conectar o literal das cláusulas ao literal oposto no {\em gadget} da variável. Mas para isso deve-se construir o {\em gadget} da super-aresta. E, novamente o recurso utilizado é o grafo $K_4$.
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+      \node (a) at (-1,0) {\small $\bullet$};
+      \node (b) at (1,0) {\small $\bullet$};
+      \node (c) at (-1,-2) {\small $\bullet$};
+      \node (d) at (1,-2) {\small $\bullet$};
+
+      \draw[thick] (a) to (b) to (c) to (d) to (a) to (c);
+      \draw[thick] (b) to (d);
+\end{tikzpicture}  \end{center}
+
+Mas diferente da redução anterior, há mais casos possíveis para coloração do grafo por meio das arestas.
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+      \node (a) at (-1,0) {\small $\bullet$};
+      \node (b) at (1,0) {\small $\bullet$};
+      \node (c) at (-1,-2) {\small $\bullet$};
+      \node (d) at (1,-2) {\small $\bullet$};
+
+      \node (v1) at (-1.3, -1) {\sf V};
+      \node (v2) at (0, 0.3) {\sf V};
+      \node (v3) at (1.3, -1) {\sf V};
+      \node (v4) at (0, -2.3) {\sf V};
+      \node (p1) at (-0.4,-1) {\sf P};
+      \node (p1) at (0,-0.4) {\sf P};
+
+      \draw[thick] (a) to (b) to (c) to (d) to (a) to (c);
+      \draw[thick] (b) to (d);
+      %k_4 meio
+      \begin{scope}[xshift=5cm]
+      \node (a) at (-1,0) {\small $\bullet$};
+      \node (b) at (1,0) {\small $\bullet$};
+      \node (c) at (-1,-2) {\small $\bullet$};
+      \node (d) at (1,-2) {\small $\bullet$};
+
+      \node (v1) at (-1.3, -1) {\sf P};
+      \node (v2) at (0, 0.3) {\sf P};
+      \node (v3) at (1.3, -1) {\sf P};
+      \node (v4) at (0, -2.3) {\sf P};
+      \node (p1) at (-0.4,-1) {\sf V};
+      \node (p1) at (0,-0.4) {\sf V};
+
+      \draw[thick] (a) to (b) to (c) to (d) to (a) to (c);
+      \draw[thick] (b) to (d);
+      \end{scope}
+      %k_4 final
+      \begin{scope}[xshift=10cm]
+      \node (a) at (-1,0) {\small $\bullet$};
+      \node (b) at (1,0) {\small $\bullet$};
+      \node (c) at (-1,-2) {\small $\bullet$};
+      \node (d) at (1,-2) {\small $\bullet$};
+
+      \node (v1) at (-1.3, -1) {\sf P};
+      \node (v2) at (0, 0.3) {\sf V};
+      \node (v3) at (1.3, -1) {\sf P};
+      \node (v4) at (0, -2.3) {\sf V};
+      \node (p1) at (-0.4,-1) {\sf P};
+      \node (p1) at (0,-0.4) {\sf V};
+
+      \draw[thick] (a) to (b) to (c) to (d) to (a) to (c);
+      \draw[thick] (b) to (d);
+      \end{scope}
+\end{tikzpicture}  \end{center}
+
+O próximo passo é inserir esse mesmo $K_4$ em um $K_5$.
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+      \node (a) at (-1,-1) {\small $\bullet$};
+      \node (b) at (1,-1) {\small $\bullet$};
+      \node (c) at (-1,-3) {\small $\bullet$};
+      \node (d) at (1,-3) {\small $\bullet$};
+      \node (e) at (0,0) {\small $\bullet$};
+
+      \draw[thick, bend left] (a) to (e);
+      \draw[thick, bend left] (e) to (b);
+      \draw[thick, bend right=80] (e) to (c);
+      \draw[thick, bend left=80] (e) to (d);
+      \draw[thick] (a) to (b) to (c) to (d) to (a) to (c);
+      \draw[thick] (b) to (d);
+\end{tikzpicture}  \end{center}
+
+E com essa nova construção não é possível completar a coloração partindo das duas primeiras colorações do grafo $K_4$, mas é possível completar a coloração partindo da terceira possibilidade:
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+      \node (a) at (-1,-1) {\small $\bullet$};
+      \node (b) at (1,-1) {\small $\bullet$};
+      \node (c) at (-1,-3) {\small $\bullet$};
+      \node (d) at (1,-3) {\small $\bullet$};
+      \node (e) at (0,0) {\small $\bullet$};
+
+      \node (n1) at (-1.8, -1) {\sf V};
+      \node (n2) at (1.8, -1) {\sf P};
+      \node (n3) at (-0.5, -0.5) {\sf P};
+      \node (n4) at (0.5, -0.5) {\sf V};
+      
+      \node (v1) at (-1.3, -2) {\sf P};
+      \node (v2) at (0, -0.7) {\sf V};
+      \node (v3) at (1.3, -2) {\sf P};
+      \node (v4) at (0, -3.3) {\sf V};
+      \node (p1) at (-0.4,-2) {\sf P};
+      \node (p1) at (0,-1.5) {\sf V};
+
+      \draw[thick, bend left] (a) to (e);
+      \draw[thick, bend left] (e) to (b);
+      \draw[thick, bend right=80] (e) to (c);
+      \draw[thick, bend left=80] (e) to (d);
+      \draw[thick] (a) to (b) to (c) to (d) to (a) to (c);
+      \draw[thick] (b) to (d);
+\end{tikzpicture}  \end{center}
+
+Percebe-se que no $K_4$ dentro do $K_5$ há uma alternância de coloração das arestas externas (o terceiro caso possível de coloração do $K_4$).
+
+Ainda é possível redesenhar esse {\em gadget} para o seguinte formato:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap6//images/sa-v2.png}
+    \caption{$K_5$ redesenhado}
+    \label{k5-red}
+\end{figure}
+
+Com a construção nesse formato é possível visualizar na base da mesma o {\em gadget} da variável apresentada anteriormente, onde as arestas de cores opostas dividem um mesmo vértice.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap6//images/neg-2a.png}
+    \caption{NEG - Tmon-2A}
+\end{figure}
+
+E analisando novamente o grafo $K_5$ inicial e visualizando as duas arestas da diagonal no centro do grafo interno $K_4$, temos:
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+      \node (a) at (-1,-1) {\small $\bullet$};
+      \node (b) at (1,-1) {\small $\bullet$};
+      \node (c) at (-1,-3) {\small $\bullet$};
+      \node (d) at (1,-3) {\small $\bullet$};
+      \node (e) at (0,0) {\small $\bullet$};
+
+      \node (n1) at (-1.8, -1) {\sf V};
+      \node (n2) at (1.8, -1) {\sf P};
+      \node (n3) at (-0.5, -0.5) {\sf P};
+      \node (n4) at (0.5, -0.5) {\sf V};
+      
+      \node (v1) at (-1.3, -2) {\sf P};
+      \node (v2) at (0, -0.7) {\sf V};
+      \node (v3) at (1.3, -2) {\sf P};
+      \node (v4) at (0, -3.3) {\sf V};
+      \node (p1) at (-0.4,-2) {\sf P};
+      \node (p1) at (0,-1.5) {\sf V};
+
+      \draw[thick, bend left] (a) to (e);
+      \draw[thick, bend left] (e) to (b);
+      \draw[thick, bend right=80] (e) to (c);
+      \draw[thick, bend left=80] (e) to (d);
+      \draw[thick] (a) to (b) to (c) to (d) to (a) to (c);
+      \draw[thick] (b) to (d);
+\end{tikzpicture}  \end{center}
+
+É possível redesenhar o mesmo para uma segunda construção do {\em gadget} da super-aresta onde as duas arestas da variável não possuem vértice em comum.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap6//images/sa-v3.png}
+    \caption{Super-aresta sem vértice compartilhado}
+    \label{fig:enter-label}
+\end{figure}
+
+E essa construção pode ser representada da seguinte forma:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap6//images/var-neg-2.png}
+    \caption{Representação 2 do NEG}
+\end{figure}

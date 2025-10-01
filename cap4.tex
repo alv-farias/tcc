@@ -1,0 +1,716 @@
+\chapter{\, Algumas variantes de {3SAT}}
+
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+
+Neste capítulo, a ideia é verificar como conseguimos representar variantes do problema 3SAT e as semelhanças do que já vimos com a estrutura dos gadegets lógicos. Inicialmente, veremos como fica a lógica para o problema nomeado 1-em-3SAT. Em seguida, apresentaremos a variante nomeada NAE-SAT.
+
+\section*{4.1 \, A lógica do {1-em-3SAT}}
+
+A variante que nós vamos examinar aqui é a seguinte:
+
+\squishlist \item[] \squishlist \em
+\item[\small \sf 1-em-3SAT:]
+Será que existe uma atribuição de valores verdade para a fórmula 3CNF $\Phi$ tal que cada uma de suas cláusulas tenha exatamente um literal verdadeiro\,?
+\squishend \squishend
+
+Por exemplo, é fácil ver que isso é possível para a fórmula abaixo
+\[
+ \begin{array}{c}
+   \Phi \quad = \quad
+   \big(\,
+   a \:\: \vee \:\:
+   \bar b \:\: \vee \:\:
+   \bar d
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   b \:\: \vee \:\:
+   c \:\: \vee \:\:
+   \bar d
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   \bar a \:\: \vee \:\:
+   \bar c \:\: \vee \:\:
+   \bar d
+   \,\big)
+  \\ [12pt]
+   \text{\tt => \quad}
+   a \:\: = \:\: F, \quad
+   b \:\: = \:\: F, \quad
+   c \:\: = \:\: V, \quad
+   d \:\: = \:\: V
+ \end{array}
+\]
+E também é fácil ver que isso não é possível aqui
+\[
+   \Phi \quad = \quad
+   \big(\,
+   a \:\: \vee \:\:
+   b \:\: \vee \:\:
+   c
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   \bar a \:\: \vee \:\:
+   b \:\: \vee \:\:
+   \bar c
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   a \:\: \vee \:\:
+   \bar b \:\: \vee \:\:
+   \bar c
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   \bar a \:\: \vee \:\:
+   \bar b \:\: \vee \:\:
+   c
+   \,\big)
+\]
+Apesar da facilidade desses exemplos, esse problema é bem difícil.
+
+\squishlist
+\item[\bf Teorema:]
+{\small \sf 1-em-3SAT} é NP-completo.
+\squishend
+
+Para demonstrar esse fato, utiliza-se uma cláusula R {\small \sf 1-em-3} assim
+\[
+    R \big(\, x, \:y, \:z \,\big)
+\]
+---\: ({\em i.e., a cláusula é satisfeita se somente se exatamente um entre $x,y,z$ assume
+o valor V}). 
+
+E daí, a gente nota que é possível construir o {\small \sf TROU} utilizando 
+cláusulas R como faremos a seguir: 
+\[
+   \text{\small \sf TROU} \big(\, x, \:y, \:z \,\big)
+   \qquad \equiv \qquad
+    R \big(\, \bar x, \:a, \:b \,\big) \:\:\: \wedge \:\:\:
+    R \big(\, b, \:y, \:c \,\big) \:\:\: \wedge \:\:\:
+    R \big(\, c, \:d, \:\bar z \,\big)
+\]
+
+
+Feito isso, surge a pergunta a seguir: 
+
+\squishlist \item[] \squishlist \em
+\item\,
+Qual é a lógica do {\small \sf 1-em-3SAT}\,?
+\squishend \squishend
+
+Bom, isso é um problema da lógica \:---\: ({\em só o que muda é o critério de satisfazibilidade})
+
+Logo, já tem-se as variáveis booleanas \:---\: ({\em i.e., aquilo que 
+{\small \sf É} ou {\small \sf Não é}}). E também já tem-se o {\small \sf NÃO}: $\bar x$. Então, ainda falta conseguir o {\small \sf NEG}, o {\small \sf OU} e o 
+{\small \sf TROU}. Mas temos que, o {\small \sf TROU} já foi apresentado anteriormente. Queremos mostrar a seguir uma forma obtê-lo por um caminho diferente.
+
+A primeira observação é que é fácil forçar uma variável a assumir o valor F, o que é mostrado em seguida: 
+\[
+    R \big(\, x, \:\bar x, \:y \,\big)
+    \qquad \Rightarrow \qquad
+    y \:\:\: = \:\:\: F
+\]
+E depois disso, é fácil forçar uma variável a assumir o valor V
+\[
+    R \big(\, x, \:\bar x, \:y \,\big) \:\:\: \wedge \:\:\:
+    R \big(\, x, \:\bar x, \:z \,\big) \:\:\: \wedge \:\:\:
+    R \big(\, y, \:z, \:w \,\big)
+    \qquad \Rightarrow \qquad
+    w \:\:\: = \:\:\: V
+\]
+Daí que, a partir de agora, pode-se utilizar as letrinhas V e F sem maiores preocupações.
+
+O próximo passo é conseguir o {\small \sf NEG}, que é bem fácil
+\[
+    R \big(\, x, \:y, \:F \,\big)
+    \qquad \Rightarrow \qquad
+    x \:\:\: \text{\small \sf NEG} \:\:\: y
+\]
+Ainda é possível representar o {\small \sf NEG} assim
+
+\begin{center} \begin{tikzpicture}[outer sep = 5pt]
+
+    \node (x) at (0,0) {$x$};
+    \node (y) at (2,0) {$y$};
+
+    \draw [line width=1.0pt, double distance=2pt] (x) to (y);
+    \node at (1,.3) {\small \sf NEG};
+
+\end{tikzpicture} \end{center}
+
+ou assim
+
+\begin{center} \begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8]
+
+   \node (x) at (0,0) {};
+   \node (y) at (3,0) {};
+   \node (f) at (1.5,1.2) {};
+
+   \node at ($ (x) -  (.4,0) $) {$x$};
+   \node at ($ (y) +  (.4,0) $) {$y$};
+   \node at ($ (f) +  (0.0,0.4) $) {$F$};
+
+   \draw[very thick] (x) to (y)   (y) to (f)   (f) to (x);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+\end{tikzpicture} \end{center}
+
+Daí, é possível utilizar um atalho para construir o {\small \sf OU}.
+
+Quer dizer, observa-se que
+\[
+   x \:\:\: \text{\small \sf OU} \:\:\: y
+   \qquad \equiv \qquad
+   \text{\small \sf TROU} \big(\, x, \:y, \:F \,\big)
+\]
+E daí, é possível simplificar o {\small \sf TROU} da redução acima para chegar na seguinte estrutura:
+\[
+   x \:\:\: \text{\small \sf OU} \:\:\: y
+   \qquad \equiv \qquad
+    R \big(\, \bar x, \:a, \:b \,\big) \:\:\: \wedge \:\:\:
+    R \big(\, b, \:y, \:F \,\big)
+\]
+Mas aqui e percebe-se o {\small \sf NEG} obtido anteriormente
+\[
+ \begin{array}{r}
+   x \:\:\: \text{\small \sf OU} \:\:\: y
+   \qquad \equiv \qquad
+    R \big(\, \bar x, \:a, \:b \,\big) \:\:\: \wedge \:\:\:
+    R \big(\, b, \:y, \:F \,\big)
+  \\ [-10pt]
+    \underbrace{\qquad \qquad \quad }
+  \\
+    \text{\small \sf NEG}
+    \quad\:\:\,
+ \end{array}
+\]
+O que permite simplificar a coisa mais ainda
+\[
+   x \:\:\: \text{\small \sf OU} \:\:\: y
+   \qquad \equiv \qquad
+    R \big(\, \bar x, \:a, \:\bar y \,\big)
+\]
+{\bf Análise}
+
+\squishlist \item[] \squishlist
+\item[\bf -] se $x,y$ são ambos F, a cláusula não é satisfeita;
+\item[\bf -] se um deles é V e o outro F, $a$ assume o valor F; 
+\item[\bf -] se os dois são V, $a$ assume o valor V. 
+\squishend \squishend
+
+Outra maneira de ver consiste em representar a coisa assim
+
+\begin{center} \begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$a$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \draw [line width=1.0pt, double distance=2pt] (t1) to ($ (t1) - (1,0) $);
+   \node at ($ (t1) - (.5,-.3) $) {\scriptsize \sf NEG};
+
+   \draw [line width=1.0pt, double distance=2pt] (t2) to ($ (t2) + (1,0) $);
+   \node at ($ (t2) + (.5,0.3) $) {\scriptsize \sf NEG};
+
+   \node at ($ (t1) -  (1.5,0) $) {$x$};
+   \node at ($ (t2) +  (1.5,0) $) {$y$};
+
+\end{tikzpicture} \end{center}
+
+E daí, tem-se o seguinte raciocínio:
+
+\squishlist \item[] \squishlist
+\item[\bf -]
+uma das pontas do R é V, e as outras duas são F;
+\item[\bf -]
+logo, ao menos uma das pontas de baixo é F;
+\item[\bf -]
+logo, ao menos uma das variáveis é V.
+\squishend \squishend
+
+
+
+Agora é preciso construir o {\small \sf TROU} e a  estratégia padrão é modificar o {\small \sf OU} para adicionar um botão liga-desliga. Mas, o {\small \sf OU} atual não pode ser desligado, pois, $x$, $y$ não podem ser ambos F. Então, a solução é desencapsular os {\small \sf NEG}'s para ganhar alguma flexibilidade.
+
+\begin{center} \begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$a$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$b$};
+   \node at ($ (t2) +  (0.4,0) $) {$c$};
+
+ \begin{scope}[xshift=-3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+ \end{scope}
+
+ \begin{scope}[xshift=3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+E a flexibilidade é obtida permitindo que um dos F's varie entre V e F.
+
+\begin{center} \begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$a$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$b$};
+   \node at ($ (t2) +  (0.4,0) $) {$c$};
+
+ \begin{scope}[xshift=-3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+ \end{scope}
+
+ \begin{scope}[xshift=3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$V/F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+Quer dizer, se o topo do terceiro {\sf R} for V, então $x$ e $y$ podem ser ambos F, e se o topo do terceiro {\sf R} é F, $x$ e $y$ podem assumir as outras três configurações de valor. E aí está o botão liga-desliga.
+
+Mas, para tornar a coisa um pouco mais intuitiva, é possível fazer da seguinte forma:
+
+\begin{center} \begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$a$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$b$};
+   \node at ($ (t2) +  (0.4,0) $) {$c$};
+
+ \begin{scope}[xshift=-3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+ \end{scope}
+
+ \begin{scope}[xshift=3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+
+   \draw [line width=1.0pt, double distance=2pt] (t3) to ($ (t3) + (0,.6) $);
+   \node at ($ (t3) +  (0.0,1.0) $) {$d$};
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+--- ({\em i.e., o {\small \sf OU} está ligado quando $d$ é V}).
+
+E agora, basta acoplar um segundo {\small \sf OU} para obter o {\small \sf TROU}.
+
+\begin{center} 
+\begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8,scale=.8]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$a$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$b$};
+   \node at ($ (t2) +  (0.4,0) $) {$c$};
+
+ \begin{scope}[xshift=-3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+ \end{scope}
+
+ \begin{scope}[xshift=3.9cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+
+   \draw [line width=1.0pt, double distance=2pt] (t3) to ($ (t3) + (0,.6) $);
+   \node at ($ (t3) +  (0.0,1.0) $) {$d$};
+ \end{scope}
+
+\begin{scope}[xshift=7cm,yshift=2.15cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$a$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf R};
+
+   \draw [line width=1.0pt, double distance=2pt] (t1) to ($ (t1) - (1,0) $);
+   \node at ($ (t1) - (.5,-.3) $) {\scriptsize \sf NEG};
+
+   \draw [line width=1.0pt, double distance=2pt] (t2) to ($ (t2) + (1,0) $);
+   \node at ($ (t2) + (.5,0.3) $) {\scriptsize \sf NEG};
+
+   \node at ($ (t2) +  (1.5,0) $) {$z$};
+\end{scope}
+
+\end{tikzpicture} \end{center}
+
+Vejamos mais outro exemplo na próxima seção.
+
+
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+\section*{4.2 \, A lógica do {NAE-SAT}}
+
+A variante que será analisada nesta seção é NAE-SAT. Vejamos a sua definição.
+
+\squishlist \item[] \squishlist \em
+\item[\small \sf NAE-SAT:]
+Será que existe uma atribuição de valores verdade para a fórmula 3CNF $\Phi$ tal que cada uma de suas cláusulas tenha ao menos um V e ao menos um F\,?
+\squishend \squishend
+
+Por exemplo, é fácil ver que isso é possível para a fórmula abaixo:
+\[
+ \begin{array}{c}
+   \Phi \quad = \quad
+   \big(\,
+   a \:\: \vee \:\:
+   \bar b \:\: \vee \:\:
+   \bar d
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   b \:\: \vee \:\:
+   c \:\: \vee \:\:
+   \bar d
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   \bar a \:\: \vee \:\:
+   \bar c \:\: \vee \:\:
+   \bar d
+   \,\big)
+  \\ [12pt]
+   \text{\tt => \quad}
+   a \:\: = \:\: F, \quad
+   b \:\: = \:\: F, \quad
+   c \:\: = \:\: V, \quad
+   d \:\: = \:\: V
+ \end{array}
+\]
+---\: ({\em o mesmo exemplo da seção anterior}).
+
+E também é fácil ver que isso não é possível aqui:
+\[
+   \Phi \quad = \quad
+   \big(\,
+   a \:\: \vee \:\: b
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   a \:\: \vee \:\: \bar b
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   \bar a \:\: \vee \:\: b
+   \,\big)
+   \:\:\: \wedge \:\:\:
+   \big(\,
+   \bar a \:\: \vee \:\: \bar b
+   \,\big)
+\]
+Apesar da simplicidade desses exemplos, esse problema é bem difícil como tentaremos apresentar aqui.
+
+\squishlist
+\item[\bf Teorema:]
+{\small \sf NAE-SAT} é NP-completo.
+\squishend
+
+Em \cite{karp1972} a prova desse fato é feita assim:
+
+\squishlist \item[] \squishlist
+\item[\bf -]
+Tome a fórmula $\Phi$ que foi construída na redução de {\small \sf SAT-Circuito}
+para {\small \sf SAT};
+\item[\bf -]
+Nessa fórmula, todas as cláusulas tem tamanho 1, 2 ou 3 literais/ variáveis;
+\item[\bf -]
+Adicione cópias da variável $z$, para fazer com que todas as cláusulas tenha tamanho igual a 3 variáveis;
+\item[\bf -]
+E agora argumente que a nova fórmula é {\small \sf NAE-SAT}-satisfazível se e somente se o
+circuito é satisfazível.
+\squishend \squishend
+
+Mas, nós vamos perguntar:
+
+\squishlist \item[] \squishlist \em
+\item\,
+Qual é a lógica do {\small \sf NAE-SAT}\,?
+\squishend \squishend
+
+Bom, isso é um problema da lógica, logo, nós já temos as variáveis booleanas \:---\: ({\em i.e., aquilo que 
+{\small \sf É} ou {\small \sf Não é}}). E também já temos o {\small \sf NÃO}: $\bar x$. Então agora é preciso conseguir o {\small \sf NEG}, o {\small \sf OU} e o
+{\small \sf TROU}.
+
+
+
+Dessa vez, a gente representa a cláusula {\small \sf NAE-SAT} assim:
+\[
+    N \big(\, x, \:y, \:z \,\big)
+\]
+---\: ({\em i.e., essa cláusula é satisfeita se ao menos um de seus literais
+é V, e ao menos um é F}).
+
+E não é preciso pensar muito para conseguiro {\small \sf NEG}, como apresentado abaixo:
+\[
+    N \big(\, x, \: x, \:y \,\big)
+    \qquad \Rightarrow \qquad
+    x \quad \text{\small \sf NEG} \quad y
+\]
+Como na seção anterior, a gente representa o {\small \sf NEG} assim:
+
+\begin{center} \begin{tikzpicture}[outer sep = 5pt]
+
+    \node (x) at (0,0) {$x$};
+    \node (y) at (2,0) {$y$};
+
+    \draw [line width=1.0pt, double distance=2pt] (x) to (y);
+    \node at (1,.3) {\small \sf NEG};
+
+\end{tikzpicture} \end{center}
+
+Daí, como $x$ e $y$ vão ter valores opostos, a gente estipula que o valor de
+$x$ é V, e o valor de $y$ é F.
+
+Agora, a gente pode usar as letrinhas V e F sem maiores preocupações.
+
+Uma vez que a gente tem o F, é bem fácil conseguir o {\small \sf OU}, segue o mesmo: 
+\[
+    x \:\:\: \text{\small \sf OU} \:\:\: y
+    \qquad \Rightarrow \qquad
+    N \big(\, x, \:y, \:F \,\big)
+\]
+A gente representa o {\small \sf OU} assim:
+
+\begin{center} \begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf N};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+
+\end{tikzpicture} \end{center}
+
+Aqui, já é bem fácil ver o que topo do triângulo é um botão liga-desliga na representação que segue:
+
+\begin{center} \begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf N};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+
+   \node at ($ (t3) - (0,2.4) $) {\sf ligado};
+
+ \begin{scope}[xshift=8cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$V/F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf N};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+
+   \node at ($ (t3) - (0,2.4) $) {\sf desligado};
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+E para tornar a coisa mais intuitiva, a gente faz assim:
+
+\begin{center} \begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf N};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+
+   \draw [line width=1.0pt, double distance=2pt] (t3) to ($ (t3) + (0,.8) $);
+   \node at ($ (t3) +  (0.0,1.2) $) {$a$};
+
+\end{tikzpicture} \end{center}
+
+---\: ({\em i.e., o {\small \sf OU} está ligado quando $a$ é V})
+
+E agora, basta acoplar o segundo {\small \sf OU} para obter o {\small \sf TROU}
+
+\begin{center} \begin{tikzpicture}[outer sep = -.5pt,inner sep = -1pt,xscale=.9,yscale=.8]
+
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf N};
+
+   \node at ($ (t1) -  (0.4,0) $) {$x$};
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+
+   \draw [line width=1.0pt, double distance=2pt] (t3) to ($ (t3) + (0,.8) $);
+   \node at ($ (t3) +  (0.0,1.2) $) {$a$};
+
+ \begin{scope}[xshift=2cm,yshift=2.4cm]
+   \node (t1) at (0,0) {};
+   \node (t2) at (3,0) {};
+   \node (t3) at (1.5,1.2) {};
+
+   \node at ($ (t3) +  (0.0,0.4) $) {$F$};
+
+   \draw[very thick] (t1) to (t2)   (t2) to (t3)   (t3) to (t1);
+
+   \node at (1.5,0.45) {\large \sf N};
+
+   \node at ($ (t2) +  (0.4,0) $) {$y$};
+ \end{scope}
+
+\end{tikzpicture} \end{center}
+
+---\: ({\em i.e., o {\small \sf OU} está ligado quando $a$ é V})
+
+{\em
+Não é legal?}
+
+
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 

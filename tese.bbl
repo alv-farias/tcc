@@ -1,0 +1,30 @@
+\begin{thebibliography}{KMTB72}
+
+\bibitem[CLR12]{cormen2012algoritmos}
+Thomas Cormen, Charles Leiserson, and Ronald Rivest.
+\newblock {\em Algoritmos}.
+\newblock Elsevier Brasil, 2012.
+
+\bibitem[GJ79]{gareyjohnson1979computersandintractability}
+Michael~R. Garey and David~S. Johnson.
+\newblock {\em Computers and Intractability: A Guide to the Theory of
+  NP-completeness}.
+\newblock W.H.Freeman and Co Ltd, 1979.
+
+\bibitem[KMTB72]{karp1972}
+Richard~M. Karp, Raymond~E. Miller, James~W. Thatcher, and Jean~D. Bohlinger.
+\newblock Reducibility among combinatorial problems.
+\newblock {\em Boston, MA: Springer US. The IBM Research Symposia Series},
+  1972.
+
+\bibitem[Pap96]{papadimitriou1996computationalcomplexity}
+Christos~M. Papadimitriou.
+\newblock {\em Computational Complexity}.
+\newblock Addison Wesley Longman, 1996.
+
+\bibitem[Sip12]{sipser2012introducaoateoria}
+Michael Sipser.
+\newblock {\em Introdução à Teoria da Computação}.
+\newblock Cengage Learning, 2012.
+
+\end{thebibliography}

@@ -1,0 +1,119 @@
+\chapter{\, Triângulos Monocromáticos}
+
+Finalmente, chegamos ao último capítulo de problemas descritos com a estrutura de gadgets e estamos bem satisfeitos em termos manipulado vários problemas da classe NPC. Aqui, vamos ver como ficam os problemas da classe Triângulos Monocromáticos. 
+
+\subsection*{6.1 \: A lógica do problema do Triângulo Monocromático-2V}
+
+Um {\em triângulo monocromático} em um grafo $G$ ocorre quando os 3 vértices conectados por arestas que formam um triângulo estão com a mesma coloração. Daí, o problema pode ser definido da seguinte forma:
+
+\squishlist \item[] \squishlist \item[] \squishlist \em
+\item[\sf Tmon-2V:]\
+Será que é possível colorir os vértices do grafo $G$ com 2 cores de modo que não exista nenhum triângulo monocromático?
+\squishend \squishend \squishend
+
+\squishlist
+\item[\bf Teorema:] {\sf Tmon-2V} é NP-Completo.
+\squishend
+
+A intuição que prova a NP-completude desse problema tem como base a redução para uma variante do problema {\sf \small SAT}, no caso, o {\sf \small NAE-SAT}.
+
+Na variante em questão cada cláusula deve ter ao menos um literal verdadeiro e ao menos um literal falso. A redução desse problema utiliza como artificio de três {\em gadgets} lógicos:
+
+\begin{enumerate}
+    \item O {\em gadget} das variáveis;
+    \item O {\em gadget} das cláusulas;
+    \item O {\em gadget} da super-aresta.
+\end{enumerate}
+
+O {\em gadget} da super-aresta é um artifício que garante que um determinado par de vértices devem ter cores opostas e que será representado da seguinte maneira:
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+    \node (x) at (-1,0) {\small $\bullet$};
+    \node (y) at (1,0) {\small $\bullet$};
+
+    \draw [gray!80,thick, dashed] (x) to (y);
+\end{tikzpicture}  \end{center}
+
+Com o {\em gadget} da super-aresta fica bem fácil construir o {\em gadget} da variável ({\sf \small NEG}):
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+    \node (p1) at (-1,0) {\small $\bullet$};
+    \node (p2) at (1,0) {\small $\bullet$};
+    \node (x) at (-1, 0.5) {$x$};
+    \node (nx) at (1, 0.5) {$\Bar{x}$};
+    \draw [gray!80,thick, dashed] (p1) to (p2);
+\end{tikzpicture}  \end{center}
+
+- (O vértice com a coloração vermelha determina o valor da variável)
+
+O {\em gadgets} das cláusulas podem ser construídas apenas utilizando um triângulo:
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+      \node (c) at (0,0) {$(x \vee \Bar{y} \vee \Bar{z}) \quad \Rightarrow{}$};
+      \node (xc) at (2,-0.5) {\small $\bullet$};
+      \node (zc) at (3,-0.5) {\small $\bullet$};
+      \node (yc) at (2.5,0.5) {\small $\bullet$};
+
+      \node (x) at (1.8, -0.8) {$x$};
+      \node (z) at (3.2, -0.8) {$\Bar{z}$};
+      \node (y) at (2.5, 0.8) {$\Bar{y}$};
+
+      \draw[thick] (xc) to (yc) to (zc) to (xc);
+\end{tikzpicture}  \end{center}
+
+E a redução finaliza quando cada literal das cláusulas são conectados ao literal oposto no {\em gadget} da variável por uma super-aresta:
+\newpage
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cap6//images/tmon-2v-nae-sat.png}
+    \caption{Tmon-2V - NAE-SAT}
+    \label{fig:tmon-nae}
+\end{figure}
+
+Mas ainda falta apresentar o {\em gadget} da super-aresta. A propriedade dessa aresta é que para um determinado par de vértices ($x,y$) no {\em gadget} tem-se para qualquer coloração válida:
+
+\begin{center}
+    $C(x) \neq C(y)$
+\end{center}
+
+A ideia é utilizar uma cópia do grafo $K_4$:
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+      \node (a) at (-1,0) {\small $\bullet$};
+      \node (b) at (1,0) {\small $\bullet$};
+      \node (c) at (-1,-2) {\small $\bullet$};
+      \node (d) at (1,-2) {\small $\bullet$};
+
+      \draw[thick] (a) to (b) to (c) to (d) to (a) to (c);
+      \draw[thick] (b) to (d);
+\end{tikzpicture}  \end{center}
+
+Percebe-se que dois vértices do $K_4$ devem ter uma cor e os outros dois a coloração oposta - (A única coloração válida em $K_4$):
+
+\begin{center} \begin{tikzpicture}[xscale=1.1,yscale=.9]
+      \node (a) at (-1,0) {\small $\bullet$};
+      \node (b) at (1,0) {\small $\bullet$};
+      \node (c) at (-1,-2) {\small $\bullet$};
+      \node (d) at (1,-2) {\small $\bullet$};
+
+      \node (p1) at (-1.5, 0) {\sf P};
+      \node (b1) at (1.5, 0) {\sf B};
+      \node (p2) at (-1.5, -2) {\sf P};
+      \node (b2) at (1.5, -2) {\sf B};
+      
+      \draw[thick] (a) to (b) to (c) to (d) to (a) to (c);
+      \draw[thick] (b) to (d);
+\end{tikzpicture}  \end{center}
+
+Para continuar a construção do {\em gadget} é necessário encaixar mais um grafo $K_4$ no par de vértices ($B$), onde o novo par adicionado deve ser de coloração ($P$). A ideia é formar uma fileira de cinco estruturas $K_4$ ligando o último par no primeiro, ou seja, formando um ciclo.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.3\linewidth]{cap6//images/super-aresta.png}
+    \caption{super-aresta}
+    \label{fig:s-a}
+\end{figure}
+
+Daí que se os primeiros vértices $(x, y)$ tiverem a mesma coloração, não será possível colorir o grafo do {\em gadget} e para resolver isso, os vértices ($x, y$) devem ter colorações opostas.
+
+\input{cap6/tmon2a}
